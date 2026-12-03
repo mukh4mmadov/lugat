@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import GlassCard from "../components/GlassCard";
@@ -217,6 +218,7 @@ function StoryReader({ storyId }) {
     };
   }, [needsText, storyId]);
 
+  useDocumentTitle(story ? `${story.title.ko} — ${titleText(story, i18n.language)}` : "");
   if (!story) return <Navigate to="/stories" replace />;
   const language = i18n.language;
   const locked = isPremiumStory(story) && !isPremium(user);

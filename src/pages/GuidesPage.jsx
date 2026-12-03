@@ -1,4 +1,5 @@
 import { Link, Navigate, useParams } from "react-router-dom";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import GlassCard from "../components/GlassCard";
@@ -88,6 +89,7 @@ export function GuidePage() {
   const { slug } = useParams();
   const rate = useSelector((state) => state.progress.settings.speechRate);
   const guide = getGuide(slug);
+  useDocumentTitle(guide?.title);
   if (!guide) return <Navigate to="/guides" replace />;
   return (
     <article className="mx-auto max-w-3xl space-y-5" lang="uz">

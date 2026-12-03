@@ -1,9 +1,17 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import GlassCard from "../components/GlassCard";
 
 export default function NotFoundPage() {
   const { t } = useTranslation();
+  useEffect(() => {
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex";
+    document.head.appendChild(meta);
+    return () => meta.remove();
+  }, []);
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-[#07111f] flex items-center justify-center px-4">
       <GlassCard className="mx-auto max-w-xl text-center p-8">

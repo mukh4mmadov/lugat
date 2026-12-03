@@ -8,6 +8,7 @@ import UpgradeCard from "../components/UpgradeCard";
 import { lessons } from "../data";
 import { GRAMMAR, GRAMMAR_COURSES, getGrammarPoint, isTopikPoint, rowText, TOPIK1_GROUPS, TOPIK_LEVELS, tr } from "../data/grammar";
 import "../lib/contentOverrides";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useAuth } from "../hooks/useAuth";
 import { buildPractice } from "../lib/grammarDrills";
 import { getDeviceId } from "../lib/deviceId";
@@ -289,6 +290,8 @@ function GrammarPoint({ pointId }) {
   const [mode, setMode] = useState("learn");
   const [score, setScore] = useState(null);
   const [round, setRound] = useState(0);
+  const pointTitle = point ? tr(point.title, i18n.language) : "";
+  useDocumentTitle(point ? (/[가-힣]/.test(pointTitle) ? pointTitle : `${point.pattern} — ${pointTitle}`) : "");
   if (!point) return <Navigate to="/grammar" replace />;
   const language = i18n.language;
   const topik = isTopikPoint(point);

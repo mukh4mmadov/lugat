@@ -406,7 +406,7 @@ export default function Layout() {
 
             <div className="ml-auto flex shrink-0 items-center gap-1.5">
               {isAdmin ? <AdminBell /> : <UserBell />}
-              <span className="lg:hidden xl:block"><LevelChip /></span>
+              {user && <span className="lg:hidden xl:block"><LevelChip /></span>}
               <LanguageSelector />
               <InstallAppButton className="hidden 2xl:block" />
 
@@ -686,7 +686,7 @@ export default function Layout() {
                 filter: "blur(2px)",
               }}
               transition={transitionConfig}
-              className="min-h-[400px]"
+              className="min-h-[100svh]"
               id="page-content"
               tabIndex={-1}
             >
@@ -713,15 +713,19 @@ export default function Layout() {
               <p className="text-sm text-slate-600 dark:text-slate-300">
                 {t("footer.contact")}
               </p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
-                {t("footer.contactTelegram")}
-              </p>
-              <Link
-                to="/feedback"
-                className="mt-2 inline-block text-sm font-bold text-sky-600 underline dark:text-sky-300"
+              <a
+                href="https://t.me/mukh4mmadov"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"
               >
-                {t("nav.feedback")}
-              </Link>
+                {t("footer.contactTelegram")}
+              </a>
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-sky-600 dark:text-sky-300">
+                <Link to="/feedback" className="underline">{t("nav.feedback")}</Link>
+                <Link to="/privacy" className="underline">{t("privacy.title")}</Link>
+                <Link to="/terms" className="underline">{t("terms.title")}</Link>
+              </div>
             </div>
           </div>
         </footer>

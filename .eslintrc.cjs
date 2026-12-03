@@ -15,6 +15,7 @@ module.exports = {
     "react/jsx-no-target-blank": "off",
     "react/prop-types": "off",
     "react/no-unescaped-entities": "off",
+    "no-empty": ["error", { allowEmptyCatch: true }],
     "react-refresh/only-export-components": [
       "warn",
       { allowConstantExport: true },

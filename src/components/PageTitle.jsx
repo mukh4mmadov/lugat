@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { deckName, lessonInfo } from "../data";
 
 const SECTIONS = {
   courses: "nav.courses",
@@ -48,7 +49,8 @@ export default function PageTitle() {
     let title = "";
     if (!section) title = t("header.brand");
     else if (section === "topic" && id) {
-      title = [t("card.lesson", { lesson: id }), mode === "study" ? t("nav.study") : mode ? t(MODES[mode] || "") : ""]
+      const name = deckName(lessonInfo.find((lesson) => String(lesson.lesson) === id), t);
+      title = [name || t("card.lesson", { lesson: id }), mode === "study" ? t("nav.study") : mode ? t(MODES[mode] || "") : ""]
         .filter(Boolean)
         .join(" · ");
     } else if (section === "units") {
@@ -59,7 +61,8 @@ export default function PageTitle() {
       title = id && i18n.exists(`anki.deck.${id}`) ? t(`anki.deck.${id}`) : t("anki.decks");
     } else if (SECTIONS[section]) title = SECTIONS[section].includes(".") ? t(SECTIONS[section]) : SECTIONS[section];
     else title = t("notFound.title");
-    if (!(section === "korea" && id)) document.title = title ? `${title} — K-TALIM` : "K-TALIM";
+    const ownTitle = id && ["korea", "grammar", "stories", "guides"].includes(section);
+    if (!ownTitle) document.title = title ? `${title} — K-TALIM` : "K-TALIM";
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
