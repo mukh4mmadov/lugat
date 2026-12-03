@@ -1,21 +1,21 @@
 const EmptyStateIllustrations = {
   Chat: ({ className }) => (
     <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <rect x="20" y="30" width="120" height="90" rx="20" stroke="#38bdf8" strokeWidth="4" fill="#38bdf8" fillOpacity="0.08" />
-      <path d="M48 90 L68 110 L112 66" stroke="#38bdf8" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="52" cy="58" r="6" fill="#38bdf8" fillOpacity="0.5" />
-      <circle cx="80" cy="58" r="6" fill="#38bdf8" fillOpacity="0.5" />
-      <circle cx="108" cy="58" r="6" fill="#38bdf8" fillOpacity="0.5" />
+      <rect x="20" y="30" width="120" height="90" rx="20" stroke="#FF6B6E" strokeWidth="4" fill="#FF6B6E" fillOpacity="0.08" />
+      <path d="M48 90 L68 110 L112 66" stroke="#FF6B6E" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="52" cy="58" r="6" fill="#FF6B6E" fillOpacity="0.5" />
+      <circle cx="80" cy="58" r="6" fill="#FF6B6E" fillOpacity="0.5" />
+      <circle cx="108" cy="58" r="6" fill="#FF6B6E" fillOpacity="0.5" />
     </svg>
   ),
 
   WeakWords: ({ className }) => (
     <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <circle cx="80" cy="80" r="50" stroke="#a78bfa" strokeWidth="4" fill="#a78bfa" fillOpacity="0.08" />
-      <circle cx="80" cy="80" r="32" stroke="#a78bfa" strokeWidth="4" fill="none" />
-      <circle cx="80" cy="80" r="14" stroke="#a78bfa" strokeWidth="4" fill="none" />
-      <circle cx="80" cy="80" r="5" fill="#a78bfa" />
-      <path d="M80 30V46M80 114V130M30 80H46M114 80H130" stroke="#a78bfa" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="80" cy="80" r="50" stroke="#6FA3FF" strokeWidth="4" fill="#6FA3FF" fillOpacity="0.08" />
+      <circle cx="80" cy="80" r="32" stroke="#6FA3FF" strokeWidth="4" fill="none" />
+      <circle cx="80" cy="80" r="14" stroke="#6FA3FF" strokeWidth="4" fill="none" />
+      <circle cx="80" cy="80" r="5" fill="#6FA3FF" />
+      <path d="M80 30V46M80 114V130M30 80H46M114 80H130" stroke="#6FA3FF" strokeWidth="4" strokeLinecap="round" />
     </svg>
   ),
 
@@ -57,19 +57,19 @@ const EmptyStateIllustrations = {
 
   NoActivity: ({ className }) => (
     <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <rect x="25" y="90" width="20" height="40" rx="4" fill="#38bdf8" fillOpacity="0.3" />
-      <rect x="55" y="70" width="20" height="60" rx="4" fill="#38bdf8" fillOpacity="0.5" />
-      <rect x="85" y="100" width="20" height="30" rx="4" fill="#38bdf8" fillOpacity="0.3" />
-      <rect x="115" y="80" width="20" height="50" rx="4" fill="#38bdf8" fillOpacity="0.5" />
+      <rect x="25" y="90" width="20" height="40" rx="4" fill="#FF6B6E" fillOpacity="0.3" />
+      <rect x="55" y="70" width="20" height="60" rx="4" fill="#FF6B6E" fillOpacity="0.5" />
+      <rect x="85" y="100" width="20" height="30" rx="4" fill="#FF6B6E" fillOpacity="0.3" />
+      <rect x="115" y="80" width="20" height="50" rx="4" fill="#FF6B6E" fillOpacity="0.5" />
       <path d="M25 130H135" stroke="#94a3b8" strokeWidth="3" strokeLinecap="round" />
     </svg>
   ),
 
   WelcomeNewUser: ({ className }) => (
     <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
-      <path d="M32 42C32 33 39 26 48 26H112C121 26 128 33 128 42V94C128 103 121 110 112 110H74L50 132V110H48C39 110 32 103 32 94V42Z" stroke="#38bdf8" strokeWidth="4" strokeLinejoin="round" fill="#38bdf8" fillOpacity="0.1" />
-      <text x="80" y="80" textAnchor="middle" fontSize="34" fontWeight="900" fill="#38bdf8" fontFamily="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">안녕!</text>
-      <path d="M132 22L135 30L143 33L135 36L132 44L129 36L121 33L129 30Z" fill="#a78bfa" />
+      <path d="M32 42C32 33 39 26 48 26H112C121 26 128 33 128 42V94C128 103 121 110 112 110H74L50 132V110H48C39 110 32 103 32 94V42Z" stroke="#FF6B6E" strokeWidth="4" strokeLinejoin="round" fill="#FF6B6E" fillOpacity="0.1" />
+      <text x="80" y="80" textAnchor="middle" fontSize="34" fontWeight="900" fill="#FF6B6E" fontFamily="'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">안녕!</text>
+      <path d="M132 22L135 30L143 33L135 36L132 44L129 36L121 33L129 30Z" fill="#6FA3FF" />
       <circle cx="24" cy="120" r="4" fill="#34d399" />
     </svg>
   ),

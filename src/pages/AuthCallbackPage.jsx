@@ -63,14 +63,14 @@ export default function AuthCallbackPage() {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07111f] flex items-center justify-center">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center">
       <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         className="text-center"
       >
         <div className="mb-4">
-          <div className="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-sky-500 mx-auto" />
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-brand-500 mx-auto" />
         </div>
         <p className="text-lg font-semibold text-slate-900 dark:text-white">
           {t("authCallback.signingIn")}

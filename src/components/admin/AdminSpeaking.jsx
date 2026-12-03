@@ -20,7 +20,7 @@ function Recordings({ callId, who }) {
   }
   if (!state) {
     return (
-      <button type="button" onClick={load} className="rounded-lg bg-sky-100 px-2.5 py-1 text-xs font-black text-sky-800 dark:bg-sky-500/20 dark:text-sky-100">
+      <button type="button" onClick={load} className="rounded-lg bg-brand-100 px-2.5 py-1 text-xs font-black text-brand-800 dark:bg-brand-500/20 dark:text-brand-100">
         🎧 {t("admin.live.listen")}
       </button>
     );

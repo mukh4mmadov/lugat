@@ -364,7 +364,7 @@ export default function SpeakingPage() {
               <UsageBar status={status} />
             </div>
             {status && !status.premium && (
-              <Link to="/premium" className="mt-3 text-xs font-bold text-violet-600 underline dark:text-violet-300">⭐ {t("speaking.unlimitedPremium")}</Link>
+              <Link to="/premium" className="mt-3 text-xs font-bold text-blue-600 underline dark:text-blue-300">⭐ {t("speaking.unlimitedPremium")}</Link>
             )}
           </GlassCard>
           <GlassCard className="!p-5">
@@ -446,7 +446,7 @@ export default function SpeakingPage() {
             ))}
           </div>
           {!status.premium && (
-            <Link to="/premium" className="block rounded-3xl bg-gradient-to-r from-violet-600 to-fuchsia-500 p-5 text-white shadow-xl">
+            <Link to="/premium" className="block rounded-3xl bg-blue-600 p-5 text-white shadow-xl">
               <p className="text-lg font-black">⭐ {t("speaking.premiumCardTitle")}</p>
               <p className="mt-1 text-sm opacity-90">{t("speaking.premiumCardText")}</p>
             </Link>

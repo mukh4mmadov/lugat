@@ -26,7 +26,7 @@
   button:focus-visible,
   input:focus-visible,
   a:focus-visible {
-    outline: 3px solid rgb(56 189 248 / 0.75);
+    outline: 3px solid rgb(255 107 110 / 0.8);
     outline-offset: 3px;
   }
 }
@@ -37,7 +37,7 @@
   }
 
   .premium-input {
-    @apply w-full rounded-3xl border border-slate-200 bg-white/80 px-5 py-4 text-lg font-bold text-slate-900 shadow-inner outline-none transition placeholder:text-slate-400 focus:border-sky-400 dark:border-white/10 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500;
+    @apply w-full rounded-3xl border border-slate-200 bg-white/80 px-5 py-4 text-lg font-bold text-slate-900 shadow-inner outline-none transition placeholder:text-slate-400 focus:border-brand-400 dark:border-white/10 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500;
   }
 
   .rotate-y-180 {

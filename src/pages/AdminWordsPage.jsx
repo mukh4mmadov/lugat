@@ -12,7 +12,7 @@ const FIELDS = ["uzbek", "english", "russian", "romanization"];
 const EXAMPLE_FIELDS = ["ko", "uz", "en", "ru"];
 const VIEWS = ["edited", "review", "all"];
 const control =
-  "mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900";
+  "mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
 
 function formFor(word, override) {
   const base = originalWord(getWordKey(word)) || word;
@@ -87,7 +87,7 @@ function WordEditor({ word, override, onSaved }) {
           {t("card.lesson", { lesson: word.lesson })} · #{key}
         </span>
         {override && (
-          <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[11px] font-black text-violet-700 dark:bg-violet-500/20 dark:text-violet-200">
+          <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-black text-blue-700 dark:bg-blue-500/20 dark:text-blue-200">
             {t("adminWords.editedOn", { date: formatDate(override.updated_at, i18n.language) })}
           </span>
         )}
@@ -189,7 +189,7 @@ export default function AdminWordsPage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("adminWords.search")}
             aria-label={t("adminWords.search")}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold outline-none focus:border-sky-400 dark:border-white/10 dark:bg-white/5"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5"
           />
           <div className="flex gap-2">
             {VIEWS.map((key) => (
@@ -198,7 +198,7 @@ export default function AdminWordsPage() {
                 type="button"
                 aria-pressed={view === key}
                 onClick={() => setView(key)}
-                className={`rounded-full px-3 py-1.5 text-xs font-black ${view === key ? "bg-sky-600 text-white" : "bg-white text-slate-600 dark:bg-white/5 dark:text-slate-300"}`}
+                className={`rounded-full px-3 py-1.5 text-xs font-black ${view === key ? "bg-brand-600 text-white" : "bg-white text-slate-600 dark:bg-white/5 dark:text-slate-300"}`}
               >
                 {t(`adminWords.view.${key}`)}
               </button>
@@ -212,7 +212,7 @@ export default function AdminWordsPage() {
                   <button
                     type="button"
                     onClick={() => setParams({ word: key })}
-                    className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm ${key === selectedKey ? "bg-sky-50 dark:bg-sky-500/10" : "hover:bg-slate-50 dark:hover:bg-white/5"}`}
+                    className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm ${key === selectedKey ? "bg-brand-50 dark:bg-brand-500/10" : "hover:bg-slate-50 dark:hover:bg-white/5"}`}
                   >
                     <span className="w-14 shrink-0 text-xs font-bold text-slate-400">{key}</span>
                     <span className="font-black">{word.korean}</span>
@@ -230,7 +230,7 @@ export default function AdminWordsPage() {
         <div className={selected ? "" : "hidden lg:block"}>
           {selected ? (
             <Panel>
-              <button type="button" onClick={() => setParams({})} className="mb-3 text-sm font-bold text-sky-600 dark:text-sky-300 lg:hidden">
+              <button type="button" onClick={() => setParams({})} className="mb-3 text-sm font-bold text-brand-600 dark:text-brand-300 lg:hidden">
                 ‹ {t("adminWords.back")}
               </button>
               <WordEditor word={selected} override={overrideByKey.get(selectedKey)} onSaved={load} />

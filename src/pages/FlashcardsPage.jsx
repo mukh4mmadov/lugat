@@ -30,7 +30,7 @@ const BUTTONS = [
   { name: "again", key: "1", tone: "bg-rose-500 hover:bg-rose-600 text-white" },
   { name: "hard", key: "2", tone: "bg-slate-600 hover:bg-slate-700 text-white dark:bg-slate-500" },
   { name: "good", key: "3", tone: "bg-emerald-500 hover:bg-emerald-600 text-white" },
-  { name: "easy", key: "4", tone: "bg-sky-500 hover:bg-sky-600 text-white" },
+  { name: "easy", key: "4", tone: "bg-brand-500 hover:bg-brand-600 text-white" },
 ];
 
 function useScope({ unit, weak, list }) {
@@ -192,7 +192,7 @@ function Reviewer({ scope, onSettings }) {
   const header = (
     <GlassCard className="p-2.5 md:p-4">
       <div className="flex items-center gap-2">
-        <Link to={scope.backTo} aria-label={t("common.back")} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-lg font-black text-sky-600 dark:border-white/10 dark:text-sky-300">←</Link>
+        <Link to={scope.backTo} aria-label={t("common.back")} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-lg font-black text-brand-600 dark:border-white/10 dark:text-brand-300">←</Link>
         <h1 className="min-w-0 flex-1 truncate text-base font-black md:text-xl">{title}</h1>
         <Counts counts={counts} current={current && card} />
         <button type="button" onClick={undoLast} disabled={!undo} title={`${t("anki.undo")} (Z)`} aria-label={t("anki.undo")} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-lg disabled:opacity-30 dark:border-white/10">↶</button>
@@ -208,7 +208,7 @@ function Reviewer({ scope, onSettings }) {
         <GlassCard className="text-center">
           <p className="text-4xl">📭</p>
           <h2 className="mt-2 text-xl font-black">{t(scope.kind === "none" ? "anki.noDeck" : "anki.emptyList")}</h2>
-          <Link to="/study" className="mt-4 inline-flex rounded-2xl bg-sky-500 px-5 py-2.5 font-black text-white">{t("sets.chooseSet")}</Link>
+          <Link to="/study" className="mt-4 inline-flex rounded-2xl bg-brand-500 px-5 py-2.5 font-black text-white">{t("sets.chooseSet")}</Link>
         </GlassCard>
       </>
     );
@@ -236,7 +236,7 @@ function Reviewer({ scope, onSettings }) {
           <div ref={cardRef} className="scroll-mb-44 scroll-mt-20 md:scroll-mb-28">
           <GlassCard className="p-4 md:p-7">
             <div className="flex items-center justify-between gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
-              <span className={`rounded-full px-2.5 py-1 ${!card || card.state === STATE.new ? "bg-sky-500/10 text-sky-600 dark:text-sky-300" : card.state === STATE.review ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300" : "bg-rose-500/10 text-rose-600 dark:text-rose-300"}`}>
+              <span className={`rounded-full px-2.5 py-1 ${!card || card.state === STATE.new ? "bg-brand-500/10 text-brand-600 dark:text-brand-300" : card.state === STATE.review ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300" : "bg-rose-500/10 text-rose-600 dark:text-rose-300"}`}>
                 {t(!card || card.state === STATE.new ? "anki.state.new" : card.state === STATE.review ? "anki.state.review" : "anki.state.learning")}
               </span>
               <span>{t(recall ? "anki.cardRecall" : "anki.cardRecognition")}</span>
@@ -245,7 +245,7 @@ function Reviewer({ scope, onSettings }) {
             <div className={`flex flex-col items-center justify-center text-center ${current.revealed ? "py-3" : "min-h-[10rem] py-6 md:min-h-[12rem]"}`}>
               <p className={`font-black ${recall ? "text-3xl md:text-4xl" : current.revealed ? "text-4xl md:text-5xl" : "text-5xl md:text-6xl"}`} lang={recall ? undefined : "ko"}>{front}</p>
               {!recall && (
-                <button type="button" onClick={() => speakKorean(word.korean, settings.speechRate)} aria-label={t("study.listen")} className={`grid h-11 w-11 place-items-center rounded-full bg-sky-500/10 text-lg text-sky-600 dark:text-sky-300 ${current.revealed ? "mt-2" : "mt-4"}`}>🔊</button>
+                <button type="button" onClick={() => speakKorean(word.korean, settings.speechRate)} aria-label={t("study.listen")} className={`grid h-11 w-11 place-items-center rounded-full bg-brand-500/10 text-lg text-brand-600 dark:text-brand-300 ${current.revealed ? "mt-2" : "mt-4"}`}>🔊</button>
               )}
             </div>
 
@@ -254,7 +254,7 @@ function Reviewer({ scope, onSettings }) {
                 {recall ? (
                   <>
                     <p className="text-5xl font-black" lang="ko">{word.korean}</p>
-                    <button type="button" onClick={() => speakKorean(word.korean, settings.speechRate)} aria-label={t("study.listen")} className="mx-auto mt-3 grid h-11 w-11 place-items-center rounded-full bg-sky-500/10 text-lg text-sky-600 dark:text-sky-300">🔊</button>
+                    <button type="button" onClick={() => speakKorean(word.korean, settings.speechRate)} aria-label={t("study.listen")} className="mx-auto mt-3 grid h-11 w-11 place-items-center rounded-full bg-brand-500/10 text-lg text-brand-600 dark:text-brand-300">🔊</button>
                   </>
                 ) : (
                   <p className="text-2xl font-black text-emerald-700 dark:text-emerald-300 md:text-3xl">{meaning(word)}</p>
@@ -310,7 +310,7 @@ function Counts({ counts, current }) {
   const cls = (active) => `tabular-nums ${active ? "underline decoration-2 underline-offset-4" : ""}`;
   return (
     <div className="flex items-center gap-2 rounded-xl bg-slate-950/5 px-3 py-2 text-sm font-black dark:bg-white/10" title={t("anki.countsHint")}>
-      <span className={`text-sky-600 dark:text-sky-300 ${cls(current && (state === null || state === STATE.new))}`}>{counts.new}</span>
+      <span className={`text-brand-600 dark:text-brand-300 ${cls(current && (state === null || state === STATE.new))}`}>{counts.new}</span>
       <span className={`text-rose-600 dark:text-rose-300 ${cls(state === STATE.learning || state === STATE.relearning)}`}>{counts.learning}</span>
       <span className={`text-emerald-600 dark:text-emerald-300 ${cls(state === STATE.review)}`}>{counts.review}</span>
     </div>
@@ -337,7 +337,7 @@ function Congrats({ scope, tally, answered, waitUntil, options, progress }) {
         <Stat label={t("anki.sessionCorrect")} value={correct === null ? "—" : `${correct}%`} />
       </div>
       <div className="mt-6 flex flex-wrap justify-center gap-2">
-        {nextSet && <Link to={nextSet} className="rounded-2xl bg-sky-500 px-5 py-2.5 font-black text-white">{t(scope.kind === "unit" ? "sets.nextUnit" : "study.nextLesson")}</Link>}
+        {nextSet && <Link to={nextSet} className="rounded-2xl bg-brand-500 px-5 py-2.5 font-black text-white">{t(scope.kind === "unit" ? "sets.nextUnit" : "study.nextLesson")}</Link>}
         <Link to={scope.backTo} className="rounded-2xl border border-slate-300 px-5 py-2.5 font-black dark:border-white/15">← {t("sets.back")}</Link>
         <Link to="/topik" className="rounded-2xl border border-slate-300 px-5 py-2.5 font-black dark:border-white/15">TOPIK</Link>
       </div>

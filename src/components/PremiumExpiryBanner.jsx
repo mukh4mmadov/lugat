@@ -31,7 +31,7 @@ export default function PremiumExpiryBanner() {
   };
 
   return (
-    <div role="status" className="relative z-40 flex items-center justify-center gap-3 bg-violet-600 px-4 py-2 text-sm font-bold text-white">
+    <div role="status" className="relative z-40 flex items-center justify-center gap-3 bg-blue-600 px-4 py-2 text-sm font-bold text-white">
       <span className="min-w-0 text-center">⭐ {t("premiumExpiry.text", { count: Math.max(daysLeft, 0) })}</span>
       <Link to="/premium" className="shrink-0 rounded-lg bg-white/20 px-3 py-1 text-xs font-black hover:bg-white/30">{t("premiumExpiry.extend")}</Link>
       <button type="button" onClick={dismiss} aria-label={t("common.close")} className="shrink-0 rounded-lg px-2 py-1 hover:bg-white/20">✕</button>

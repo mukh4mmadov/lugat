@@ -85,7 +85,7 @@ function PracticeRun({ type }) {
 
   const header = (
     <GlassCard className="p-4 md:p-5">
-      <Link to="/topik?tab=types" className="text-xs font-bold text-sky-600 dark:text-sky-300">← {t("topik.types.back")}</Link>
+      <Link to="/topik?tab=types" className="text-xs font-bold text-brand-600 dark:text-brand-300">← {t("topik.types.back")}</Link>
       <div className="mt-1 flex flex-wrap items-end justify-between gap-2">
         <div>
           <h1 className="text-xl font-black md:text-2xl" lang="ko">{type.ko}</h1>
@@ -97,7 +97,7 @@ function PracticeRun({ type }) {
         </div>
       </div>
       <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-        <div className="h-full rounded-full bg-sky-500 transition-all" style={{ width: `${(Math.min(cursor, order.length) / Math.max(1, order.length)) * 100}%` }} />
+        <div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${(Math.min(cursor, order.length) / Math.max(1, order.length)) * 100}%` }} />
       </div>
     </GlassCard>
   );
@@ -111,7 +111,7 @@ function PracticeRun({ type }) {
           <h2 className="mt-3 text-2xl font-black">{t("topik.types.doneTitle")}</h2>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t("topik.types.doneText", { right: score.right, total: score.total })}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <Link to="/topik?tab=types" className="rounded-2xl bg-sky-500 px-5 py-2.5 font-black text-white">{t("topik.types.other")}</Link>
+            <Link to="/topik?tab=types" className="rounded-2xl bg-brand-500 px-5 py-2.5 font-black text-white">{t("topik.types.other")}</Link>
             <Link to="/topik" className="rounded-2xl border border-slate-300 px-5 py-2.5 font-black dark:border-white/15">{t("topik.types.mock")}</Link>
           </div>
           {locked > 0 && <UpgradeCard feature="topikPapers" className="mx-auto mt-5 max-w-md" />}
@@ -138,7 +138,7 @@ function PracticeRun({ type }) {
       {header}
       <p className="text-xs font-bold text-slate-500 dark:text-slate-400">{t("topik.types.source", { number: exam.number, question: question.number })}</p>
       {question.section === "listening" && <ClipPlayer key={item.qid} exam={exam} number={question.number} />}
-      <div className="rounded-3xl bg-[#eef2f8] p-2 dark:bg-[#0b1220] md:p-3">
+      <div className="rounded-3xl bg-white p-2 dark:bg-slate-950 md:p-3">
         <TopikQuestion exam={exam} question={question} selected={picked || undefined} onSelect={choose} review={picked ? true : null} showShared translate />
       </div>
       {picked && (
@@ -184,7 +184,7 @@ function ClipPlayer({ exam, number }) {
     audio.play().then(() => setState({ playing: true, progress: 0 })).catch(() => setState({ playing: false, progress: 0 }));
   };
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-[#cfe0ff] bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900">
+    <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900">
       <audio
         ref={audioRef}
         src={exam.audio}
@@ -198,11 +198,11 @@ function ClipPlayer({ exam, number }) {
           } else if (state.playing) setState({ playing: true, progress: (time - range.start) / (range.end - range.start) });
         }}
       />
-      <button type="button" onClick={play} className="shrink-0 rounded-xl bg-[#1a6ef5] px-4 py-2 text-sm font-black text-white">
+      <button type="button" onClick={play} className="shrink-0 rounded-xl bg-slate-900 dark:bg-white px-4 py-2 text-sm font-black text-white dark:text-slate-900">
         {state.playing ? `⏸ ${t("topik.stopAudio")}` : `▶ ${t("topik.types.listen")}`}
       </button>
       <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-        <div className="h-full rounded-full bg-[#1a6ef5] transition-all" style={{ width: `${Math.min(100, state.progress * 100)}%` }} />
+        <div className="h-full rounded-full bg-slate-900 dark:bg-white transition-all" style={{ width: `${Math.min(100, state.progress * 100)}%` }} />
       </div>
     </div>
   );

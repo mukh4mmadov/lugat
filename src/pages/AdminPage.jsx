@@ -38,10 +38,10 @@ export function lookupWord(key) {
 
 export function StatTile({ label, value, hint, tone = "sky" }) {
   const tones = {
-    sky: "text-sky-600 dark:text-sky-300",
+    sky: "text-brand-600 dark:text-brand-300",
     emerald: "text-emerald-600 dark:text-emerald-300",
     amber: "text-amber-600 dark:text-amber-300",
-    violet: "text-violet-600 dark:text-violet-300",
+    violet: "text-blue-600 dark:text-blue-300",
     rose: "text-rose-600 dark:text-rose-300",
   };
   return (
@@ -116,7 +116,7 @@ export default function AdminPage() {
           {shown === "unauthenticated" ? t("admin.needLogin") : shown === "denied" ? t("admin.noAdminAccess") : t("feedback.permissionCheckFailed")}
         </p>
         {shown === "unauthenticated" && (
-          <Link to="/login" className="mt-4 inline-flex rounded-2xl bg-sky-500 px-6 py-3 font-black text-white">
+          <Link to="/login" className="mt-4 inline-flex rounded-2xl bg-brand-500 px-6 py-3 font-black text-white">
             {t("common.login")}
           </Link>
         )}
@@ -156,7 +156,7 @@ export default function AdminPage() {
   return (
     <div className="space-y-5">
       <header>
-        <p className="text-xs font-black uppercase tracking-wide text-sky-600 dark:text-sky-300">{t("admin.eyebrow")}</p>
+        <p className="text-xs font-black uppercase tracking-wide text-brand-600 dark:text-brand-300">{t("admin.eyebrow")}</p>
         <h1 className="mt-1 text-2xl font-black md:text-3xl">{t("admin.title")}</h1>
       </header>
       <AdminNav tabs={tabs} />
@@ -215,7 +215,7 @@ function SignupChart({ days }) {
               className="group flex h-full flex-1 items-end"
             >
               <span
-                className={`block w-full rounded-t-[4px] transition-colors ${hover === index ? "bg-sky-700 dark:bg-sky-300" : "bg-sky-500 dark:bg-sky-400"}`}
+                className={`block w-full rounded-t-[4px] transition-colors ${hover === index ? "bg-brand-700 dark:bg-brand-300" : "bg-brand-500 dark:bg-brand-400"}`}
                 style={{ height: day.count ? `${Math.max(4, (day.count / max) * 100)}%` : "2px", opacity: day.count ? 1 : 0.35 }}
               />
             </button>
@@ -235,7 +235,7 @@ function MeterRow({ label, value, max, detail }) {
     <div className="grid grid-cols-[4.5rem_1fr_auto] items-center gap-3 text-sm">
       <span className="font-bold">{label}</span>
       <span className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-        <span className="block h-full rounded-full bg-sky-500" style={{ width: `${max ? (value / max) * 100 : 0}%` }} />
+        <span className="block h-full rounded-full bg-brand-500" style={{ width: `${max ? (value / max) * 100 : 0}%` }} />
       </span>
       <span className="min-w-[5rem] text-right text-xs font-bold tabular-nums text-slate-500 dark:text-slate-400">{detail}</span>
     </div>
@@ -379,13 +379,13 @@ export function AdminOverview() {
             </Panel>
           </div>
 
-          <Panel title={t("admin.topLearnersTitle")} action={<Link to="/admin/users" className="text-sm font-bold text-sky-600 dark:text-sky-300">{t("admin.allUsers")} →</Link>}>
+          <Panel title={t("admin.topLearnersTitle")} action={<Link to="/admin/users" className="text-sm font-bold text-brand-600 dark:text-brand-300">{t("admin.allUsers")} →</Link>}>
             {data.learning.topLearners.length ? (
               <ol className="grid gap-2 md:grid-cols-2">
                 {data.learning.topLearners.map((learner, index) => (
                   <li key={learner.id}>
-                    <Link to={`/admin/users?user=${learner.id}`} className="flex items-center gap-3 rounded-2xl border border-slate-100 p-3 transition hover:border-sky-300 dark:border-white/5 dark:hover:border-sky-400/40">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sky-100 text-sm font-black text-sky-700 dark:bg-sky-500/20 dark:text-sky-200">{index + 1}</span>
+                    <Link to={`/admin/users?user=${learner.id}`} className="flex items-center gap-3 rounded-2xl border border-slate-100 p-3 transition hover:border-brand-300 dark:border-white/5 dark:hover:border-brand-400/40">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-100 text-sm font-black text-brand-700 dark:bg-brand-500/20 dark:text-brand-200">{index + 1}</span>
                       <span className="min-w-0 flex-1 truncate text-sm font-bold">{learner.email}</span>
                       <span className="shrink-0 text-xs font-bold tabular-nums text-slate-500">
                         {t("admin.wordsKnown", { count: learner.wordsKnown })} · 🔥{learner.streak}
@@ -453,7 +453,7 @@ export function AdminContent() {
             <Link
               key={lesson.lesson}
               to={`/topic/${lesson.lesson}/study`}
-              className="flex items-center justify-between rounded-2xl border border-slate-100 px-3 py-2.5 text-sm transition hover:border-sky-300 dark:border-white/5 dark:hover:border-sky-400/40"
+              className="flex items-center justify-between rounded-2xl border border-slate-100 px-3 py-2.5 text-sm transition hover:border-brand-300 dark:border-white/5 dark:hover:border-brand-400/40"
             >
               <span className="min-w-0 truncate">
                 <span className="font-black">{t("card.lesson", { lesson: lesson.lesson })}</span>

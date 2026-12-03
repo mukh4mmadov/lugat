@@ -119,7 +119,7 @@ function RoundSummary({ session, title }) {
       </div>
       {Number.isInteger(Number(session.lesson)) && Number(session.lesson) > 0 && (
         <div className="mt-5 flex flex-wrap justify-center gap-2 border-t border-slate-200 pt-5 text-sm dark:border-white/10">
-          <Link to={`/topic/${session.lesson}/study`} className="rounded-xl bg-sky-50 px-4 py-2 font-black text-sky-800 dark:bg-sky-500/10 dark:text-sky-100">{t("practice.toStudy")}</Link>
+          <Link to={`/topic/${session.lesson}/study`} className="rounded-xl bg-brand-50 px-4 py-2 font-black text-brand-800 dark:bg-brand-500/10 dark:text-brand-100">{t("practice.toStudy")}</Link>
           {Number(session.lesson) < lessonInfo.length && (
             <Link to={`/topic/${Number(session.lesson) + 1}/study`} className="rounded-xl bg-emerald-50 px-4 py-2 font-black text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-100">{t("study.nextLesson")}</Link>
           )}
@@ -139,7 +139,7 @@ function RoundProgress({ session }) {
         <span>✓ {session.correctCount}</span>
       </div>
       <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-        <div className="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all" style={{ width: `${total ? (session.cursor / total) * 100 : 0}%` }} />
+        <div className="h-full rounded-full bg-brand-500 transition-all" style={{ width: `${total ? (session.cursor / total) * 100 : 0}%` }} />
       </div>
     </div>
   );
@@ -242,7 +242,7 @@ export function ListeningPage() {
           type="button"
           onClick={() => speakKorean(word.korean, rate)}
           aria-label={t("practice.replayAudio")}
-          className="mx-auto grid h-28 w-28 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-violet-500 text-4xl text-white shadow-2xl shadow-sky-500/30 transition hover:scale-105"
+          className="mx-auto grid h-28 w-28 place-items-center rounded-full bg-brand-500 text-4xl text-white shadow-2xl shadow-brand-500/30 transition hover:scale-105"
         >
           🔊
         </button>
@@ -322,7 +322,7 @@ export function DictationPage() {
               type="button"
               onClick={() => speakKorean(sentence(word), rate)}
               aria-label={t("practice.replayAudio")}
-              className="grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-sky-400 to-violet-500 text-4xl text-white shadow-2xl shadow-sky-500/30 transition hover:scale-105"
+              className="grid h-24 w-24 place-items-center rounded-full bg-brand-500 text-4xl text-white shadow-2xl shadow-brand-500/30 transition hover:scale-105"
             >
               🔊
             </button>
@@ -355,7 +355,7 @@ export function WritingPage() {
       prompt={(word, rate) => (
         <button type="button" onClick={() => speakKorean(word.korean, rate)} className="mx-auto block text-center">
           <span className="block text-4xl font-black md:text-7xl">{word.korean}</span>
-          {word.romanization && <span className="mt-2 block text-lg font-bold text-sky-600 dark:text-sky-300 md:text-xl">{word.romanization} 🔊</span>}
+          {word.romanization && <span className="mt-2 block text-lg font-bold text-brand-600 dark:text-brand-300 md:text-xl">{word.romanization} 🔊</span>}
         </button>
       )}
     />
@@ -420,7 +420,7 @@ export function QuizPage() {
           {options.map((option, index) => {
             const key = getWordKey(option);
             const isRight = key === getWordKey(word);
-            let tone = "border-slate-200 bg-white/80 text-slate-800 hover:-translate-y-1 hover:border-sky-300 dark:border-white/10 dark:bg-white/10 dark:text-white";
+            let tone = "border-slate-200 bg-white/80 text-slate-800 hover:-translate-y-1 hover:border-brand-300 dark:border-white/10 dark:bg-white/10 dark:text-white";
             if (answered !== undefined) {
               if (isRight) tone = "border-emerald-400 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-200";
               else if (key === selectedKey) tone = "border-rose-400 bg-rose-50 text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200";
@@ -491,7 +491,7 @@ function AnswerFooter({ answered, reveal, mastery, onCheck, onDontKnow, onNext }
               {t("practice.dontKnow")}
             </button>
             {onCheck && (
-              <button type="button" onClick={onCheck} className="action-btn bg-sky-500 text-white">
+              <button type="button" onClick={onCheck} className="action-btn bg-brand-500 text-white">
                 {t("common.confirm")}
               </button>
             )}
@@ -516,14 +516,14 @@ export function WordListActions({ word }) {
       <button
         type="button"
         onClick={() => speakKorean(word.korean, progress.settings.speechRate)}
-        className="rounded-full bg-sky-100 px-3 py-1 text-xs font-black text-sky-700 dark:bg-sky-400/15 dark:text-sky-200"
+        className="rounded-full bg-brand-100 px-3 py-1 text-xs font-black text-brand-700 dark:bg-brand-400/15 dark:text-brand-200"
       >
         {t("practice.play")}
       </button>
       <button
         type="button"
         onClick={() => dispatch(toggleFavorite(getWordKey(word)))}
-        className="rounded-full bg-violet-100 px-3 py-1 text-xs font-black text-violet-700 dark:bg-violet-400/15 dark:text-violet-200"
+        className="rounded-full bg-blue-100 px-3 py-1 text-xs font-black text-blue-700 dark:bg-blue-400/15 dark:text-blue-200"
       >
         {favorites[getWordKey(word)]
           ? t("flashcards.saved")

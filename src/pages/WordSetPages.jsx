@@ -43,9 +43,9 @@ function Bar({ stats }) {
 function SetTile({ set, stats }) {
   const { t, i18n } = useTranslation();
   return (
-    <Link to={set.home} className={`block min-w-0 rounded-3xl border bg-white/70 p-4 transition hover:-translate-y-0.5 dark:bg-white/5 ${stats.due ? "border-rose-300 dark:border-rose-400/40" : "border-slate-200 hover:border-sky-300 dark:border-white/10"}`}>
+    <Link to={set.home} className={`block min-w-0 rounded-3xl border bg-white/70 p-4 transition hover:-translate-y-0.5 dark:bg-white/5 ${stats.due ? "border-rose-300 dark:border-rose-400/40" : "border-slate-200 hover:border-brand-300 dark:border-white/10"}`}>
       <div className="flex items-start gap-3">
-        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl font-black text-white ${set.kind === "lesson" ? "bg-gradient-to-br from-sky-400 to-violet-500" : "bg-gradient-to-br from-emerald-400 to-sky-500"}`}>{set.n}</span>
+        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl font-black text-white ${set.kind === "lesson" ? "bg-brand-500" : "bg-gradient-to-br from-emerald-400 to-brand-500"}`}>{set.n}</span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-black">{set.kind === "lesson" ? t("card.lesson", { lesson: set.n }) : setSubtitle(set, t, i18n.language)}</p>
           <p className="truncate text-xs text-slate-500 first-letter:uppercase dark:text-slate-400">
@@ -155,7 +155,7 @@ function Level({ level, rows, open, onToggle }) {
   return (
     <details id={`level-${level.id}`} open={open} onToggle={(event) => onToggle(event.currentTarget.open)} className="group/level scroll-mt-20 rounded-3xl border border-slate-200 bg-white/70 p-3 shadow-sm dark:border-white/10 dark:bg-white/5 md:p-5">
       <summary className="flex cursor-pointer list-none items-center gap-3 [&::-webkit-details-marker]:hidden">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-sky-400 to-violet-500 text-sm font-black text-white" lang="ko">{level.ko}</span>
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-500 text-sm font-black text-white" lang="ko">{level.ko}</span>
         <span className="min-w-0 flex-1">
           <span className="block text-lg font-black md:text-xl">{t(`sets.level.${level.id}`)}</span>
           <span className="block truncate text-xs text-slate-500 dark:text-slate-400">{t(`sets.level.${level.id}Text`)}</span>
@@ -208,7 +208,7 @@ export function StudyHub() {
   return (
     <div className="space-y-4">
       <GlassCard className="p-5 md:p-7">
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-sky-600 dark:text-sky-300">어휘 · {t("sets.eyebrow")}</p>
+        <p className="text-xs font-black uppercase tracking-[0.2em] text-brand-600 dark:text-brand-300">어휘 · {t("sets.eyebrow")}</p>
         <h1 className="mt-1 text-2xl font-black md:text-4xl">{t("sets.title")}</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">{t("sets.subtitle")}</p>
         <TodayStrip onSettings={() => setShowSettings(true)} />
@@ -238,7 +238,7 @@ export function ReviewHub() {
         <h1 className="mt-1 text-2xl font-black md:text-4xl">{total ? t("sets.reviewTitle", { count: total }) : t("sets.allCaughtUp")}</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">{total ? t("sets.reviewText") : t("sets.allCaughtUpText")}</p>
         <TodayStrip />
-        {!total && <Link to="/study" className="mt-4 inline-flex rounded-2xl bg-sky-500 px-5 py-2.5 font-black text-white">{t("sets.chooseSet")}</Link>}
+        {!total && <Link to="/study" className="mt-4 inline-flex rounded-2xl bg-brand-500 px-5 py-2.5 font-black text-white">{t("sets.chooseSet")}</Link>}
       </GlassCard>
       {total > 0 && (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -294,7 +294,7 @@ function SetHome({ set }) {
   return (
     <div className="space-y-4">
       <GlassCard className="p-5 md:p-7">
-        <Link to={backTo} className="text-xs font-bold text-sky-600 dark:text-sky-300">← {t(set.kind === "lesson" ? "sets.allLessons" : "sets.allUnits")}</Link>
+        <Link to={backTo} className="text-xs font-bold text-brand-600 dark:text-brand-300">← {t(set.kind === "lesson" ? "sets.allLessons" : "sets.allUnits")}</Link>
         <div className="mt-1 flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
             <h1 className="text-2xl font-black md:text-3xl">{setTitle(set, t, i18n.language)}</h1>
@@ -307,7 +307,7 @@ function SetHome({ set }) {
         <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-6">
           <StatTile label={t("sets.stat.learned")} value={`${stats.learned}/${stats.total}`} tone="text-emerald-600 dark:text-emerald-300" />
           <StatTile label={t("sets.stat.learning")} value={stats.learning} tone="text-amber-600 dark:text-amber-300" />
-          <StatTile label={t("sets.stat.new")} value={stats.fresh} tone="text-sky-600 dark:text-sky-300" />
+          <StatTile label={t("sets.stat.new")} value={stats.fresh} tone="text-brand-600 dark:text-brand-300" />
           <StatTile label={t("sets.stat.due")} value={stats.due} tone={stats.due ? "text-rose-600 dark:text-rose-300" : ""} />
           <StatTile label={t("sets.stat.accuracy")} value={stats.accuracy === null || stats.accuracy === undefined ? "—" : `${stats.accuracy}%`} />
           <StatTile label={t("sets.stat.last")} value={last} />
@@ -315,7 +315,7 @@ function SetHome({ set }) {
       </GlassCard>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Link to={set.study} className="rounded-3xl bg-sky-500 p-5 text-white shadow-xl shadow-sky-500/25 transition hover:-translate-y-0.5">
+        <Link to={set.study} className="rounded-3xl bg-brand-500 p-5 text-white shadow-xl shadow-brand-500/25 transition hover:-translate-y-0.5">
           <p className="text-2xl">📘</p>
           <p className="mt-1 text-lg font-black">{t("sets.study")}</p>
           <p className="text-sm opacity-90">{t("sets.studyText", { count: stats.fresh })}</p>
@@ -340,7 +340,7 @@ function SetHome({ set }) {
                 ["dictation", t("dictation.title")],
                 ["grammar", t("nav.grammar")],
               ].map(([path, label]) => (
-                <Link key={path} to={path === "grammar" ? "/grammar" : `/topic/${set.n}/${path}`} className="rounded-xl border border-slate-200 px-3 py-2.5 text-center hover:border-sky-300 dark:border-white/10">{label}</Link>
+                <Link key={path} to={path === "grammar" ? "/grammar" : `/topic/${set.n}/${path}`} className="rounded-xl border border-slate-200 px-3 py-2.5 text-center hover:border-brand-300 dark:border-white/10">{label}</Link>
               ))}
             </div>
           </GlassCard>
@@ -355,7 +355,7 @@ function SetHome({ set }) {
         {showWords && levels.length > 1 && (
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-black" role="group">
             {[0, ...levels].map((value) => (
-              <button key={value} type="button" onClick={() => setLevel(value)} aria-pressed={level === value} className={`rounded-full border px-3 py-1 ${level === value ? "border-sky-500 bg-sky-500 text-white" : "border-slate-200 dark:border-white/10"}`}>
+              <button key={value} type="button" onClick={() => setLevel(value)} aria-pressed={level === value} className={`rounded-full border px-3 py-1 ${level === value ? "border-brand-500 bg-brand-500 text-white" : "border-slate-200 dark:border-white/10"}`}>
                 {value ? t("word.level", { level: value }) : t("word.levelAll")}
               </button>
             ))}
@@ -370,7 +370,7 @@ function SetHome({ set }) {
                 <li key={getWordKey(word)} className="flex items-center gap-3 py-2">
                   <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${tone}`} aria-hidden="true" />
                   <span className="font-bold" lang="ko">{word.korean}</span>
-                  {word.level > 1 && <span className="shrink-0 rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-black text-violet-700 dark:bg-violet-500/15 dark:text-violet-200">{t("word.level", { level: word.level })}</span>}
+                  {word.level > 1 && <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-black text-blue-700 dark:bg-blue-500/15 dark:text-blue-200">{t("word.level", { level: word.level })}</span>}
                   <span className="min-w-0 flex-1 truncate text-right text-sm text-slate-500 dark:text-slate-400">{meaning(word)}</span>
                 </li>
               );

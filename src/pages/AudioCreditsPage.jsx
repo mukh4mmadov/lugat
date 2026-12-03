@@ -27,13 +27,13 @@ export default function AudioCreditsPage() {
       <ul className="mt-4 divide-y divide-slate-100 text-sm dark:divide-white/10">
         {shown.map((item) => (
           <li key={item.word} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
-            <button type="button" onClick={() => speakKorean(item.word)} className="font-black hover:text-sky-600" aria-label={t("audioCredits.listen", { word: item.word })}>
+            <button type="button" onClick={() => speakKorean(item.word)} className="font-black hover:text-brand-600" aria-label={t("audioCredits.listen", { word: item.word })}>
               🔊 {item.word}
             </button>
             <span className="text-slate-500">{item.author || "—"}</span>
             <span className="ml-auto flex gap-2 text-xs">
               {item.licenseUrl ? (
-                <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-sky-600 dark:text-sky-300">{item.license}</a>
+                <a href={item.licenseUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-brand-600 dark:text-brand-300">{item.license}</a>
               ) : (
                 <span>{item.license}</span>
               )}

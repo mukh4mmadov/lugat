@@ -19,7 +19,7 @@ const LANGS4 = ["ko", "uz", "en", "ru"];
 const TOPIK_QUESTIONS = 70;
 const FIRST_READING = 31;
 
-const field = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900";
+const field = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
 const label = "mb-1 block text-xs font-black text-slate-500";
 const smallButton = "rounded-lg px-2.5 py-1 text-xs font-black";
 
@@ -143,7 +143,7 @@ function RowsField({ row, value, onChange }) {
           <button type="button" onClick={() => write(rows.filter((_, index) => index !== rowIndex))} className={`${smallButton} mt-1 text-rose-600`}>✕ {t("studio.removeRow")}</button>
         </div>
       ))}
-      <button type="button" onClick={() => write([...rows, row.columns.map(() => "")])} className={`${smallButton} bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-200`}>+ {t("studio.addRow")}</button>
+      <button type="button" onClick={() => write([...rows, row.columns.map(() => "")])} className={`${smallButton} bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-200`}>+ {t("studio.addRow")}</button>
     </div>
   );
 }
@@ -206,7 +206,7 @@ function TopikForm({ id, data, set }) {
         <label className={label}>{t("studio.field.pdf")} {data.pdf && "✓"}<input type="file" accept="application/pdf" onChange={(event) => upload(event.target.files[0], "paper.pdf", "pdf")} className="mt-1 block w-full text-xs" /></label>
         <label className={label}>{t("studio.field.audio")} {data.audio && "✓"}<input type="file" accept="audio/mpeg" onChange={(event) => upload(event.target.files[0], "listening.mp3", "audio")} className="mt-1 block w-full text-xs" /></label>
       </div>
-      {uploading && <p role="status" className="text-xs font-bold text-sky-600">{t("studio.uploading")}</p>}
+      {uploading && <p role="status" className="text-xs font-bold text-brand-600">{t("studio.uploading")}</p>}
       {error && <p role="alert" className="text-xs font-bold text-rose-600">{error}</p>}
       <label className={label}>{t("studio.pasteAnswers")}<textarea value={paste} onChange={(event) => applyPaste(event.target.value)} rows={2} placeholder="3 2 1 2 1 2 2 4 …" className={`${field} mt-1 font-mono`} /></label>
       <details>
@@ -342,10 +342,10 @@ export default function AdminStudio() {
         <p className="mb-3 text-xs text-slate-500">{t("studio.text")}</p>
         <div className="flex flex-wrap gap-1.5">
           {KINDS.map((item) => (
-            <button key={item} type="button" aria-pressed={kind === item} onClick={() => pickKind(item)} className={`rounded-xl px-3 py-2 text-xs font-black ${kind === item ? "bg-sky-600 text-white" : "bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200"}`}>{t(`studio.kind.${item}`)}</button>
+            <button key={item} type="button" aria-pressed={kind === item} onClick={() => pickKind(item)} className={`rounded-xl px-3 py-2 text-xs font-black ${kind === item ? "bg-brand-600 text-white" : "bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-200"}`}>{t(`studio.kind.${item}`)}</button>
           ))}
         </div>
-        <button type="button" onClick={startNew} className="mt-3 rounded-xl bg-violet-600 px-4 py-2 text-sm font-black text-white">+ {t("studio.new")}</button>
+        <button type="button" onClick={startNew} className="mt-3 rounded-xl bg-blue-600 px-4 py-2 text-sm font-black text-white">+ {t("studio.new")}</button>
         {items.length > 0 && (
           <ul className="mt-3 divide-y divide-slate-100 text-sm dark:divide-white/5">
             {items.map((row) => (

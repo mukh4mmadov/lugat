@@ -18,6 +18,25 @@ function vendorChunk(id) {
   );
 }
 
+const EARLY_MODULES = [/src\/data\/lessonsData\.js$/, /src\/locales\/uz\.js$/];
+
+function preloadStartupData() {
+  return {
+    name: "preload-startup-data",
+    enforce: "post",
+    transformIndexHtml(html, ctx) {
+      if (!ctx.bundle) return html;
+      const files = Object.values(ctx.bundle)
+        .filter((chunk) => chunk.type === "chunk" && EARLY_MODULES.some((re) => re.test(chunk.facadeModuleId || "")))
+        .map((chunk) => chunk.fileName);
+      return {
+        html,
+        tags: files.map((file) => ({ tag: "link", attrs: { rel: "modulepreload", crossorigin: true, href: `/${file}` }, injectTo: "head" })),
+      };
+    },
+  };
+}
+
 export default defineConfig({
   build: {
     rollupOptions: { output: { manualChunks: vendorChunk } },
@@ -27,6 +46,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    preloadStartupData(),
     VitePWA({
       manifest: {
         name: "K-TALIM",
@@ -35,8 +55,8 @@ export default defineConfig({
           "Everything to learn Korean and prepare for TOPIK in one place: vocabulary, grammar, listening, reading, speaking and real TOPIK papers.",
         start_url: "/",
         display: "standalone",
-        background_color: "#0f172a",
-        theme_color: "#0f172a",
+        background_color: "#0D0F14",
+        theme_color: "#0D0F14",
         icons: [
           {
             src: "/icon-192.png",
@@ -67,7 +87,7 @@ export default defineConfig({
       workbox: {
         importScripts: ["/push-sw.js"],
         globPatterns: ["**/*.{js,mjs,css,html,ico,png,svg,woff2,woff,ttf,eot}"],
-        globIgnores: ["**/pdf*.{js,mjs}", "**/paper[0-9]*.js", "**/paperII*.js", "**/Admin*.js", "**/universities-*.js", "**/korea/**", "**/node_modules/**"],
+        globIgnores: ["**/pdf*.{js,mjs}", "**/paper[0-9]*.js", "**/paperII*.js", "**/Admin*.js", "**/universities-*.js", "**/korea/**", "**/vocab-[0-9]*.js", "**/node_modules/**"],
         navigateFallbackDenylist: [/\.(?:pdf|mp3)(?:$|[?#])/i],
         runtimeCaching: [
           {

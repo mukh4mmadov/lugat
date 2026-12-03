@@ -18,7 +18,7 @@ function Bars({ title, rows }) {
       <div className="flex h-36 items-end gap-0.5 border-b border-slate-200 dark:border-white/10" onMouseLeave={() => setHover(null)}>
         {rows.map((row) => (
           <div key={row.label} onMouseEnter={() => setHover(row)} onClick={() => setHover(row)} className="flex h-full min-w-0 flex-1 items-end">
-            <div className="w-full rounded-t bg-sky-500" style={{ height: `${(row.value / max) * 100}%`, minHeight: row.value ? 2 : 0 }} />
+            <div className="w-full rounded-t bg-brand-500" style={{ height: `${(row.value / max) * 100}%`, minHeight: row.value ? 2 : 0 }} />
           </div>
         ))}
       </div>

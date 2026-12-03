@@ -40,7 +40,7 @@ function DeletionRequests({ detail, busy, run, onDelete }) {
             value={note}
             onChange={(event) => setNote(event.target.value)}
             placeholder={t("admin.records.rejectNote")}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900"
           />
           <div className="flex flex-wrap gap-2">
             <button type="button" disabled={Boolean(busy)} onClick={() => run("deletionRequest", { requestId: open.id, status: "rejected", note }, t("admin.records.rejected"))} className={`${button} border border-slate-300 dark:border-white/15`}>
@@ -144,7 +144,7 @@ function SpeakingHistory({ sessions }) {
                 <div className="max-h-80 space-y-2 overflow-y-auto border-t border-slate-100 p-2.5 dark:border-white/5">
                   {loading && <p className="text-slate-500">{t("common.loading")}</p>}
                   {transcript.map((turn, index) => (
-                    <div key={index} className={`rounded-xl px-3 py-2 ${turn.role === "learner" ? "ml-6 bg-sky-50 dark:bg-sky-500/10" : "mr-6 bg-slate-100 dark:bg-white/5"}`}>
+                    <div key={index} className={`rounded-xl px-3 py-2 ${turn.role === "learner" ? "ml-6 bg-brand-50 dark:bg-brand-500/10" : "mr-6 bg-slate-100 dark:bg-white/5"}`}>
                       <p className="whitespace-pre-wrap">{turn.text || "…"}</p>
                       {turn.translation && <p className="mt-1 text-xs text-slate-500">{turn.translation}</p>}
                     </div>
@@ -174,10 +174,10 @@ function AiDirectives({ detail, busy, run }) {
           maxLength={1000}
           rows={3}
           placeholder={t("admin.ai.behaviorHint")}
-          className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-900 outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900 dark:text-white"
+          className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-normal text-slate-900 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900 dark:text-white"
         />
       </label>
-      <button type="button" disabled={Boolean(busy) || behavior === detail.aiBehavior} onClick={() => run("aiBehavior", { behavior }, t("admin.ai.saved"))} className={`${button} mt-1 bg-violet-600 text-white`}>
+      <button type="button" disabled={Boolean(busy) || behavior === detail.aiBehavior} onClick={() => run("aiBehavior", { behavior }, t("admin.ai.saved"))} className={`${button} mt-1 bg-blue-600 text-white`}>
         {t("admin.ai.save")}
       </button>
 
@@ -188,7 +188,7 @@ function AiDirectives({ detail, busy, run }) {
           onChange={(event) => setQuestion(event.target.value)}
           maxLength={300}
           placeholder={t("admin.ai.askHint")}
-          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900"
         />
         <button
           type="button"
@@ -196,7 +196,7 @@ function AiDirectives({ detail, busy, run }) {
           onClick={async () => {
             if (await run("aiAsk", { question }, t("admin.ai.asked"))) setQuestion("");
           }}
-          className={`${button} shrink-0 bg-sky-600 text-white`}
+          className={`${button} shrink-0 bg-brand-600 text-white`}
         >
           {t("admin.ai.askButton")}
         </button>
@@ -303,7 +303,7 @@ function ContactTools({ detail, busy, run }) {
   const [body, setBody] = useState("");
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState("");
-  const field = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900";
+  const field = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
 
   async function download() {
     setExporting(true);
@@ -351,7 +351,7 @@ function ContactTools({ detail, busy, run }) {
             setTitle("");
             setBody("");
           }}
-          className={`${button} bg-sky-600 text-white`}
+          className={`${button} bg-brand-600 text-white`}
         >
           {t("admin.records.notifySend")}
         </button>

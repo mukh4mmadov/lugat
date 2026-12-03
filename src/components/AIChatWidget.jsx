@@ -394,7 +394,7 @@ export default function AIChatWidget() {
              >
               <div className="flex items-center justify-between border-b border-slate-200 p-4 dark:border-white/10">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center rounded-full bg-violet-100 px-3 py-1 text-xs font-black text-violet-700 dark:bg-violet-500/15 dark:text-violet-200">
+                  <span className="inline-flex items-center rounded-full bg-blue-100 px-3 py-1 text-xs font-black text-blue-700 dark:bg-blue-500/15 dark:text-blue-200">
                     {t("aiChat.badge")}
                   </span>
                   <h3 id="ai-chat-title" className="text-lg font-black text-slate-900 dark:text-white">{t("aiChat.title")}</h3>
@@ -462,7 +462,7 @@ export default function AIChatWidget() {
                             key={s.id}
                             type="button"
                             onClick={() => loadSession(s.id)}
-                            className="w-full rounded-2xl border border-slate-200 px-4 py-3 text-left transition hover:border-violet-300 hover:bg-violet-50/50 dark:border-white/10 dark:hover:border-violet-500/30 dark:hover:bg-violet-500/10"
+                            className="w-full rounded-2xl border border-slate-200 px-4 py-3 text-left transition hover:border-blue-300 hover:bg-blue-50/50 dark:border-white/10 dark:hover:border-blue-500/30 dark:hover:bg-blue-500/10"
                           >
                             <p className="text-sm font-black text-slate-900 dark:text-white">
                               {s.title || t("aiChat.newChat")}
@@ -539,7 +539,7 @@ export default function AIChatWidget() {
                       <Link
                         to="/register"
                         onClick={() => setIsOpen(false)}
-                        className="mt-2 inline-flex rounded-xl bg-sky-500 px-4 py-2 text-sm font-black text-white"
+                        className="mt-2 inline-flex rounded-xl bg-brand-500 px-4 py-2 text-sm font-black text-white"
                       >
                         {t("aiChat.registerForMore")}
                       </Link>
@@ -549,7 +549,7 @@ export default function AIChatWidget() {
                 {!isRateLimited && quota && quota.limit <= 10 && (
                   <p className="mb-2 flex items-center justify-between gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
                     <span>{t("aiChat.freeLeft", { count: quota.remaining, limit: quota.limit })}</span>
-                    <Link to="/premium" onClick={() => setIsOpen(false)} className="font-black text-violet-600 dark:text-violet-300">
+                    <Link to="/premium" onClick={() => setIsOpen(false)} className="font-black text-blue-600 dark:text-blue-300">
                       ⭐ Premium
                     </Link>
                   </p>

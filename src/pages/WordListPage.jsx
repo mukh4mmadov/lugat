@@ -59,14 +59,14 @@ export default function WordListPage() {
     return (
       <GlassCard className="text-center">
         <h1 className="text-2xl font-black">{t("anki.noDeck")}</h1>
-        <Link to="/study" className="mt-4 inline-flex rounded-2xl bg-sky-500 px-5 py-2.5 font-black text-white">{t("anki.decks")}</Link>
+        <Link to="/study" className="mt-4 inline-flex rounded-2xl bg-brand-500 px-5 py-2.5 font-black text-white">{t("anki.decks")}</Link>
       </GlassCard>
     );
   }
 
   const status = (word) => {
     const card = readCard(progress, word.cardKey);
-    if (!card || card.state === STATE.new) return { label: t("anki.state.new"), tone: "bg-sky-500/10 text-sky-600 dark:text-sky-300" };
+    if (!card || card.state === STATE.new) return { label: t("anki.state.new"), tone: "bg-brand-500/10 text-brand-600 dark:text-brand-300" };
     if (card.state !== STATE.review) return { label: t("anki.state.learning"), tone: "bg-rose-500/10 text-rose-600 dark:text-rose-300" };
     const left = card.due - Date.now();
     return { label: left <= 0 ? t("anki.dueNow") : formatInterval(left, t), tone: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-300" };
@@ -75,12 +75,12 @@ export default function WordListPage() {
   return (
     <div className="space-y-4">
       <GlassCard className="p-5 md:p-6">
-        <Link to="/study" className="text-xs font-bold text-sky-600 dark:text-sky-300">← {t("anki.decks")}</Link>
+        <Link to="/study" className="text-xs font-bold text-brand-600 dark:text-brand-300">← {t("anki.decks")}</Link>
         <h1 className="mt-1 text-2xl font-black md:text-3xl">{t(deck.titleKey)}</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t(deck.textKey)}</p>
         {isTopik && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{t("anki.topikSource")}</p>}
         <div className="mt-4 grid gap-2 sm:grid-cols-[1fr_auto]">
-          <input value={query} onChange={(event) => { setQuery(event.target.value); setShown(PAGE); }} placeholder={t("anki.searchWords")} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900" />
+          <input value={query} onChange={(event) => { setQuery(event.target.value); setShown(PAGE); }} placeholder={t("anki.searchWords")} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900" />
           <select value={topic} onChange={(event) => { setTopic(event.target.value); setShown(PAGE); }} className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold dark:border-white/10 dark:bg-slate-900">
             <option value="">{t("anki.allTopics")}</option>
             {topics.map(([key, count]) => (
@@ -108,7 +108,7 @@ export default function WordListPage() {
               {expanded && (
                 <div className="mt-2 space-y-2 rounded-xl bg-slate-100 p-3 text-sm dark:bg-white/5">
                   <div className="flex items-center gap-2">
-                    <button type="button" onClick={() => speakKorean(word.korean, progress.settings.speechRate)} className="rounded-lg bg-sky-500/10 px-2 py-1 text-sky-600 dark:text-sky-300">🔊</button>
+                    <button type="button" onClick={() => speakKorean(word.korean, progress.settings.speechRate)} className="rounded-lg bg-brand-500/10 px-2 py-1 text-brand-600 dark:text-brand-300">🔊</button>
                     {word.romanization && <span className="font-semibold text-slate-500">[{word.romanization}]</span>}
                     {word.pos && <span className="text-xs font-bold text-slate-400">{t(`pos.${word.pos}`, { defaultValue: word.pos })}</span>}
                     {word.hanja && <span className="text-xs font-bold text-slate-400">{word.hanja}</span>}

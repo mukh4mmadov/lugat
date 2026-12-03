@@ -148,7 +148,7 @@ function Practice({ point, onFinish }) {
         <span>✓ {correctCount}</span>
       </div>
       <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-        <div className="h-full rounded-full bg-sky-500" style={{ width: `${(index / questions.length) * 100}%` }} />
+        <div className="h-full rounded-full bg-brand-500" style={{ width: `${(index / questions.length) * 100}%` }} />
       </div>
 
       {isOrder ? (
@@ -246,7 +246,7 @@ function SentenceCheck({ point }) {
       <h3 className="text-lg font-black">✍️ {t("grammar.writeOwn")}</h3>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("grammar.writeOwnText", { pattern: point.pattern })}</p>
       {!user ? (
-        <Link to="/login" className="mt-3 inline-block rounded-2xl bg-sky-600 px-4 py-2.5 text-sm font-black text-white">{t("nav.login")}</Link>
+        <Link to="/login" className="mt-3 inline-block rounded-2xl bg-brand-600 px-4 py-2.5 text-sm font-black text-white">{t("nav.login")}</Link>
       ) : (
         <form onSubmit={check} className="mt-3 space-y-3">
           <input
@@ -255,9 +255,9 @@ function SentenceCheck({ point }) {
             maxLength={200}
             lang="ko"
             placeholder={point.examples[0][0]}
-            className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-lg outline-none focus:border-sky-400 dark:border-white/10 dark:bg-white/10"
+            className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-lg outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/10"
           />
-          <button type="submit" disabled={busy || !sentence.trim()} className="rounded-2xl bg-sky-600 px-5 py-2.5 text-sm font-black text-white disabled:opacity-50">
+          <button type="submit" disabled={busy || !sentence.trim()} className="rounded-2xl bg-brand-600 px-5 py-2.5 text-sm font-black text-white disabled:opacity-50">
             {busy ? t("common.loading") : `🤖 ${t("grammar.check")}`}
           </button>
         </form>
@@ -311,17 +311,17 @@ function GrammarPoint({ pointId }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div className="flex flex-wrap items-center gap-2 px-1 text-sm font-bold">
-        <Link to="/grammar" className="text-sky-600 dark:text-sky-300">📐 {t("grammar.title")}</Link>
+        <Link to="/grammar" className="text-brand-600 dark:text-brand-300">📐 {t("grammar.title")}</Link>
         <span className="text-slate-400">/</span>
         {topik ? (
-          <Link to={`/grammar#${point.level}`} className="text-sky-600 dark:text-sky-300">{point.level === "topik2" ? "TOPIK II" : "TOPIK I"}</Link>
+          <Link to={`/grammar#${point.level}`} className="text-brand-600 dark:text-brand-300">{point.level === "topik2" ? "TOPIK II" : "TOPIK I"}</Link>
         ) : (
-          <Link to={`/topic/${point.lesson}/grammar`} className="text-sky-600 dark:text-sky-300">{t("card.lesson", { lesson: point.lesson })}</Link>
+          <Link to={`/topic/${point.lesson}/grammar`} className="text-brand-600 dark:text-brand-300">{t("card.lesson", { lesson: point.lesson })}</Link>
         )}
       </div>
 
       <GlassCard>
-        <p className="text-xs font-black uppercase tracking-widest text-sky-600 dark:text-sky-300">{where} · {t("grammar.title")}</p>
+        <p className="text-xs font-black uppercase tracking-widest text-brand-600 dark:text-brand-300">{where} · {t("grammar.title")}</p>
         <h1 className="mt-2 break-words text-3xl font-black" lang="ko">{point.pattern}</h1>
         <p className="mt-1 text-lg font-bold text-slate-600 dark:text-slate-300">{tr(point.title, language)}</p>
         {best != null && <p className="mt-2 text-sm font-black text-emerald-600">✓ {t("grammar.best", { score: best })}</p>}
@@ -329,7 +329,7 @@ function GrammarPoint({ pointId }) {
         <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 dark:border-white/10">
           {point.rules.map((rule) => (
             <div key={rule[0]} className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-slate-100 px-4 py-2.5 last:border-0 dark:border-white/5">
-              <span className="font-black text-sky-700 dark:text-sky-300" lang="ko">{rule[0]}</span>
+              <span className="font-black text-brand-700 dark:text-brand-300" lang="ko">{rule[0]}</span>
               <span className="text-sm text-slate-600 dark:text-slate-300">{rowText(rule, language)}</span>
             </div>
           ))}
@@ -361,7 +361,7 @@ function GrammarPoint({ pointId }) {
 
       <RequireAccount compact>
         {mode === "learn" && (
-          <button type="button" onClick={() => setMode("practice")} className="w-full rounded-2xl bg-sky-600 px-5 py-4 text-lg font-black text-white shadow-lg hover:bg-sky-700">
+          <button type="button" onClick={() => setMode("practice")} className="w-full rounded-2xl bg-brand-600 px-5 py-4 text-lg font-black text-white shadow-lg hover:bg-brand-700">
             🎯 {t("grammar.practice")}
           </button>
         )}
@@ -373,7 +373,7 @@ function GrammarPoint({ pointId }) {
             <p className="mt-1 text-slate-600 dark:text-slate-300">{score >= PASS_PERCENT ? t("grammar.passed") : t("grammar.notPassed", { percent: PASS_PERCENT })}</p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               <button type="button" onClick={() => { setRound(round + 1); setMode("practice"); }} className="rounded-2xl border border-slate-300 px-5 py-3 font-black dark:border-white/15">↻ {t("grammar.again")}</button>
-              {next && <Link to={`/grammar/${next.id}`} className="rounded-2xl bg-sky-600 px-5 py-3 font-black text-white">{t("grammar.nextPoint")} →</Link>}
+              {next && <Link to={`/grammar/${next.id}`} className="rounded-2xl bg-brand-600 px-5 py-3 font-black text-white">{t("grammar.nextPoint")} →</Link>}
             </div>
           </GlassCard>
         )}
@@ -382,8 +382,8 @@ function GrammarPoint({ pointId }) {
       <SentenceCheck key={point.id} point={point} />
 
       <div className="flex justify-between gap-2 text-sm font-bold">
-        {prev ? <Link to={`/grammar/${prev.id}`} className="text-sky-600 dark:text-sky-300">← <span lang="ko">{prev.pattern}</span></Link> : <span />}
-        {next ? <Link to={`/grammar/${next.id}`} className="text-right text-sky-600 dark:text-sky-300"><span lang="ko">{next.pattern}</span> →</Link> : <span />}
+        {prev ? <Link to={`/grammar/${prev.id}`} className="text-brand-600 dark:text-brand-300">← <span lang="ko">{prev.pattern}</span></Link> : <span />}
+        {next ? <Link to={`/grammar/${next.id}`} className="text-right text-brand-600 dark:text-brand-300"><span lang="ko">{next.pattern}</span> →</Link> : <span />}
       </div>
     </div>
   );

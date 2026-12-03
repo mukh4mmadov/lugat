@@ -13,7 +13,7 @@ function Cell({ text, korean, rate, label }) {
   const spoken = text.split("→")[0].replace(/[[\]]/g, "").trim();
   return (
     <td className="px-3 py-2 align-top">
-      <button type="button" onClick={() => speakKorean(spoken, rate)} aria-label={`${label}: ${spoken}`} className="inline-flex items-center gap-1.5 rounded-lg text-left font-bold text-slate-900 hover:text-sky-700 dark:text-white dark:hover:text-sky-300">
+      <button type="button" onClick={() => speakKorean(spoken, rate)} aria-label={`${label}: ${spoken}`} className="inline-flex items-center gap-1.5 rounded-lg text-left font-bold text-slate-900 hover:text-brand-700 dark:text-white dark:hover:text-brand-300">
         <span lang="ko" className="text-base">{text}</span>
         <span aria-hidden="true" className="text-xs">🔊</span>
       </button>
@@ -35,7 +35,7 @@ function Block({ block, rate }) {
     return (
       <div className="flex flex-wrap gap-2">
         {block.links.map((link) => (
-          <Link key={link.to} to={link.to} className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-black text-white hover:bg-sky-700">{link.label} →</Link>
+          <Link key={link.to} to={link.to} className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-black text-white hover:bg-brand-700">{link.label} →</Link>
         ))}
       </div>
     );
@@ -71,7 +71,7 @@ export function GuidesIndexPage() {
         {GUIDES.map((guide) => (
           <Link key={guide.slug} to={`/guides/${guide.slug}`} className="block">
             <GlassCard className="flex items-start gap-4 transition hover:-translate-y-0.5">
-              <span aria-hidden="true" className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-sky-100 text-2xl font-black text-sky-700 dark:bg-sky-500/20 dark:text-sky-200">{guide.emoji}</span>
+              <span aria-hidden="true" className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-100 text-2xl font-black text-brand-700 dark:bg-brand-500/20 dark:text-brand-200">{guide.emoji}</span>
               <span className="min-w-0">
                 <span className="block text-lg font-black text-slate-900 dark:text-white">{guide.title}</span>
                 <span className="mt-1 block text-sm text-slate-600 dark:text-slate-300">{guide.description}</span>
@@ -93,14 +93,14 @@ export function GuidePage() {
   if (!guide) return <Navigate to="/guides" replace />;
   return (
     <article className="mx-auto max-w-3xl space-y-5" lang="uz">
-      <Link to="/guides" className="px-1 text-sm font-bold text-sky-600 dark:text-sky-300">← {t("guides.title")}</Link>
+      <Link to="/guides" className="px-1 text-sm font-bold text-brand-600 dark:text-brand-300">← {t("guides.title")}</Link>
       <GlassCard>
         <h1 className="text-2xl font-black leading-tight md:text-3xl">{guide.title}</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">{guide.intro}</p>
         <nav aria-label={guide.title} className="mt-5 rounded-2xl bg-slate-100 p-4 dark:bg-white/5">
           <ol className="grid gap-1 text-sm font-bold sm:grid-cols-2">
             {guide.sections.map((section, index) => (
-              <li key={section.heading}><a href={`#section-${index + 1}`} className="text-sky-700 hover:underline dark:text-sky-300">{index + 1}. {section.heading}</a></li>
+              <li key={section.heading}><a href={`#section-${index + 1}`} className="text-brand-700 hover:underline dark:text-brand-300">{index + 1}. {section.heading}</a></li>
             ))}
           </ol>
         </nav>

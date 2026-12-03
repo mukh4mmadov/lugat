@@ -80,7 +80,7 @@ export default function TopikWordsPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <Link to="/topik" className="text-sm font-bold text-sky-600 dark:text-sky-300">← {t("topik.backToTests")}</Link>
+        <Link to="/topik" className="text-sm font-bold text-brand-600 dark:text-brand-300">← {t("topik.backToTests")}</Link>
         <h1 className="mt-2 text-2xl font-black md:text-3xl">📚 {t(isTopik2(paper) ? "topikWords.title2" : "topikWords.title", { number: paper.number })}</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("topikWords.subtitle")}</p>
       </div>
@@ -137,8 +137,8 @@ export default function TopikWordsPage() {
                   <span className="ml-2 text-sm text-slate-600 dark:text-slate-300">{meaning(word)}</span>
                   {word.example && <span className="block truncate text-xs text-slate-400" title={exampleTranslation(word.example)}>{word.example.ko}</span>}
                 </span>
-                <span className="shrink-0 rounded-full bg-violet-100 px-2 py-0.5 text-xs font-black text-violet-700 dark:bg-violet-500/20 dark:text-violet-200">×{count}</span>
-                <Link to={`/topic/${word.lesson}/study`} className="hidden shrink-0 text-xs font-bold text-sky-600 dark:text-sky-300 sm:inline">
+                <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-black text-blue-700 dark:bg-blue-500/20 dark:text-blue-200">×{count}</span>
+                <Link to={`/topic/${word.lesson}/study`} className="hidden shrink-0 text-xs font-bold text-brand-600 dark:text-brand-300 sm:inline">
                   {t("card.lesson", { lesson: word.lesson })}
                 </Link>
                 <button

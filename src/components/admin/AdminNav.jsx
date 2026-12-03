@@ -44,7 +44,7 @@ function SectionSheet({ tabs, onClose }) {
                 to={tab.to}
                 end={tab.end}
                 onClick={onClose}
-                className={({ isActive }) => `relative flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl p-2 text-center text-xs font-black ${isActive ? "bg-sky-600 text-white" : "bg-white text-slate-700 shadow-sm dark:bg-white/10 dark:text-slate-100"}`}
+                className={({ isActive }) => `relative flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl p-2 text-center text-xs font-black ${isActive ? "bg-brand-600 text-white" : "bg-white text-slate-700 shadow-sm dark:bg-white/10 dark:text-slate-100"}`}
               >
                 <span aria-hidden="true" className="text-2xl">{tab.icon}</span>
                 <span className="break-words leading-tight">{tab.label}</span>
@@ -70,7 +70,7 @@ export default function AdminNav({ tabs }) {
   return (
     <>
       <div className="sticky top-[4.5rem] z-30 -mx-1 px-1 md:hidden">
-        <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} className="flex min-h-12 w-full items-center gap-2 rounded-2xl bg-sky-600 px-4 text-left text-sm font-black text-white shadow-lg">
+        <button type="button" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)} className="flex min-h-12 w-full items-center gap-2 rounded-2xl bg-brand-600 px-4 text-left text-sm font-black text-white shadow-lg">
           <span aria-hidden="true" className="text-lg">{current.icon}</span>
           <span className="min-w-0 flex-1 truncate">{current.label}</span>
           <Badge count={unseen} />

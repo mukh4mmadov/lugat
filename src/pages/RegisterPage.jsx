@@ -30,7 +30,7 @@ function EmailSentScreen({ email }) {
   };
 
   return (
-    <div className="grid min-h-screen place-items-center bg-slate-50 px-4 dark:bg-[#07111f]">
+    <div className="grid min-h-screen place-items-center bg-slate-50 px-4 dark:bg-slate-950">
       <GlassCard className="w-full max-w-md p-8 text-center">
         <p className="text-5xl" aria-hidden="true">📬</p>
         <h1 className="mt-4 text-2xl font-black text-slate-900 dark:text-white">{t("register.checkEmailTitle")}</h1>
@@ -45,7 +45,7 @@ function EmailSentScreen({ email }) {
           {cooldown > 0 ? t("register.resendIn", { seconds: cooldown }) : t("register.resend")}
         </button>
         {status && <p role="status" className="mt-3 text-sm font-bold text-slate-600 dark:text-slate-300">{status}</p>}
-        <Link to="/login" className="mt-4 block text-sm font-black text-sky-600 dark:text-sky-300">{t("register.goToLogin")}</Link>
+        <Link to="/login" className="mt-4 block text-sm font-black text-brand-600 dark:text-brand-300">{t("register.goToLogin")}</Link>
       </GlassCard>
     </div>
   );
@@ -133,7 +133,7 @@ export default function RegisterPage() {
   if (sentTo) return <EmailSentScreen email={sentTo} />;
 
   const inputClassName =
-    "premium-input w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-base font-bold text-slate-900 shadow-sm outline-none transition focus:border-sky-400 dark:border-white/10 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500";
+    "premium-input w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-base font-bold text-slate-900 shadow-sm outline-none transition focus:border-brand-400 dark:border-white/10 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500";
   const labelClassName = "mb-1 block text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400";
   const errorText = (field, id) =>
     errors[field] && (
@@ -143,11 +143,11 @@ export default function RegisterPage() {
     );
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07111f]">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-violet-500 text-base font-black text-white shadow-lg shadow-sky-500/25">
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-base font-black text-white shadow-lg shadow-brand-500/25">
               K
             </div>
             <span className="text-sm font-black tracking-tight text-slate-900 dark:text-white">K-TALIM</span>
@@ -159,7 +159,7 @@ export default function RegisterPage() {
       <div className="mx-auto max-w-md px-4 py-8">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
           <GlassCard className="relative overflow-hidden p-6 md:p-8">
-            <div className="absolute right-4 top-4 hidden h-28 w-28 rounded-full bg-sky-300/25 blur-3xl md:block" />
+            <div className="absolute right-4 top-4 hidden h-28 w-28 rounded-full bg-brand-300/25 blur-3xl md:block" />
             <div className="mb-6 text-center">
               <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">{t("register.title")}</h1>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t("register.quickSubtitle")}</p>
@@ -250,7 +250,7 @@ export default function RegisterPage() {
 
             <p className="mt-6 text-center text-sm text-slate-600 dark:text-slate-300">
               {t("register.hasAccount")}{" "}
-              <Link to="/login" state={location.state} className="font-black text-sky-600 underline dark:text-sky-300">{t("register.login")}</Link>
+              <Link to="/login" state={location.state} className="font-black text-brand-600 underline dark:text-brand-300">{t("register.login")}</Link>
             </p>
           </GlassCard>
         </motion.div>

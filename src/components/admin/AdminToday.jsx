@@ -8,7 +8,7 @@ import { supabase } from "../../lib/supabase";
 import { Panel, ServerNotice } from "../../pages/AdminPage";
 
 const button = "rounded-xl px-3 py-2 text-xs font-black disabled:opacity-50";
-const primary = `${button} bg-sky-600 text-white`;
+const primary = `${button} bg-brand-600 text-white`;
 const plain = `${button} border border-slate-300 dark:border-white/15`;
 const row = "rounded-2xl border border-slate-100 p-3 text-sm dark:border-white/5";
 
@@ -36,7 +36,7 @@ function TicketRow({ ticket, onDone }) {
     <li className={row}>
       <p className="text-xs font-bold text-slate-500">{ticket.email} · {timeAgo(ticket.created_at, i18n.language)}</p>
       <p className="mt-1 whitespace-pre-wrap break-words">{ticket.text}</p>
-      <textarea value={text} onChange={(event) => setText(event.target.value)} rows={2} maxLength={4000} placeholder={t("adminToday.replyPlaceholder")} aria-label={t("adminToday.replyPlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900" />
+      <textarea value={text} onChange={(event) => setText(event.target.value)} rows={2} maxLength={4000} placeholder={t("adminToday.replyPlaceholder")} aria-label={t("adminToday.replyPlaceholder")} className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900" />
       {failed && <p role="alert" className="mt-1 text-xs font-bold text-rose-600">{t("feedback.adminSaveError")}</p>}
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" disabled={busy || !text.trim()} onClick={() => send(true)} className={primary}>{t("adminToday.sendClose")}</button>

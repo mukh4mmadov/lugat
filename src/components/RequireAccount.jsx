@@ -14,7 +14,7 @@ export function AccountPrompt({ compact = false }) {
       <h2 className="mt-2 text-xl font-black md:text-2xl">{t("account.requiredTitle")}</h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-300">{t("account.requiredText")}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-2">
-        <Link to="/register" onClick={remember} className="rounded-2xl bg-sky-500 px-6 py-3 font-black text-white shadow-lg shadow-sky-500/25">{t("account.signUp")}</Link>
+        <Link to="/register" onClick={remember} className="rounded-2xl bg-brand-500 px-6 py-3 font-black text-white shadow-lg shadow-brand-500/25">{t("account.signUp")}</Link>
         <Link to="/login" onClick={remember} className="rounded-2xl border border-slate-300 px-6 py-3 font-black dark:border-white/15">{t("account.logIn")}</Link>
       </div>
     </GlassCard>

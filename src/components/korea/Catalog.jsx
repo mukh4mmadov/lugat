@@ -6,7 +6,7 @@ import { UNIVERSITIES } from "../../data/korea/universities";
 import { formatSom, formatWon, regionName, uniName, useWonRate } from "../../lib/studyKorea";
 
 const PAGE = 24;
-const input = "rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900";
+const input = "rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
 
 export function SourceNote({ sources, field }) {
   const { t } = useTranslation();
@@ -59,7 +59,7 @@ function UniversityCard({ uni, selected, onToggle, rate }) {
       </p>
       <div className="mt-auto flex gap-2 pt-3">
         <Link to={`/korea/u/${uni.id}`} className="flex-1 rounded-xl bg-slate-950 px-3 py-2 text-center text-xs font-black text-white dark:bg-white dark:text-slate-950">{t("korea.details")}</Link>
-        <button type="button" onClick={() => onToggle(uni.id)} aria-pressed={selected} className={`rounded-xl px-3 py-2 text-xs font-black ${selected ? "bg-sky-600 text-white" : "border border-slate-300 dark:border-white/15"}`}>
+        <button type="button" onClick={() => onToggle(uni.id)} aria-pressed={selected} className={`rounded-xl px-3 py-2 text-xs font-black ${selected ? "bg-brand-600 text-white" : "border border-slate-300 dark:border-white/15"}`}>
           {selected ? "✓ " : "+ "}{t("korea.compare")}
         </button>
       </div>
@@ -188,11 +188,11 @@ export default function Catalog() {
         <button type="button" onClick={() => setShown(shown + PAGE)} className="w-full rounded-2xl border border-slate-300 px-4 py-3 text-sm font-black dark:border-white/15">{t("korea.showMore", { count: list.length - shown })}</button>
       )}
       {compare.length > 0 && (
-        <div className="sticky bottom-20 z-30 flex items-center justify-between gap-3 rounded-2xl bg-sky-600 px-4 py-3 text-white shadow-xl md:bottom-4">
+        <div className="sticky bottom-20 z-30 flex items-center justify-between gap-3 rounded-2xl bg-brand-600 px-4 py-3 text-white shadow-xl md:bottom-4">
           <span className="text-sm font-black">{t("korea.selected", { count: compare.length })}</span>
           <span className="flex gap-2">
             <button type="button" onClick={() => setCompare([])} className="rounded-xl bg-white/20 px-3 py-1.5 text-xs font-black">{t("common.cancel")}</button>
-            <button type="button" disabled={compare.length < 2} onClick={() => setComparing(true)} className="rounded-xl bg-white px-3 py-1.5 text-xs font-black text-sky-700 disabled:opacity-50">{t("korea.compareNow")}</button>
+            <button type="button" disabled={compare.length < 2} onClick={() => setComparing(true)} className="rounded-xl bg-white px-3 py-1.5 text-xs font-black text-brand-700 disabled:opacity-50">{t("korea.compareNow")}</button>
           </span>
         </div>
       )}

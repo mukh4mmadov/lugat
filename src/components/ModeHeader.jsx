@@ -23,7 +23,7 @@ export default function ModeHeader({ lesson, review = false, weak = false, list 
   return (
     <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
       <div>
-        <Link to="/study" className="text-sm font-black text-sky-600 dark:text-sky-300">
+        <Link to="/study" className="text-sm font-black text-brand-600 dark:text-brand-300">
           ← {t("anki.decks")}
         </Link>
         <h1 className="mt-2 text-2xl font-black tracking-tight md:text-4xl">

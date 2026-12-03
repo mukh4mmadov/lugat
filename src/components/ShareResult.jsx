@@ -29,7 +29,7 @@ export default function ShareResult({ card, text, fileName = "k-talim-result" })
 
   return (
     <>
-      <button type="button" onClick={share} className="action-btn inline-flex items-center gap-2 bg-sky-500 text-white">
+      <button type="button" onClick={share} className="action-btn inline-flex items-center gap-2 bg-brand-500 text-white">
         <span aria-hidden="true">📤</span> {t("shareResult.button")}
       </button>
       {open &&
@@ -55,7 +55,7 @@ export default function ShareResult({ card, text, fileName = "k-talim-result" })
                   href={`https://t.me/share/url?url=${encodeURIComponent(SITE_URL)}&text=${encodeURIComponent(text)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-2xl bg-sky-500 px-4 py-3 text-center text-sm font-black text-white"
+                  className="rounded-2xl bg-brand-500 px-4 py-3 text-center text-sm font-black text-white"
                 >
                   ✈ {t("shareResult.telegram")}
                 </a>

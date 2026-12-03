@@ -13,7 +13,7 @@ export default function NotFoundPage() {
     return () => meta.remove();
   }, []);
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07111f] flex items-center justify-center px-4">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center px-4">
       <GlassCard className="mx-auto max-w-xl text-center p-8">
         <h1 className="text-6xl font-black text-slate-900 dark:text-white">404</h1>
         <h2 className="mt-4 text-2xl font-black text-slate-800 dark:text-white">{t("notFound.title")}</h2>

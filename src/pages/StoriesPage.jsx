@@ -89,7 +89,7 @@ export function LessonStoriesPage() {
         ) : (
           <p className="mt-4 rounded-2xl bg-slate-100 px-4 py-3 text-sm font-bold dark:bg-white/10">🚧 {t("stories.comingSoon")}</p>
         )}
-        <Link to="/stories" className="mt-4 inline-block text-sm font-bold text-sky-600 dark:text-sky-300">{t("stories.all")} →</Link>
+        <Link to="/stories" className="mt-4 inline-block text-sm font-bold text-brand-600 dark:text-brand-300">{t("stories.all")} →</Link>
       </GlassCard>
     </div>
   );
@@ -150,7 +150,7 @@ function Questions({ story, onDone }) {
             <div className="mt-2 flex flex-wrap gap-2">
               {options.map((option, optionIndex) => {
                 const chosen = answers[index] === optionIndex;
-                const tone = checked ? (optionIndex === right ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10" : chosen ? "border-rose-500 bg-rose-50 dark:bg-rose-500/10" : "opacity-60") : chosen ? "border-sky-500 bg-sky-50 dark:bg-sky-500/10" : "";
+                const tone = checked ? (optionIndex === right ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-500/10" : chosen ? "border-rose-500 bg-rose-50 dark:bg-rose-500/10" : "opacity-60") : chosen ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "";
                 return (
                   <button key={option} type="button" disabled={checked} onClick={() => setAnswers({ ...answers, [index]: optionIndex })} className={`rounded-xl border-2 border-slate-200 px-3 py-2 font-bold dark:border-white/10 ${tone}`} lang="ko">
                     {option}
@@ -169,7 +169,7 @@ function Questions({ story, onDone }) {
             setChecked(true);
             onDone(Math.round((score / story.questions.length) * 100));
           }}
-          className="mt-5 w-full rounded-2xl bg-sky-600 px-5 py-3 font-black text-white disabled:opacity-40"
+          className="mt-5 w-full rounded-2xl bg-brand-600 px-5 py-3 font-black text-white disabled:opacity-40"
         >
           {t("stories.check")}
         </button>
@@ -245,9 +245,9 @@ function StoryReader({ storyId }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div className="flex flex-wrap items-center gap-2 px-1 text-sm font-bold">
-        <Link to="/stories" className="text-sky-600 dark:text-sky-300">📖 {t("stories.title")}</Link>
+        <Link to="/stories" className="text-brand-600 dark:text-brand-300">📖 {t("stories.title")}</Link>
         <span className="text-slate-400">/</span>
-        <Link to={`/topic/${story.lesson}/stories`} className="text-sky-600 dark:text-sky-300">{t("card.lesson", { lesson: story.lesson })}</Link>
+        <Link to={`/topic/${story.lesson}/stories`} className="text-brand-600 dark:text-brand-300">{t("card.lesson", { lesson: story.lesson })}</Link>
       </div>
 
       <GlassCard>
@@ -277,7 +277,7 @@ function StoryReader({ storyId }) {
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("stories.lockedText")}</p>
           <p className="mt-4 select-none text-lg font-bold blur-[3px]" lang="ko" aria-hidden="true">{story.lines[0][0]} {story.lines[1][0]}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <Link to="/premium" className="rounded-2xl bg-violet-600 px-5 py-3 font-black text-white">⭐ {t("stories.getPremium")}</Link>
+            <Link to="/premium" className="rounded-2xl bg-blue-600 px-5 py-3 font-black text-white">⭐ {t("stories.getPremium")}</Link>
             {siblings[0] && siblings[0].id !== story.id && <Link to={`/stories/${siblings[0].id}`} className="rounded-2xl border border-slate-300 px-5 py-3 font-black dark:border-white/15">{t("stories.readFree")}</Link>}
           </div>
         </GlassCard>
@@ -307,7 +307,7 @@ function StoryReader({ storyId }) {
                   <div className="flex items-start gap-2">
                     <p className="flex-1 text-xl leading-9" lang="ko">
                       {line[0].split(" ").map((part, partIndex) => (
-                        <button key={partIndex} type="button" onClick={() => setToken(part)} className="mr-1.5 rounded-md px-0.5 hover:bg-sky-100 dark:hover:bg-sky-500/20">
+                        <button key={partIndex} type="button" onClick={() => setToken(part)} className="mr-1.5 rounded-md px-0.5 hover:bg-brand-100 dark:hover:bg-brand-500/20">
                           {part}
                         </button>
                       ))}
@@ -334,7 +334,7 @@ function StoryReader({ storyId }) {
             />
           </RequireAccount>
           {done && next && (
-            <Link to={`/stories/${next.id}`} className="block rounded-2xl bg-sky-600 px-5 py-3 text-center font-black text-white">
+            <Link to={`/stories/${next.id}`} className="block rounded-2xl bg-brand-600 px-5 py-3 text-center font-black text-white">
               {t("stories.next")}: {next.emoji} <span lang="ko">{next.title.ko}</span> →
             </Link>
           )}

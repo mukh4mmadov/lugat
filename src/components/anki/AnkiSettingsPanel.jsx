@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { DEFAULT_ANKI_SETTINGS, formatSteps, parseSteps } from "../../lib/fsrs";
 import { clearSuspended, selectAnkiOptions, setAnkiSettings, setAutoSpeak, setSpeechRate } from "../../store";
 
-const field = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900";
+const field = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
 
 function Row({ label, hint, children }) {
   return (
@@ -20,7 +20,7 @@ function Row({ label, hint, children }) {
 function Toggle({ checked, onChange, label, hint }) {
   return (
     <label className="flex cursor-pointer items-start gap-3 rounded-xl p-1">
-      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-sky-500" />
+      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-brand-500" />
       <span>
         <span className="block text-sm font-black">{label}</span>
         {hint && <span className="block text-xs text-slate-500 dark:text-slate-400">{hint}</span>}
@@ -120,7 +120,7 @@ export default function AnkiSettingsPanel({ onClose }) {
 
             <Section title={t("anki.settings.fsrs")}>
               <Row label={`${t("anki.settings.retention")}: ${Math.round(options.desiredRetention * 100)}%`} hint={t("anki.settings.retentionHint")}>
-                <input type="range" min="0.7" max="0.97" step="0.01" value={options.desiredRetention} onChange={(event) => save({ desiredRetention: Number(event.target.value) })} className="w-full accent-sky-500" />
+                <input type="range" min="0.7" max="0.97" step="0.01" value={options.desiredRetention} onChange={(event) => save({ desiredRetention: Number(event.target.value) })} className="w-full accent-brand-500" />
               </Row>
               <Row label={t("anki.settings.maxInterval")} hint={t("anki.settings.maxIntervalHint")}>
                 <input type="number" min="1" max="36500" value={options.maximumInterval} onChange={number("maximumInterval", 1, 36500)} className={field} />
@@ -136,7 +136,7 @@ export default function AnkiSettingsPanel({ onClose }) {
             <Section title={t("anki.settings.display")}>
               <Toggle checked={autoSpeak !== false} label={t("anki.settings.autoAudio")} onChange={(checked) => dispatch(setAutoSpeak(checked))} />
               <Row label={`${t("anki.settings.speechRate")}: ${Number(speechRate || 0.82).toFixed(2)}×`}>
-                <input type="range" min="0.5" max="1.3" step="0.05" value={speechRate || 0.82} onChange={(event) => dispatch(setSpeechRate(Number(event.target.value)))} className="w-full accent-sky-500" />
+                <input type="range" min="0.5" max="1.3" step="0.05" value={speechRate || 0.82} onChange={(event) => dispatch(setSpeechRate(Number(event.target.value)))} className="w-full accent-brand-500" />
               </Row>
               <Toggle checked={options.showRomanization} label={t("anki.settings.romanization")} onChange={(checked) => save({ showRomanization: checked })} />
               <Toggle checked={options.showExample} label={t("anki.settings.example")} onChange={(checked) => save({ showExample: checked })} />

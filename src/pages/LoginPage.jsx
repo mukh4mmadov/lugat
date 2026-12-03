@@ -93,14 +93,14 @@ export default function LoginPage() {
   };
 
   const inputClassName =
-    "premium-input w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-base font-bold text-slate-900 shadow-sm outline-none transition focus:border-sky-400 dark:border-white/10 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500";
+    "premium-input w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-base font-bold text-slate-900 shadow-sm outline-none transition focus:border-brand-400 dark:border-white/10 dark:bg-white/10 dark:text-white dark:placeholder:text-slate-500";
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07111f]">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-violet-500 text-base font-black text-white shadow-lg shadow-sky-500/25">
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-base font-black text-white shadow-lg shadow-brand-500/25">
               K
             </div>
             <span className="text-sm font-black tracking-tight text-slate-900 dark:text-white">
@@ -118,7 +118,7 @@ export default function LoginPage() {
           transition={{ duration: 0.4 }}
         >
           <GlassCard className="relative overflow-hidden p-6 md:p-10">
-            <div className="absolute right-4 top-4 hidden h-28 w-28 rounded-full bg-sky-300/25 blur-3xl md:block" />
+            <div className="absolute right-4 top-4 hidden h-28 w-28 rounded-full bg-brand-300/25 blur-3xl md:block" />
             <div className="mb-8 text-center">
               <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white md:text-4xl">
                 {t("login.title")}
@@ -196,7 +196,7 @@ export default function LoginPage() {
                 <div />
                 <Link
                   to="/forgot-password"
-                  className="text-xs font-bold text-sky-600 underline dark:text-sky-300"
+                  className="text-xs font-bold text-brand-600 underline dark:text-brand-300"
                 >
                   {t("login.forgotPassword")}
                 </Link>
@@ -284,7 +284,7 @@ export default function LoginPage() {
               {t("login.noAccount")}{" "}
               <Link
                 to="/register"
-                className="font-black text-sky-600 underline dark:text-sky-300"
+                className="font-black text-brand-600 underline dark:text-brand-300"
               >
                 {t("login.signUp")}
               </Link>

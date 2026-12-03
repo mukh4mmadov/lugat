@@ -88,7 +88,7 @@ export default function AdminVoices() {
         {job ? (
           <div className="mt-3">
             <div className="h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-              <div className="h-full bg-violet-500 transition-all" style={{ width: `${job.total ? (job.done / job.total) * 100 : 100}%` }} />
+              <div className="h-full bg-blue-500 transition-all" style={{ width: `${job.total ? (job.done / job.total) * 100 : 100}%` }} />
             </div>
             <p className="mt-2 text-sm font-bold">{t("voices.aiProgress", { done: job.done, total: job.total, failed: job.failed.length })}</p>
             {job.running && <button type="button" onClick={() => (stopRef.current = true)} className="mt-2 rounded-xl border border-slate-300 px-3 py-2 text-xs font-black dark:border-white/15">{t("voices.stopJob")}</button>}
@@ -100,7 +100,7 @@ export default function AdminVoices() {
             )}
           </div>
         ) : (
-          <button type="button" disabled={!stored || !missing.length} onClick={generate} className="mt-3 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-black text-white disabled:opacity-50">
+          <button type="button" disabled={!stored || !missing.length} onClick={generate} className="mt-3 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-black text-white disabled:opacity-50">
             {t("voices.aiButton", { count: missing.length })}
           </button>
         )}
@@ -145,7 +145,7 @@ export default function AdminVoices() {
           {words.filter((word) => filter === "all" || status[word.korean] === filter).map((word) => (
             <li key={word.korean} className="flex items-center gap-3 py-1.5">
               <span className="w-6 text-center">{BADGE[status[word.korean]]}</span>
-              <button type="button" onClick={() => speakKorean(word.korean)} className="font-black hover:text-sky-600">{word.korean}</button>
+              <button type="button" onClick={() => speakKorean(word.korean)} className="font-black hover:text-brand-600">{word.korean}</button>
               <span className="min-w-0 flex-1 truncate text-slate-500">{word.meaning}</span>
               {stored?.[word.korean] && <span className="hidden text-xs text-slate-400 sm:inline">{stored[word.korean].speaker}</span>}
               {stored?.[word.korean] && (

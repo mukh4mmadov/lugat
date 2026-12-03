@@ -4,7 +4,7 @@ import GlassCard from "./GlassCard";
 import { lessonAudio } from "../data/lessonAudio";
 
 const chip = (active) =>
-  `rounded-xl border px-3 py-2 text-sm font-black transition ${active ? "border-sky-400 bg-sky-500/10 text-sky-700 dark:text-sky-200" : "border-slate-200 dark:border-white/10"}`;
+  `rounded-xl border px-3 py-2 text-sm font-black transition ${active ? "border-brand-400 bg-brand-500/10 text-brand-700 dark:text-brand-200" : "border-slate-200 dark:border-white/10"}`;
 
 export default function LessonAudio({ lesson }) {
   const { t, i18n } = useTranslation();
@@ -35,7 +35,7 @@ export default function LessonAudio({ lesson }) {
           <span className="font-black">{t("lessonAudio.title")}</span>
           <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">{t("lessonAudio.beta")}</span>
         </span>
-        <span className="text-sm font-bold text-sky-600 dark:text-sky-300">{open ? "▲" : t("lessonAudio.open")}</span>
+        <span className="text-sm font-bold text-brand-600 dark:text-brand-300">{open ? "▲" : t("lessonAudio.open")}</span>
       </button>
       {open && (
         <div className="mt-3 space-y-3">
@@ -59,7 +59,7 @@ export default function LessonAudio({ lesson }) {
           <audio key={current.url} controls preload="none" src={current.url} onPlay={setMetadata} className="w-full">
             <track kind="captions" />
           </audio>
-          <a href={`${current.url}?download=K-TALIM-${lesson}-${language}-${kind}.mp3`} className="inline-flex text-sm font-bold text-sky-600 dark:text-sky-300">⬇ {t("lessonAudio.download")}</a>
+          <a href={`${current.url}?download=K-TALIM-${lesson}-${language}-${kind}.mp3`} className="inline-flex text-sm font-bold text-brand-600 dark:text-brand-300">⬇ {t("lessonAudio.download")}</a>
         </div>
       )}
     </GlassCard>

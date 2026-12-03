@@ -95,9 +95,9 @@ export function MessageThread({ messages, viewer, onDelete }) {
               <div
                 className={`whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-[15px] leading-6 ${
                   mine
-                    ? "rounded-br-md bg-sky-600 text-white"
+                    ? "rounded-br-md bg-brand-600 text-white"
                     : message.role === "admin"
-                      ? "rounded-bl-md border border-violet-200 bg-violet-50 text-slate-900 dark:border-violet-400/20 dark:bg-violet-500/10 dark:text-slate-100"
+                      ? "rounded-bl-md border border-blue-200 bg-blue-50 text-slate-900 dark:border-blue-400/20 dark:bg-blue-500/10 dark:text-slate-100"
                       : "rounded-bl-md border border-slate-200 bg-white text-slate-900 dark:border-white/10 dark:bg-white/5 dark:text-slate-100"
                 }`}
               >

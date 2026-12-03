@@ -91,7 +91,7 @@ export default function AdminSearch({ tabs, inline = false, onPick }) {
         }}
         placeholder={t("adminSearch.placeholder")}
         aria-label={t("adminSearch.placeholder")}
-        className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-base outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900 md:text-sm"
+        className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-base outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900 md:text-sm"
       />
       {results}
     </div>

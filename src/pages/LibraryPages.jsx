@@ -346,7 +346,7 @@ export function StatsPage() {
           </div>
           <div className="mt-2 h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400"
+              className="h-full rounded-full bg-brand-500"
               style={{ width: `${masteryOverview.overallPercent}%` }}
             />
           </div>
@@ -370,7 +370,7 @@ export function StatsPage() {
               🏆 {t("xp.badgesEarned", { count: earnedBadges.length, total: BADGES.length })}
             </p>
             <p className="mt-1 text-2xl tracking-wider">{earnedBadges.slice(-8).map((badge) => badge.icon).join(" ") || "🔒"}</p>
-            <p className="mt-2 text-sm font-black text-sky-600 dark:text-sky-300">{t("xp.seeAchievements")} →</p>
+            <p className="mt-2 text-sm font-black text-brand-600 dark:text-brand-300">{t("xp.seeAchievements")} →</p>
           </Link>
         </GlassCard>
         <GlassCard>
@@ -617,7 +617,7 @@ export function SettingsPage() {
           <p className="mt-2 text-slate-600 dark:text-slate-300">
             {t("settings.pronunciationText")}
           </p>
-          <Link to="/credits/audio" className="mt-2 inline-block text-sm font-bold text-sky-600 dark:text-sky-300">
+          <Link to="/credits/audio" className="mt-2 inline-block text-sm font-bold text-brand-600 dark:text-brand-300">
             {t("audioCredits.link")} →
           </Link>
         </div>
@@ -672,7 +672,7 @@ export function SettingsPage() {
                 }
                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition ${
                   progress.settings.autoSpeak
-                    ? "bg-sky-500"
+                    ? "bg-brand-500"
                     : "bg-slate-200 dark:bg-white/10"
                 }`}
               >
@@ -835,7 +835,7 @@ function Header({ title, badge }) {
 function PracticeListLink({ to, count }) {
   const { t } = useTranslation();
   return (
-    <Link to={to} className="mb-4 inline-flex rounded-2xl bg-sky-500 px-5 py-2.5 text-sm font-black text-white shadow-lg shadow-sky-500/25">
+    <Link to={to} className="mb-4 inline-flex rounded-2xl bg-brand-500 px-5 py-2.5 text-sm font-black text-white shadow-lg shadow-brand-500/25">
       ▶ {t("library.practiceList", { count })}
     </Link>
   );
@@ -880,7 +880,7 @@ function WordGrid({
                   {mastery && <MasteryBadge level={mastery.level} size="xs" />}
                 </div>
                 {word.romanization && (
-                  <p className="font-semibold text-sky-600 dark:text-sky-300">
+                  <p className="font-semibold text-brand-600 dark:text-brand-300">
                     {word.romanization}
                   </p>
                 )}
@@ -911,7 +911,7 @@ function WordGrid({
 function Metric({ label, value, tone }) {
   const toneColors = {
     green: "text-emerald-600 dark:text-emerald-300",
-    sky: "text-sky-600 dark:text-sky-300",
+    sky: "text-brand-600 dark:text-brand-300",
     amber: "text-amber-600 dark:text-amber-300",
     slate: "text-slate-600 dark:text-slate-300",
   };

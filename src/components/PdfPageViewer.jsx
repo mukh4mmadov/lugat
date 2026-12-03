@@ -81,7 +81,7 @@ export default function PdfPageViewer({ url, page, className = "", maxHeightClas
           </span>
           <button type="button" className={controlClass} disabled={pageCount > 0 && currentPage >= pageCount} onClick={() => setCurrentPage((value) => value + 1)} aria-label={t("topik.pdfNextPage")}>›</button>
           {page && currentPage !== page && (
-            <button type="button" className="ml-1 rounded-lg bg-sky-100 px-2 py-1 text-xs font-black text-sky-700 dark:bg-sky-500/15 dark:text-sky-200" onClick={() => setCurrentPage(page)}>
+            <button type="button" className="ml-1 rounded-lg bg-brand-100 px-2 py-1 text-xs font-black text-brand-700 dark:bg-brand-500/15 dark:text-brand-200" onClick={() => setCurrentPage(page)}>
               {t("topik.pdfBackToQuestion")}
             </button>
           )}
@@ -97,7 +97,7 @@ export default function PdfPageViewer({ url, page, className = "", maxHeightClas
         <canvas ref={canvasRef} className={`block ${status === "error" ? "hidden" : ""}`} aria-label={t("topik.paperPage", { number: currentPage })} role="img" />
         {(status === "loading" || status === "rendering") && (
           <div className={`flex items-center justify-center gap-3 p-10 text-sm font-bold text-slate-500 ${status === "rendering" ? "absolute inset-0 bg-white/60" : "min-h-[24rem]"}`}>
-            <span className="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-sky-500" />
+            <span className="h-6 w-6 animate-spin rounded-full border-2 border-slate-300 border-t-brand-500" />
             {t("topik.loadingPaper")}
           </div>
         )}
@@ -105,7 +105,7 @@ export default function PdfPageViewer({ url, page, className = "", maxHeightClas
           <div className="flex min-h-[20rem] flex-col items-center justify-center gap-3 p-8 text-center">
             <p className="font-bold text-rose-600">{t("topik.paperError")}</p>
             <button type="button" onClick={() => setReloadKey((value) => value + 1)} className="rounded-xl bg-slate-950 px-4 py-2 text-sm font-bold text-white">{t("topik.retry")}</button>
-            <a href={`${url}#page=${currentPage}`} target="_blank" rel="noreferrer" className="text-sm font-bold text-sky-600 underline">{t("topik.openPaperPage", { number: currentPage })}</a>
+            <a href={`${url}#page=${currentPage}`} target="_blank" rel="noreferrer" className="text-sm font-bold text-brand-600 underline">{t("topik.openPaperPage", { number: currentPage })}</a>
           </div>
         )}
       </div>

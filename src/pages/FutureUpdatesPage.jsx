@@ -110,7 +110,7 @@ export default function FutureUpdatesPage() {
       case "COMING SOON":
       case "KELAJAKDA":
       case "СКОРО":
-        return "bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300";
+        return "bg-brand-100 text-brand-700 dark:bg-brand-900/30 dark:text-brand-300";
       case "COMPLETED":
       case "TUGALLANGAN":
       case "ЗАВЕРШЕНО":
@@ -118,7 +118,7 @@ export default function FutureUpdatesPage() {
       case "FUTURE":
       case "KELAJAK":
       case "В БУДУЩЕМ":
-        return "bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300";
+        return "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300";
       default:
         return "bg-slate-100 text-slate-700 dark:bg-slate-900/30 dark:text-slate-300";
     }
@@ -185,7 +185,7 @@ export default function FutureUpdatesPage() {
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-sky-500 px-4 py-2 text-sm font-bold text-white shadow-lg"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-brand-500 px-4 py-2 text-sm font-bold text-white shadow-lg"
           >
             <span className="text-lg">🚀</span>
             {t("roadmap.comingSoon")}
@@ -247,7 +247,7 @@ export default function FutureUpdatesPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-sky-500 px-4 py-2 text-sm font-bold text-white">
+              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-brand-500 px-4 py-2 text-sm font-bold text-white">
                 {t("roadmap.timeline.next")}
               </div>
               <div className="flex-1 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50">
@@ -261,7 +261,7 @@ export default function FutureUpdatesPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-violet-500 px-4 py-2 text-sm font-bold text-white">
+              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-blue-500 px-4 py-2 text-sm font-bold text-white">
                 {t("roadmap.timeline.later")}
               </div>
               <div className="flex-1 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50">
@@ -274,7 +274,7 @@ export default function FutureUpdatesPage() {
             </div>
 
             <div className="flex items-start gap-4">
-              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-500 px-4 py-2 text-sm font-bold text-white">
+              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-blue-500 px-4 py-2 text-sm font-bold text-white">
                 {t("roadmap.timeline.future")}
               </div>
               <div className="flex-1 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50">
@@ -307,7 +307,7 @@ export default function FutureUpdatesPage() {
               <button
                 type="button"
                 onClick={() => navigate("/study")}
-                className="rounded-2xl bg-gradient-to-r from-sky-500 to-violet-500 px-8 py-3 font-black text-white transition hover:scale-105 shadow-lg"
+                className="rounded-2xl bg-brand-500 px-8 py-3 font-black text-white transition hover:scale-105 shadow-lg"
               >
                 {t("roadmap.cta.button")}
               </button>

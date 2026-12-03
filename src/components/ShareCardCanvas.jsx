@@ -11,10 +11,10 @@ const PALETTE = {
   bgSecondary: "#1e293b",
   textPrimary: "#f8fafc",
   textSecondary: "#94a3b8",
-  sky: "#38bdf8",
+  sky: "#FF6B6E",
   emerald: "#34d399",
   amber: "#fbbf24",
-  violet: "#a78bfa",
+  violet: "#6FA3FF",
   rose: "#fb7185",
 };
 

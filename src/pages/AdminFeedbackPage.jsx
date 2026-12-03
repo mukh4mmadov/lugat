@@ -37,7 +37,7 @@ const matchesView = (ticket, view) => (inViewFilter[view] ? inViewFilter[view](t
 const average = (values) => (values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null);
 
 const control =
-  "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900";
+  "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
 
 function personLabel(people, id, fallback) {
   if (!id) return fallback;
@@ -96,7 +96,7 @@ function Insights({ stats, onTag }) {
             <span
               key={day.date}
               title={`${formatDate(day.date, i18n.language)}: ${day.count}`}
-              className="block flex-1 rounded-t-[3px] bg-sky-500 dark:bg-sky-400"
+              className="block flex-1 rounded-t-[3px] bg-brand-500 dark:bg-brand-400"
               style={{ height: day.count ? `${Math.max(6, (day.count / max) * 100)}%` : "2px", opacity: day.count ? 1 : 0.35 }}
             />
           ))}
@@ -112,7 +112,7 @@ function Insights({ stats, onTag }) {
             <div key={id} className="grid grid-cols-[8rem_1fr_2rem] items-center gap-2 text-sm">
               <span className="truncate font-bold"><CategoryLabel category={id} /></span>
               <span className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10">
-                <span className="block h-full rounded-full bg-violet-500" style={{ width: `${((stats.byCategory[id] || 0) / categoryMax) * 100}%` }} />
+                <span className="block h-full rounded-full bg-blue-500" style={{ width: `${((stats.byCategory[id] || 0) / categoryMax) * 100}%` }} />
               </span>
               <span className="text-right text-xs font-black tabular-nums">{stats.byCategory[id] || 0}</span>
             </div>
@@ -121,7 +121,7 @@ function Insights({ stats, onTag }) {
         {stats.tags.length > 0 && (
           <div className="mt-4 flex flex-wrap gap-1.5">
             {stats.tags.map(([tag, count]) => (
-              <button key={tag} type="button" onClick={() => onTag(tag)} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold hover:bg-sky-100 dark:bg-white/10 dark:hover:bg-sky-500/20">
+              <button key={tag} type="button" onClick={() => onTag(tag)} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold hover:bg-brand-100 dark:bg-white/10 dark:hover:bg-brand-500/20">
                 #{tag} · {count}
               </button>
             ))}
@@ -144,7 +144,7 @@ function TagEditor({ tags, suggestions, onChange }) {
   return (
     <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-white p-1.5 dark:border-white/10 dark:bg-slate-900">
       {tags.map((tag) => (
-        <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-xs font-bold text-sky-800 dark:bg-sky-500/20 dark:text-sky-100">
+        <span key={tag} className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-bold text-brand-800 dark:bg-brand-500/20 dark:text-brand-100">
           #{tag}
           <button type="button" aria-label={`${t("feedback.delete")} ${tag}`} onClick={() => onChange(tags.filter((item) => item !== tag))} className="opacity-70 hover:opacity-100">×</button>
         </span>
@@ -354,7 +354,7 @@ function TicketDetail({ ticket, tickets, people, admins, currentUserId, savedRep
     <article className="flex min-h-0 flex-1 flex-col">
       <header className="relative border-b border-slate-200 p-4 dark:border-white/10">
         <div className="mb-3 flex items-center gap-2 lg:absolute lg:right-4 lg:top-3 lg:mb-0">
-          <button type="button" onClick={onBack} className="text-sm font-bold text-sky-600 dark:text-sky-300 lg:hidden">‹ {t("admin.feedback.back")}</button>
+          <button type="button" onClick={onBack} className="text-sm font-bold text-brand-600 dark:text-brand-300 lg:hidden">‹ {t("admin.feedback.back")}</button>
           <span className="ml-auto flex gap-1">
             <button type="button" disabled={!prevId} onClick={() => onSelect(prevId)} aria-label={t("admin.feedback.prev")} title={`${t("admin.feedback.prev")} (K)`} className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 font-black disabled:opacity-30 dark:border-white/10">↑</button>
             <button type="button" disabled={!nextId} onClick={() => onSelect(nextId)} aria-label={t("admin.feedback.next")} title={`${t("admin.feedback.next")} (J)`} className="grid h-8 w-8 place-items-center rounded-lg border border-slate-200 font-black disabled:opacity-30 dark:border-white/10">↓</button>
@@ -378,7 +378,7 @@ function TicketDetail({ ticket, tickets, people, admins, currentUserId, savedRep
               });
             }}
             title={t("admin.feedback.copyId")}
-            className="ml-auto font-mono hover:text-sky-600"
+            className="ml-auto font-mono hover:text-brand-600"
           >
             {copied ? `✓ ${t("admin.feedback.copied")}` : `#${shortId(ticket.id)}`}
           </button>
@@ -392,7 +392,7 @@ function TicketDetail({ ticket, tickets, people, admins, currentUserId, savedRep
               aria-pressed={ticket.status === status}
               onClick={() => ticket.status !== status && onPatch([ticket.id], { status })}
               className={`rounded-xl px-3 py-1.5 text-xs font-black transition ${
-                ticket.status === status ? "bg-slate-950 text-white dark:bg-white dark:text-slate-950" : "border border-slate-200 text-slate-600 hover:border-sky-300 dark:border-white/10 dark:text-slate-300"
+                ticket.status === status ? "bg-slate-950 text-white dark:bg-white dark:text-slate-950" : "border border-slate-200 text-slate-600 hover:border-brand-300 dark:border-white/10 dark:text-slate-300"
               }`}
             >
               {t(`feedback.status.${status}`)}
@@ -420,16 +420,16 @@ function TicketDetail({ ticket, tickets, people, admins, currentUserId, savedRep
             {reporter?.name && <p className="truncate text-xs text-slate-500">{reporter.email}</p>}
             {reporter?.created_at && <p className="text-xs text-slate-500">{t("admin.feedback.joined", { date: formatDate(reporter.created_at, i18n.language) })}</p>}
             <div className="mt-2 flex flex-wrap gap-2 text-xs font-bold">
-              <button type="button" onClick={() => onFilterReporter(ticket.user_id)} className="text-sky-600 dark:text-sky-300">
+              <button type="button" onClick={() => onFilterReporter(ticket.user_id)} className="text-brand-600 dark:text-brand-300">
                 {t("admin.feedback.reportsBy", { count: reporterTickets.length })}
               </button>
-              <Link to={`/admin/users?user=${ticket.user_id}`} className="text-sky-600 dark:text-sky-300">{t("admin.feedback.profile")} →</Link>
+              <Link to={`/admin/users?user=${ticket.user_id}`} className="text-brand-600 dark:text-brand-300">{t("admin.feedback.profile")} →</Link>
             </div>
           </section>
           <section className="rounded-2xl border border-slate-200 p-3 text-sm dark:border-white/10">
             <h3 className="text-[11px] font-black uppercase tracking-wide text-slate-500">{t("admin.feedback.context")}</h3>
             <dl className="mt-1 space-y-0.5 text-xs">
-              <div className="flex gap-1"><dt className="text-slate-500">{t("feedback.page")}:</dt><dd className="min-w-0 truncate"><Link to={ticket.route} className="font-mono text-sky-600 dark:text-sky-300">{ticket.route}</Link></dd></div>
+              <div className="flex gap-1"><dt className="text-slate-500">{t("feedback.page")}:</dt><dd className="min-w-0 truncate"><Link to={ticket.route} className="font-mono text-brand-600 dark:text-brand-300">{ticket.route}</Link></dd></div>
               {(ticket.lesson_id || ticket.exercise_mode) && (
                 <div className="flex gap-1"><dt className="text-slate-500">{t("admin.feedback.lesson")}:</dt><dd>{[ticket.lesson_id && t("card.lesson", { lesson: ticket.lesson_id }), ticket.exercise_mode].filter(Boolean).join(" · ")}</dd></div>
               )}
@@ -520,7 +520,7 @@ function TicketDetail({ ticket, tickets, people, admins, currentUserId, savedRep
               role="tab"
               aria-selected={mode === key}
               onClick={() => setMode(key)}
-              className={`rounded-lg px-3 py-1 text-xs font-black ${mode === key ? (key === "note" ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-100" : "bg-sky-100 text-sky-800 dark:bg-sky-500/20 dark:text-sky-100") : "text-slate-500"}`}
+              className={`rounded-lg px-3 py-1 text-xs font-black ${mode === key ? (key === "note" ? "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-100" : "bg-brand-100 text-brand-800 dark:bg-brand-500/20 dark:text-brand-100") : "text-slate-500"}`}
             >
               {label}
             </button>
@@ -528,10 +528,10 @@ function TicketDetail({ ticket, tickets, people, admins, currentUserId, savedRep
           <span className="ml-auto text-[11px] font-semibold text-slate-400">{mode === "reply" ? t("admin.feedback.replyHint") : t("admin.feedback.noteHint")}</span>
         </div>
         {mode === "reply" && ticket.ai_draft && !text.trim() && (
-          <div className="rounded-xl border border-violet-200 bg-violet-50 p-3 text-sm dark:border-violet-400/20 dark:bg-violet-500/10">
+          <div className="rounded-xl border border-blue-200 bg-blue-50 p-3 text-sm dark:border-blue-400/20 dark:bg-blue-500/10">
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-black uppercase tracking-wide text-violet-700 dark:text-violet-200">🤖 {t("admin.feedback.ai.draft")}</span>
-              <button type="button" onClick={() => insertSaved(ticket.ai_draft)} className="ml-auto rounded-lg bg-violet-600 px-3 py-1 text-xs font-black text-white">
+              <span className="text-[11px] font-black uppercase tracking-wide text-blue-700 dark:text-blue-200">🤖 {t("admin.feedback.ai.draft")}</span>
+              <button type="button" onClick={() => insertSaved(ticket.ai_draft)} className="ml-auto rounded-lg bg-blue-600 px-3 py-1 text-xs font-black text-white">
                 {t("admin.feedback.ai.useDraft")}
               </button>
             </div>
@@ -603,10 +603,10 @@ function AiSwitch() {
       onClick={toggle}
       title={t("admin.feedback.ai.switchHint")}
       className={`ml-auto flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-bold disabled:opacity-50 ${
-        enabled ? "border-violet-300 bg-violet-50 text-violet-800 dark:border-violet-400/30 dark:bg-violet-500/10 dark:text-violet-100" : "border-slate-300 text-slate-500 dark:border-white/15"
+        enabled ? "border-blue-300 bg-blue-50 text-blue-800 dark:border-blue-400/30 dark:bg-blue-500/10 dark:text-blue-100" : "border-slate-300 text-slate-500 dark:border-white/15"
       }`}
     >
-      <span aria-hidden="true" className={`relative h-4 w-7 rounded-full transition ${enabled ? "bg-violet-600" : "bg-slate-300 dark:bg-white/20"}`}>
+      <span aria-hidden="true" className={`relative h-4 w-7 rounded-full transition ${enabled ? "bg-blue-600" : "bg-slate-300 dark:bg-white/20"}`}>
         <span className={`absolute top-0.5 h-3 w-3 rounded-full bg-white transition-all ${enabled ? "left-3.5" : "left-0.5"}`} />
       </span>
       🤖 {t("admin.feedback.ai.switch")}
@@ -801,7 +801,7 @@ export default function AdminFeedbackPage() {
       </section>
 
       <div className="flex items-center gap-3">
-        <button type="button" aria-expanded={showInsights} onClick={() => setShowInsights((value) => !value)} className="text-sm font-bold text-sky-600 dark:text-sky-300">
+        <button type="button" aria-expanded={showInsights} onClick={() => setShowInsights((value) => !value)} className="text-sm font-bold text-brand-600 dark:text-brand-300">
           {showInsights ? "▾" : "▸"} {t("admin.feedback.insights")}
         </button>
         <AiSwitch />
@@ -819,7 +819,7 @@ export default function AdminFeedbackPage() {
             aria-pressed={view === key}
             onClick={() => setView(key)}
             className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black transition ${
-              view === key ? "bg-sky-600 text-white" : "bg-white text-slate-600 hover:bg-slate-100 dark:bg-white/5 dark:text-slate-300"
+              view === key ? "bg-brand-600 text-white" : "bg-white text-slate-600 hover:bg-slate-100 dark:bg-white/5 dark:text-slate-300"
             }`}
           >
             {t(`admin.feedback.view.${key}`)} <span className="opacity-70">{counts[key]}</span>
@@ -834,7 +834,7 @@ export default function AdminFeedbackPage() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t("admin.feedback.search")}
           aria-label={t("admin.feedback.search")}
-          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-sky-400 dark:border-white/10 dark:bg-white/5 md:w-72"
+          className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 md:w-72"
         />
         <select value={category} onChange={(event) => setCategory(event.target.value)} aria-label={t("admin.feedback.category")} className={selectClass}>
           <option value="all">{t("admin.feedback.allCategories")}</option>
@@ -871,7 +871,7 @@ export default function AdminFeedbackPage() {
       </div>
 
       {reporterFilter && (
-        <p className="flex flex-wrap items-center gap-2 rounded-xl bg-sky-50 px-3 py-2 text-sm font-semibold text-sky-900 dark:bg-sky-500/10 dark:text-sky-100">
+        <p className="flex flex-wrap items-center gap-2 rounded-xl bg-brand-50 px-3 py-2 text-sm font-semibold text-brand-900 dark:bg-brand-500/10 dark:text-brand-100">
           👤 {t("admin.feedback.onlyFrom", { name: reporter?.email || shortId(reporterFilter) })}
           <button type="button" onClick={() => updateParams({ reporter: null })} className="ml-auto text-xs font-black underline">{t("admin.feedback.showAll")}</button>
         </p>
@@ -880,7 +880,7 @@ export default function AdminFeedbackPage() {
       {error && <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2 text-sm font-bold text-rose-700 dark:bg-rose-500/10 dark:text-rose-200">{error}</p>}
 
       {checkedIds.length > 0 && (
-        <div className="sticky top-20 z-20 flex flex-wrap items-center gap-2 rounded-2xl border border-sky-300 bg-white/95 p-2.5 shadow-lg backdrop-blur dark:border-sky-400/30 dark:bg-slate-900/95">
+        <div className="sticky top-20 z-20 flex flex-wrap items-center gap-2 rounded-2xl border border-brand-300 bg-white/95 p-2.5 shadow-lg backdrop-blur dark:border-brand-400/30 dark:bg-slate-900/95">
           <span className="px-1 text-sm font-black">{t("admin.feedback.selected", { count: checkedIds.length })}</span>
           <select value="" onChange={(event) => event.target.value && patch(checkedIds, { status: event.target.value })} aria-label={t("feedback.statusLabel")} className={selectClass}>
             <option value="">{t("admin.feedback.setStatus")}</option>
@@ -905,7 +905,7 @@ export default function AdminFeedbackPage() {
                 type="checkbox"
                 checked={allVisibleChecked}
                 onChange={() => setChecked(allVisibleChecked ? new Set() : new Set(visible.map((ticket) => ticket.id)))}
-                className="h-4 w-4 accent-sky-600"
+                className="h-4 w-4 accent-brand-600"
               />
               {t("admin.feedback.selectAll", { count: visible.length })}
               <span className="ml-auto hidden font-semibold text-slate-400 xl:inline">J / K · Esc</span>
@@ -928,15 +928,15 @@ export default function AdminFeedbackPage() {
                     checked={checked.has(ticket.id)}
                     onChange={() => toggleCheck(ticket.id)}
                     aria-label={ticketTitle(ticket)}
-                    className="mt-4 h-4 w-4 shrink-0 accent-sky-600"
+                    className="mt-4 h-4 w-4 shrink-0 accent-brand-600"
                   />
                   <button
                     type="button"
                     onClick={() => select(ticket.id)}
                     className={`min-w-0 flex-1 rounded-2xl border p-3 text-left transition ${
                       ticket.id === selectedId
-                        ? "border-sky-500 bg-sky-50 dark:border-sky-400 dark:bg-sky-500/10"
-                        : "border-slate-200 bg-white/80 hover:border-sky-300 dark:border-white/10 dark:bg-white/5"
+                        ? "border-brand-500 bg-brand-50 dark:border-brand-400 dark:bg-brand-500/10"
+                        : "border-slate-200 bg-white/80 hover:border-brand-300 dark:border-white/10 dark:bg-white/5"
                     }`}
                   >
                     <span className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
@@ -955,8 +955,8 @@ export default function AdminFeedbackPage() {
                       ) : ticket.last_message_by === "admin" && ACTIVE.has(ticket.status) ? (
                         <span className="text-emerald-600 dark:text-emerald-300">✓ {t("admin.feedback.replied")}</span>
                       ) : null}
-                      {ticket.ai_state && <span className="rounded-full bg-violet-100 px-2 py-0.5 text-violet-700 dark:bg-violet-500/20 dark:text-violet-200">🤖 {t(`admin.feedback.ai.${ticket.ai_state}`)}</span>}
-                      {ticket.assigned_to && <span className="rounded-full bg-violet-100 px-2 py-0.5 text-violet-700 dark:bg-violet-500/20 dark:text-violet-200">👤 {ticket.assigned_to === currentUserId ? t("admin.feedback.me") : personLabel(people, ticket.assigned_to)}</span>}
+                      {ticket.ai_state && <span className="rounded-full bg-blue-100 px-2 py-0.5 text-blue-700 dark:bg-blue-500/20 dark:text-blue-200">🤖 {t(`admin.feedback.ai.${ticket.ai_state}`)}</span>}
+                      {ticket.assigned_to && <span className="rounded-full bg-blue-100 px-2 py-0.5 text-blue-700 dark:bg-blue-500/20 dark:text-blue-200">👤 {ticket.assigned_to === currentUserId ? t("admin.feedback.me") : personLabel(people, ticket.assigned_to)}</span>}
                       {(ticket.tags || []).slice(0, 3).map((tag) => <span key={tag} className="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-white/10 dark:text-slate-300">#{tag}</span>)}
                       {ticket.rating && <span className="text-amber-500">★ {ticket.rating}</span>}
                     </span>

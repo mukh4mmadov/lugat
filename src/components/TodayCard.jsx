@@ -37,7 +37,7 @@ function GoalRing({ value, goal }) {
         strokeWidth="11"
         strokeLinecap="round"
         strokeDasharray={`${circumference * ratio} ${circumference}`}
-        className={`fill-none transition-all duration-700 ${ratio >= 1 ? "stroke-emerald-500" : "stroke-sky-500"}`}
+        className={`fill-none transition-all duration-700 ${ratio >= 1 ? "stroke-emerald-500" : "stroke-brand-500"}`}
       />
     </svg>
   );
@@ -116,16 +116,16 @@ export default function TodayCard({ fallbackLesson }) {
           const level = day.count === 0 ? 0 : reached ? 3 : day.count >= goal / 2 ? 2 : 1;
           const tones = [
             "bg-slate-100 text-slate-400 dark:bg-white/5 dark:text-slate-500",
-            "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-200",
-            "bg-sky-300 text-sky-950 dark:bg-sky-500/50 dark:text-white",
+            "bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-200",
+            "bg-brand-300 text-brand-950 dark:bg-brand-500/50 dark:text-white",
             "bg-emerald-500 text-white",
           ];
           return (
             <li key={day.key} className="text-center" title={t("today.answers", { count: day.count })}>
-              <span className={`mx-auto grid h-9 w-9 place-items-center rounded-xl text-xs font-black ${tones[level]} ${day.today ? "ring-2 ring-sky-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-900" : ""}`}>
+              <span className={`mx-auto grid h-9 w-9 place-items-center rounded-xl text-xs font-black ${tones[level]} ${day.today ? "ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-slate-900" : ""}`}>
                 {reached ? "✓" : day.count || ""}
               </span>
-              <span className={`mt-1 block text-[11px] font-bold ${day.today ? "text-sky-600 dark:text-sky-300" : "text-slate-500 dark:text-slate-400"}`}>{day.label}</span>
+              <span className={`mt-1 block text-[11px] font-bold ${day.today ? "text-brand-600 dark:text-brand-300" : "text-slate-500 dark:text-slate-400"}`}>{day.label}</span>
             </li>
           );
         })}
@@ -155,8 +155,8 @@ export default function TodayCard({ fallbackLesson }) {
         <Link to="/achievements" className="rounded-xl bg-amber-50 px-3 py-2 font-bold text-amber-900 dark:bg-amber-500/10 dark:text-amber-100">
           🎁 {streak >= 7 ? t("today.rewardReady") : t("today.rewardLeft", { count: 7 - streak })}
         </Link>
-        <Link to="/leaderboard" className="rounded-xl bg-sky-50 px-3 py-2 font-bold text-sky-900 dark:bg-sky-500/10 dark:text-sky-100">🏆 {t("today.league")}</Link>
-        <Link to="/speaking?tab=invite" className="rounded-xl bg-violet-50 px-3 py-2 font-bold text-violet-900 dark:bg-violet-500/10 dark:text-violet-100">👥 {t("today.invite")}</Link>
+        <Link to="/leaderboard" className="rounded-xl bg-brand-50 px-3 py-2 font-bold text-brand-900 dark:bg-brand-500/10 dark:text-brand-100">🏆 {t("today.league")}</Link>
+        <Link to="/speaking?tab=invite" className="rounded-xl bg-blue-50 px-3 py-2 font-bold text-blue-900 dark:bg-blue-500/10 dark:text-blue-100">👥 {t("today.invite")}</Link>
       </div>
     </div>
   );

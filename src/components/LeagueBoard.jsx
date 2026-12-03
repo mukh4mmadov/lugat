@@ -8,8 +8,8 @@ const LEAGUES = [
   { id: 1, key: "bronze", icon: "🥉", tone: "from-amber-700 to-orange-500" },
   { id: 2, key: "silver", icon: "🥈", tone: "from-slate-500 to-slate-300" },
   { id: 3, key: "gold", icon: "🥇", tone: "from-yellow-500 to-amber-300" },
-  { id: 4, key: "sapphire", icon: "💎", tone: "from-sky-600 to-cyan-400" },
-  { id: 5, key: "diamond", icon: "👑", tone: "from-violet-600 to-fuchsia-400" },
+  { id: 4, key: "sapphire", icon: "💎", tone: "from-brand-600 to-cyan-400" },
+  { id: 5, key: "diamond", icon: "👑", tone: "from-blue-600 to-fuchsia-400" },
 ];
 const ZONE = 5;
 
@@ -75,11 +75,11 @@ export default function LeagueBoard() {
                 <li key={index}>
                   {rank === ZONE + 1 && league.id < 5 && <p className="my-1 border-t-2 border-dashed border-emerald-400 pt-1 text-center text-[10px] font-black uppercase text-emerald-600">▲ {t("league.promotionZone")}</p>}
                   {down && rank === size - ZONE + 1 && <p className="my-1 border-t-2 border-dashed border-rose-400 pt-1 text-center text-[10px] font-black uppercase text-rose-600">▼ {t("league.demotionZone")}</p>}
-                  <div className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${member.me ? "bg-sky-50 ring-2 ring-sky-300 dark:bg-sky-500/10" : ""}`}>
+                  <div className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${member.me ? "bg-brand-50 ring-2 ring-brand-300 dark:bg-brand-500/10" : ""}`}>
                     <span className={`w-7 shrink-0 text-center text-sm font-black tabular-nums ${up ? "text-emerald-600" : down ? "text-rose-600" : ""}`}>{rank}</span>
                     <span className="min-w-0 flex-1 truncate font-bold">
                       {member.name || t("league.anonymous")}
-                      {member.me && <span className="ml-2 text-xs font-black text-sky-600 dark:text-sky-300">({t("leaderboard.you")})</span>}
+                      {member.me && <span className="ml-2 text-xs font-black text-brand-600 dark:text-brand-300">({t("leaderboard.you")})</span>}
                     </span>
                     <span className="shrink-0 text-sm font-black tabular-nums text-amber-600 dark:text-amber-300">{member.xp} XP</span>
                   </div>

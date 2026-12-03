@@ -35,7 +35,7 @@ export default function AnkiStats() {
       <div className="grid gap-5 md:grid-cols-2">
         <div>
           <p className="mt-2 text-xs font-bold text-slate-500 dark:text-slate-400">{t("anki.forecast")}</p>
-          <Bars values={stats.due} labels={dueLabels} tone="bg-sky-500" />
+          <Bars values={stats.due} labels={dueLabels} tone="bg-brand-500" />
         </div>
         <div>
           <p className="mt-2 text-xs font-bold text-slate-500 dark:text-slate-400">{t("anki.stats.intervals")}</p>

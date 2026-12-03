@@ -39,7 +39,7 @@ function LearnerBubble({ message, premium }) {
   const { t } = useTranslation();
   return (
     <li className="flex flex-col items-end gap-2">
-      <div className="max-w-[88%] rounded-3xl rounded-br-md bg-sky-600 px-4 py-3 text-white">
+      <div className="max-w-[88%] rounded-3xl rounded-br-md bg-brand-600 px-4 py-3 text-white">
         {message.pending ? (
           <span className="flex items-center gap-1.5 text-sm font-semibold opacity-90">
             🎙 {t("speaking.listening")}
@@ -65,10 +65,10 @@ function LearnerBubble({ message, premium }) {
         </div>
       )}
       {message.pronunciation ? (
-        <p className="max-w-[88%] rounded-2xl bg-violet-50 px-3 py-2 text-sm text-violet-900 dark:bg-violet-500/10 dark:text-violet-100">🗣 {message.pronunciation}</p>
+        <p className="max-w-[88%] rounded-2xl bg-blue-50 px-3 py-2 text-sm text-blue-900 dark:bg-blue-500/10 dark:text-blue-100">🗣 {message.pronunciation}</p>
       ) : (
         !message.pending && !premium && message.text && (
-          <Link to="/premium" className="text-[11px] font-bold text-violet-600 underline dark:text-violet-300">⭐ {t("speaking.pronunciationPremium")}</Link>
+          <Link to="/premium" className="text-[11px] font-bold text-blue-600 underline dark:text-blue-300">⭐ {t("speaking.pronunciationPremium")}</Link>
         )
       )}
     </li>
@@ -330,7 +330,7 @@ export default function AiConversation({ topic, level, premium, onClose }) {
           <div className="space-y-3">
             <p className="font-black">⏱ {t("speaking.limitReached")}</p>
             <p className="text-sm text-slate-600 dark:text-slate-300">{premium ? t("speaking.limitPremium") : t("speaking.limitFree")}</p>
-            {!premium && <Link to="/premium" className="inline-block rounded-2xl bg-violet-600 px-5 py-3 font-black text-white">⭐ {t("speaking.getPremium")}</Link>}
+            {!premium && <Link to="/premium" className="inline-block rounded-2xl bg-blue-600 px-5 py-3 font-black text-white">⭐ {t("speaking.getPremium")}</Link>}
             <button type="button" onClick={endConversation} className="block w-full text-sm font-bold underline">{t("speaking.finish")}</button>
           </div>
         ) : phase === "error" ? (

@@ -37,7 +37,7 @@ function Badges({ user }) {
   return (
     <span className="flex flex-wrap gap-1">
       {user.admin && <span className="rounded-md bg-slate-900 px-1.5 py-0.5 text-[10px] font-black uppercase text-white dark:bg-white dark:text-slate-900">{t("admin.badge.admin")}</span>}
-      {user.premium && <span className="rounded-md bg-violet-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-violet-700 dark:bg-violet-500/20 dark:text-violet-200">{t("admin.badge.premium")}</span>}
+      {user.premium && <span className="rounded-md bg-blue-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-blue-700 dark:bg-blue-500/20 dark:text-blue-200">{t("admin.badge.premium")}</span>}
       {user.banned && <span className="rounded-md bg-rose-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-rose-700 dark:bg-rose-500/20 dark:text-rose-200">{t("admin.badge.banned")}</span>}
       {!user.confirmed && <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-black uppercase text-amber-700 dark:bg-amber-500/20 dark:text-amber-200">{t("admin.badge.unconfirmed")}</span>}
     </span>
@@ -207,12 +207,12 @@ function UserDrawer({ userId, currentUserId, onClose, onChanged, onDeleted }) {
                 <p className="mb-2 text-xs font-bold text-slate-500">{t("admin.badge.premium")}</p>
                 <div className="flex flex-wrap gap-2">
                   {[30, 90, 365].map((days) => (
-                    <button key={days} type="button" disabled={Boolean(busy)} onClick={() => run("premium", { days }, t("admin.user.premiumGiven", { count: days }))} className="rounded-xl bg-violet-600 px-3 py-2 text-xs font-black text-white disabled:opacity-50">
+                    <button key={days} type="button" disabled={Boolean(busy)} onClick={() => run("premium", { days }, t("admin.user.premiumGiven", { count: days }))} className="rounded-xl bg-blue-600 px-3 py-2 text-xs font-black text-white disabled:opacity-50">
                       +{t("admin.user.days", { count: days })}
                     </button>
                   ))}
                   {detail.premium && (
-                    <button type="button" disabled={Boolean(busy)} onClick={() => run("premium", { days: 0 }, t("admin.user.premiumRemoved"))} className="rounded-xl border border-violet-300 px-3 py-2 text-xs font-black text-violet-700 disabled:opacity-50 dark:text-violet-200">
+                    <button type="button" disabled={Boolean(busy)} onClick={() => run("premium", { days: 0 }, t("admin.user.premiumRemoved"))} className="rounded-xl border border-blue-300 px-3 py-2 text-xs font-black text-blue-700 disabled:opacity-50 dark:text-blue-200">
                       {t("admin.user.removePremium")}
                     </button>
                   )}
@@ -272,13 +272,13 @@ function UserDrawer({ userId, currentUserId, onClose, onChanged, onDeleted }) {
               {(detail.tickets.length > 0 || detail.aiSessions.length > 0) && (
                 <Panel title={t("admin.user.activity")}>
                   {detail.tickets.map((ticket) => (
-                    <Link key={ticket.id} to={`/admin/feedback?ticket=${ticket.id}`} className="mb-2 block rounded-xl border border-slate-100 p-2.5 text-sm hover:border-sky-300 dark:border-white/5">
+                    <Link key={ticket.id} to={`/admin/feedback?ticket=${ticket.id}`} className="mb-2 block rounded-xl border border-slate-100 p-2.5 text-sm hover:border-brand-300 dark:border-white/5">
                       <span className="text-xs font-bold text-slate-500">{t(`feedback.category.${ticket.category}`)} · {t(`feedback.status.${ticket.status}`)} · {formatDate(ticket.created_at, i18n.language)}</span>
                       <span className="mt-1 line-clamp-2 block">{ticketTitle(ticket)}</span>
                     </Link>
                   ))}
                   {detail.tickets.length > 0 && (
-                    <Link to={`/admin/feedback?reporter=${detail.id}`} className="text-xs font-bold text-sky-600 dark:text-sky-300">
+                    <Link to={`/admin/feedback?reporter=${detail.id}`} className="text-xs font-bold text-brand-600 dark:text-brand-300">
                       {t("admin.feedback.allFromUser")} →
                     </Link>
                   )}
@@ -375,7 +375,7 @@ export default function AdminUsersPage() {
           onChange={(event) => setQuery(event.target.value)}
           placeholder={t("admin.users.search")}
           aria-label={t("admin.users.search")}
-          className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold outline-none focus:border-sky-400 dark:border-white/10 dark:bg-white/5 md:max-w-sm"
+          className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5 md:max-w-sm"
         />
         <select value={sort} onChange={(event) => setSort(event.target.value)} aria-label={t("admin.users.sort")} className="rounded-2xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold dark:border-white/10 dark:bg-slate-900">
           {Object.keys(SORTS).map((key) => (
@@ -395,7 +395,7 @@ export default function AdminUsersPage() {
             type="button"
             onClick={() => setFilter(key)}
             aria-pressed={filter === key}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black transition ${filter === key ? "bg-sky-600 text-white" : "bg-white text-slate-600 hover:bg-slate-100 dark:bg-white/5 dark:text-slate-300"}`}
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-black transition ${filter === key ? "bg-brand-600 text-white" : "bg-white text-slate-600 hover:bg-slate-100 dark:bg-white/5 dark:text-slate-300"}`}
           >
             {t(`admin.users.filter.${key}`)} <span className="opacity-70">{counts[key]}</span>
           </button>
@@ -418,7 +418,7 @@ export default function AdminUsersPage() {
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-white/5">
               {shown.map((user) => (
-                <tr key={user.id} onClick={() => open(user.id)} className="cursor-pointer transition hover:bg-sky-50/60 dark:hover:bg-white/5">
+                <tr key={user.id} onClick={() => open(user.id)} className="cursor-pointer transition hover:bg-brand-50/60 dark:hover:bg-white/5">
                   <td className="max-w-xs px-4 py-3">
                     <button type="button" onClick={() => open(user.id)} className="block max-w-full truncate text-left font-bold">{user.name || user.email}</button>
                     <span className="mt-0.5 flex items-center gap-2">

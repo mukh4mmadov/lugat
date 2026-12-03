@@ -175,7 +175,7 @@ export default function LanguageSelector({ className = "" }) {
               animate={{ opacity: 0.5 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="absolute inset-0 rounded-full bg-sky-400/20 blur-xl"
+              className="absolute inset-0 rounded-full bg-brand-400/20 blur-xl"
             />
           )}
         </AnimatePresence>
@@ -219,12 +219,12 @@ export default function LanguageSelector({ className = "" }) {
                   whileTap={{ scale: 0.98 }}
                   className={`relative w-full flex items-center gap-3 rounded-xl px-4 py-3 text-left font-semibold transition-all ${
                     selectedLang === lang.code
-                      ? 'bg-gradient-to-r from-sky-500 to-indigo-500 text-white shadow-lg shadow-sky-500/25'
+                      ? 'bg-brand-500 text-white shadow-lg shadow-brand-500/25'
                       : 'text-slate-700 hover:bg-slate-100/80 dark:text-slate-200 dark:hover:bg-white/10'
                   }`}
                 >
                   <motion.div
-                    className="absolute inset-0 rounded-xl bg-sky-400/10"
+                    className="absolute inset-0 rounded-xl bg-brand-400/10"
                     initial={{ opacity: 0 }}
                     whileHover={{ opacity: 1 }}
                     transition={{ duration: 0.2 }}

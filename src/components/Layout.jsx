@@ -15,6 +15,7 @@ import AnnouncementBanner from "./AnnouncementBanner";
 import UserMessages from "./UserMessages";
 import PremiumExpiryBanner from "./PremiumExpiryBanner";
 import BottomNav from "./BottomNav";
+import Icon from "./Icon";
 import { setLastPlace, setPremiumUntil, setTheme } from "../store";
 import LevelChip from "./LevelChip";
 import XpCelebrations from "./XpCelebrations";
@@ -136,8 +137,8 @@ export default function Layout() {
     ["/", t("nav.home")],
     ["/courses", t("nav.courses")],
     ["/topik", t("nav.topik")],
-    ["/speaking", `🎙 ${t("nav.speaking")}`],
-    ["/korea", `🇰🇷 ${t("nav.korea")}`],
+    ["/speaking", t("nav.speaking")],
+    ["/korea", t("nav.korea")],
     ["/search", t("nav.search")],
   ];
 
@@ -176,36 +177,36 @@ export default function Layout() {
     {
       key: "learn",
       items: [
-        ["/study", t("nav.study"), "🃏"],
-        ["/grammar", t("grammar.title"), "📐"],
-        ["/stories", t("stories.title"), "📖"],
-        ["/guides", t("guides.title"), "📘"],
-        ["/review", t("nav.review"), "🔁"],
-        ["/favorites", t("nav.favorites"), "⭐"],
-        ["/difficult", t("nav.difficult"), "🧩"],
-        ["/weak-words", t("library.weakWords"), "🎯"],
+        ["/study", t("nav.study"), "cards"],
+        ["/grammar", t("grammar.title"), "grammar"],
+        ["/stories", t("stories.title"), "bookOpen"],
+        ["/guides", t("guides.title"), "compass"],
+        ["/review", t("nav.review"), "repeat"],
+        ["/favorites", t("nav.favorites"), "star"],
+        ["/difficult", t("nav.difficult"), "puzzle"],
+        ["/weak-words", t("library.weakWords"), "target"],
       ],
     },
     {
       key: "progress",
       items: [
-        ["/stats", t("nav.stats"), "📊"],
-        ["/leaderboard", t("leaderboard.title"), "🏆"],
-        ["/achievements", t("nav.achievements"), "🏅"],
+        ["/stats", t("nav.stats"), "chart"],
+        ["/leaderboard", t("leaderboard.title"), "trophy"],
+        ["/achievements", t("nav.achievements"), "medal"],
       ],
     },
     {
       key: "other",
       items: [
-        ["/premium", "Premium", "💎"],
-        ["/feedback", t("nav.feedback"), "✉️", unread.user],
-        ["/settings", t("nav.settings"), "⚙️"],
-        ["/future-updates", t("nav.futureUpdates"), "🚀"],
-        ...(isAdmin ? [["/admin", t("admin.title"), "🛠", unread.admin]] : []),
+        ["/premium", "Premium", "gem"],
+        ["/feedback", t("nav.feedback"), "mail", unread.user],
+        ["/settings", t("nav.settings"), "settings"],
+        ["/future-updates", t("nav.futureUpdates"), "rocket"],
+        ...(isAdmin ? [["/admin", t("admin.title"), "tool", unread.admin]] : []),
       ],
     },
   ];
-  const primaryIcons = { "/": "🏠", "/courses": "📚", "/topik": "📝", "/speaking": "🎙", "/korea": "🇰🇷", "/search": "🔎" };
+  const primaryIcons = { "/": "home", "/courses": "book", "/topik": "topik", "/speaking": "mic", "/korea": "globe", "/search": "search" };
 
   const unreadTotal = unread.user + unread.admin;
   const badge = (count) =>
@@ -277,8 +278,8 @@ export default function Layout() {
   return (
     <TopikExamProvider>
     <div className={theme === "dark" ? "dark" : ""}>
-      <main className="min-h-screen overflow-x-clip bg-slate-50 text-slate-950 transition-colors dark:bg-[#07111f] dark:text-white">
-        <a href="#page-content" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-xl focus:bg-sky-600 focus:px-4 focus:py-2 focus:font-black focus:text-white">
+      <main className="min-h-screen overflow-x-clip bg-slate-50 text-slate-950 transition-colors dark:bg-slate-950 dark:text-white">
+        <a href="#page-content" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[90] focus:rounded-xl focus:bg-brand-600 focus:px-4 focus:py-2 focus:font-black focus:text-white">
           {t("a11y.skipToContent")}
         </a>
         {!isOnline && (
@@ -299,19 +300,18 @@ export default function Layout() {
         <AnnouncementBanner />
         <UserMessages />
         <PremiumExpiryBanner />
-        <div className="fixed inset-0 -z-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,.28),transparent_30%),radial-gradient(circle_at_top_right,rgba(168,85,247,.24),transparent_28%),radial-gradient(circle_at_bottom,rgba(34,197,94,.15),transparent_32%)]" />
 
-        <header className="sticky top-0 z-40 border-b border-white/20 bg-white/70 backdrop-blur-2xl dark:border-white/10 dark:bg-slate-950/55">
+        <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
           <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2.5 sm:px-4">
             <NavLink to="/" className="group flex shrink-0 items-center gap-2">
               <motion.div
                 whileHover={{ rotate: -8, scale: 1.04 }}
-                className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-violet-500 text-base font-black text-white shadow-lg shadow-sky-500/25"
+                className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-base font-black text-white"
               >
                 K
               </motion.div>
               <div className="hidden sm:block lg:hidden">
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-sky-500">
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-500">
                   {t("header.brand")}
                 </p>
                 <span className="text-sm font-black tracking-tight">K-TALIM</span>
@@ -332,7 +332,7 @@ export default function Layout() {
                   key={to}
                   to={to}
                   className={({ isActive }) =>
-                    `whitespace-nowrap rounded-full px-2.5 py-1.5 transition xl:px-3 xl:py-2 ${isActive ? "bg-slate-950 text-white shadow-md dark:bg-white dark:text-slate-950" : "bg-white/60 text-slate-700 hover:bg-white dark:bg-white/10 dark:text-slate-200 dark:hover:bg-white/20"}`
+                    `whitespace-nowrap rounded-full px-2.5 py-1.5 transition xl:px-3 xl:py-2 ${isActive ? "bg-slate-950 text-white shadow-md dark:bg-white dark:text-slate-950" : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"}`
                   }
                 >
                   {label}
@@ -369,7 +369,7 @@ export default function Layout() {
                         className="pointer-events-auto grid max-h-[calc(100vh-6rem)] w-full max-w-3xl grid-cols-3 gap-4 overflow-y-auto overscroll-contain rounded-3xl border border-slate-200/60 bg-white/95 p-4 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95"
                       >
                         {[
-                          ...(overflowNavItems.length ? [{ key: "main", items: overflowNavItems.map(([to, label]) => [to, label.replace(/^(🎙|🇰🇷) /, ""), primaryIcons[to]]) }] : []),
+                          ...(overflowNavItems.length ? [{ key: "main", items: overflowNavItems.map(([to, label]) => [to, label, primaryIcons[to]]) }] : []),
                           ...navGroups,
                         ].map((group) => (
                           <div key={group.key}>
@@ -389,7 +389,7 @@ export default function Layout() {
                                     }`
                                   }
                                 >
-                                  <span aria-hidden="true" className="w-5 text-center">{icon}</span>
+                                  <Icon name={icon} className="h-5 w-5 shrink-0 opacity-80" />
                                   <span className="min-w-0 flex-1 truncate">{label}</span>
                                   {badge(count)}
                                 </NavLink>
@@ -425,7 +425,7 @@ export default function Layout() {
                     className="flex min-w-0 max-w-[48vw] lg:max-w-[9rem] 2xl:max-w-[14rem] items-center gap-2 rounded-full border border-slate-200 bg-white/70 px-2.5 py-1.5 text-xs font-bold text-slate-700 shadow-sm transition hover:-translate-y-0.5 dark:border-white/10 dark:bg-white/10 dark:text-white sm:max-w-none sm:px-3 lg:px-4 lg:py-2 lg:text-sm"
                   >
                     <span className="min-w-0 truncate">
-                      {premiumDate && <span aria-label="Premium">⭐ </span>}
+                      {premiumDate && <span aria-label="Premium" className="mr-1 inline-block align-[-3px] text-amber-500"><Icon name="gem" className="h-4 w-4" /></span>}
                       {t("nav.hi")},{" "}
                       {profile?.first_name || t("common.userFallback")}
                     </span>
@@ -450,17 +450,17 @@ export default function Layout() {
                         <Link
                           to="/premium"
                           onClick={() => setUserMenuOpen(false)}
-                          className="block border-b border-slate-200/60 px-4 py-3 text-sm transition hover:bg-violet-50 dark:border-white/10 dark:hover:bg-violet-500/10"
+                          className="block border-b border-slate-200/60 px-4 py-3 text-sm transition hover:bg-amber-50 dark:border-white/10 dark:hover:bg-amber-400/10"
                         >
                           {premiumDate ? (
                             <>
-                              <span className="block font-black text-violet-700 dark:text-violet-300">⭐ Premium</span>
+                              <span className="block font-black text-amber-600 dark:text-amber-300">Premium</span>
                               <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400">
                                 {t("premium.activeUntil", { date: formatDate(premiumDate, i18n.language) })}
                               </span>
                             </>
                           ) : (
-                            <span className="font-black text-violet-700 dark:text-violet-300">⭐ {t("premium.get")}</span>
+                            <span className="font-black text-amber-600 dark:text-amber-300">{t("premium.get")}</span>
                           )}
                         </Link>
                         <Link
@@ -502,7 +502,7 @@ export default function Layout() {
                   }}
                   className="text-lg"
                 >
-                  {theme === "dark" ? "🌙" : "☀️"}
+                  <Icon name={theme === "dark" ? "moon" : "sun"} />
                 </motion.div>
               </button>
               <button
@@ -587,7 +587,7 @@ export default function Layout() {
                 </div>
                 <nav className="space-y-4 p-4">
                   {[
-                    { key: "main", items: primaryNavItems.map(([to, label]) => [to, label.replace(/^(🎙|🇰🇷) /, ""), primaryIcons[to]]) },
+                    { key: "main", items: primaryNavItems.map(([to, label]) => [to, label, primaryIcons[to]]) },
                     ...navGroups,
                   ].map((group) => (
                     <div key={group.key}>
@@ -608,7 +608,7 @@ export default function Layout() {
                               }`
                             }
                           >
-                            <span aria-hidden="true" className="text-lg">{icon}</span>
+                            <Icon name={icon} className="h-5 w-5 shrink-0 opacity-80" />
                             <span className="min-w-0 flex-1">{label}</span>
                             {count > 0 && <span className="absolute right-2 top-2 h-2.5 w-2.5 rounded-full bg-rose-500" aria-label={String(count)} />}
                           </NavLink>
@@ -625,7 +625,7 @@ export default function Layout() {
                         onClick={() => dispatch(setTheme(nextTheme))}
                         className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white/70 px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:bg-slate-100 dark:border-white/10 dark:bg-white/10 dark:text-white"
                       >
-                        <span className="text-lg">{theme === "dark" ? "🌙" : "☀️"}</span>
+                        <Icon name={theme === "dark" ? "moon" : "sun"} />
                         <span>{theme === "dark" ? t("nav.light") : t("nav.dark")}</span>
                       </button>
                     </div>
@@ -637,7 +637,7 @@ export default function Layout() {
                       <NavLink
                         to="/login"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block rounded-2xl px-4 py-3 text-base font-bold bg-sky-500 text-white hover:bg-sky-600 transition"
+                        className="block rounded-2xl px-4 py-3 text-base font-bold bg-brand-500 text-white hover:bg-brand-600 transition"
                       >
                         {t("nav.login")}
                       </NavLink>
@@ -646,8 +646,8 @@ export default function Layout() {
                         <div className="px-4 py-3 text-sm font-semibold text-slate-700 dark:text-slate-200">
                           {t("nav.hi")}, {profile?.first_name || t("common.userFallback")}
                           {premiumDate && (
-                            <span className="mt-1 block text-xs font-black text-violet-700 dark:text-violet-300">
-                              ⭐ {t("premium.activeUntil", { date: formatDate(premiumDate, i18n.language) })}
+                            <span className="mt-1 block text-xs font-black text-amber-600 dark:text-amber-300">
+                              {t("premium.activeUntil", { date: formatDate(premiumDate, i18n.language) })}
                             </span>
                           )}
                         </div>
@@ -721,7 +721,7 @@ export default function Layout() {
               >
                 {t("footer.contactTelegram")}
               </a>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-sky-600 dark:text-sky-300">
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-brand-600 dark:text-brand-300">
                 <Link to="/feedback" className="underline">{t("nav.feedback")}</Link>
                 <Link to="/privacy" className="underline">{t("privacy.title")}</Link>
                 <Link to="/terms" className="underline">{t("terms.title")}</Link>

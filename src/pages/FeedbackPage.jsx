@@ -45,7 +45,7 @@ function Notice({ tone = "error", children }) {
   const tones = {
     error: "border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-400/30 dark:bg-rose-500/10 dark:text-rose-200",
     success: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-500/10 dark:text-emerald-200",
-    info: "border-sky-200 bg-sky-50 text-sky-800 dark:border-sky-400/30 dark:bg-sky-500/10 dark:text-sky-100",
+    info: "border-brand-200 bg-brand-50 text-brand-800 dark:border-brand-400/30 dark:bg-brand-500/10 dark:text-brand-100",
   };
   return (
     <p role={tone === "error" ? "alert" : "status"} className={`rounded-2xl border px-4 py-3 text-sm font-bold ${tones[tone]}`}>
@@ -116,10 +116,10 @@ function NewReportForm({ onCreated }) {
           {CATEGORIES.map(({ id, icon }) => (
             <label
               key={id}
-              className={`flex cursor-pointer flex-col gap-1 rounded-2xl border-2 p-3 transition focus-within:ring-2 focus-within:ring-sky-400 ${
+              className={`flex cursor-pointer flex-col gap-1 rounded-2xl border-2 p-3 transition focus-within:ring-2 focus-within:ring-brand-400 ${
                 category === id
-                  ? "border-sky-500 bg-sky-50 dark:border-sky-400 dark:bg-sky-500/10"
-                  : "border-slate-200 bg-white/70 hover:border-sky-300 dark:border-white/10 dark:bg-white/5"
+                  ? "border-brand-500 bg-brand-50 dark:border-brand-400 dark:bg-brand-500/10"
+                  : "border-slate-200 bg-white/70 hover:border-brand-300 dark:border-white/10 dark:bg-white/5"
               }`}
             >
               <input type="radio" name="category" value={id} checked={category === id} onChange={() => setCategory(id)} className="sr-only" />
@@ -141,7 +141,7 @@ function NewReportForm({ onCreated }) {
           onChange={(event) => setSubject(event.target.value)}
           maxLength={SUBJECT_MAX}
           placeholder={t("feedback.subjectPlaceholder")}
-          className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-base font-semibold outline-none transition focus:border-sky-400 dark:border-white/10 dark:bg-white/10"
+          className="w-full rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-base font-semibold outline-none transition focus:border-brand-400 dark:border-white/10 dark:bg-white/10"
         />
       </div>
 
@@ -155,7 +155,7 @@ function NewReportForm({ onCreated }) {
           rows={6}
           placeholder={t(`feedback.placeholder.${category || "other"}`)}
           aria-describedby="feedback-message-count"
-          className="w-full resize-y rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-base leading-7 outline-none transition focus:border-sky-400 dark:border-white/10 dark:bg-white/10"
+          className="w-full resize-y rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-base leading-7 outline-none transition focus:border-brand-400 dark:border-white/10 dark:bg-white/10"
         />
         <div id="feedback-message-count" className="flex justify-between text-xs font-semibold text-slate-500">
           <span>{length > 0 && length < MESSAGE_MIN ? t("feedback.minChars", { count: MESSAGE_MIN - length }) : length ? t("feedback.draftSaved") : ""}</span>
@@ -174,7 +174,7 @@ function NewReportForm({ onCreated }) {
           {attachDevice && <li>💻 {shortBrowser(browser)} · {screen}</li>}
         </ul>
         <label className="mt-3 flex items-center gap-2 font-semibold">
-          <input type="checkbox" checked={attachDevice} onChange={(event) => setAttachDevice(event.target.checked)} className="h-4 w-4 accent-sky-600" />
+          <input type="checkbox" checked={attachDevice} onChange={(event) => setAttachDevice(event.target.checked)} className="h-4 w-4 accent-brand-600" />
           {t("feedback.attachDevice")}
         </label>
       </div>
@@ -203,7 +203,7 @@ function TicketList({ tickets, loading, onNew }) {
       <div className="rounded-3xl border border-dashed border-slate-300 p-8 text-center dark:border-white/15">
         <p className="text-4xl" aria-hidden="true">📭</p>
         <p className="mt-2 font-bold">{t("feedback.noTickets")}</p>
-        <button type="button" onClick={onNew} className="mt-4 rounded-2xl bg-sky-600 px-5 py-2.5 text-sm font-black text-white">
+        <button type="button" onClick={onNew} className="mt-4 rounded-2xl bg-brand-600 px-5 py-2.5 text-sm font-black text-white">
           {t("feedback.newReport")}
         </button>
       </div>
@@ -229,8 +229,8 @@ function TicketList({ tickets, loading, onNew }) {
           <li key={ticket.id}>
             <Link
               to={`/feedback/${ticket.id}`}
-              className={`block rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:border-sky-300 ${
-                ticket.user_unread ? "border-sky-300 bg-sky-50/80 dark:border-sky-400/40 dark:bg-sky-500/10" : "border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"
+              className={`block rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:border-brand-300 ${
+                ticket.user_unread ? "border-brand-300 bg-brand-50/80 dark:border-brand-400/40 dark:bg-brand-500/10" : "border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"
               }`}
             >
               <span className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
@@ -337,7 +337,7 @@ function StatusTracker({ status }) {
         <li key={step} className="flex flex-1 items-center gap-1">
           <span
             className={`grid h-6 w-6 shrink-0 place-items-center rounded-full ${
-              index <= current ? "bg-sky-600 text-white" : "bg-slate-200 text-slate-500 dark:bg-white/10"
+              index <= current ? "bg-brand-600 text-white" : "bg-slate-200 text-slate-500 dark:bg-white/10"
             }`}
           >
             {index < current || (index === 2 && current === 2) ? "✓" : index + 1}
@@ -345,7 +345,7 @@ function StatusTracker({ status }) {
           <span className={index <= current ? "" : "text-slate-400"}>
             {index === 2 && status === "closed" ? t("feedback.status.closed") : t(`feedback.track.${step}`)}
           </span>
-          {index < 2 && <span className={`mx-1 h-0.5 flex-1 rounded ${index < current ? "bg-sky-600" : "bg-slate-200 dark:bg-white/10"}`} />}
+          {index < 2 && <span className={`mx-1 h-0.5 flex-1 rounded ${index < current ? "bg-brand-600" : "bg-slate-200 dark:bg-white/10"}`} />}
         </li>
       ))}
     </ol>
@@ -391,7 +391,7 @@ function RatingCard({ ticket, onRated }) {
             maxLength={1000}
             rows={2}
             placeholder={t("feedback.rateComment")}
-            className="mt-3 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900"
+            className="mt-3 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900"
           />
           {error && <p className="mt-2 text-sm font-bold text-rose-600">{error}</p>}
           <button type="button" disabled={saving} onClick={submit} className="mt-2 rounded-xl bg-slate-950 px-4 py-2 text-sm font-black text-white disabled:opacity-50 dark:bg-white dark:text-slate-950">
@@ -507,7 +507,7 @@ function TicketView({ ticketId }) {
   }
 
   const back = (
-    <Link to="/feedback?tab=mine" className="inline-flex items-center gap-1 text-sm font-bold text-sky-600 dark:text-sky-300">
+    <Link to="/feedback?tab=mine" className="inline-flex items-center gap-1 text-sm font-bold text-brand-600 dark:text-brand-300">
       ← {t("feedback.myTickets")}
     </Link>
   );
@@ -551,7 +551,7 @@ function TicketView({ ticketId }) {
       <GlassCard className="!p-4 md:!p-6">
         <MessageThread messages={thread} viewer="user" />
         {thinking && (
-          <p role="status" className="mt-3 flex items-center gap-2 px-1 text-xs font-bold text-violet-600 dark:text-violet-300">
+          <p role="status" className="mt-3 flex items-center gap-2 px-1 text-xs font-bold text-blue-600 dark:text-blue-300">
             <span className="flex gap-0.5" aria-hidden="true">
               {[0, 150, 300].map((delay) => <span key={delay} className="h-1.5 w-1.5 animate-bounce rounded-full bg-current" style={{ animationDelay: `${delay}ms` }} />)}
             </span>
@@ -577,11 +577,11 @@ function TicketView({ ticketId }) {
             maxLength={MESSAGE_MAX}
             rows={3}
             placeholder={finished ? t("feedback.replyReopens") : t("feedback.writeReply")}
-            className="w-full resize-y rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-[15px] leading-6 outline-none focus:border-sky-400 dark:border-white/10 dark:bg-white/10"
+            className="w-full resize-y rounded-2xl border border-slate-200 bg-white/80 px-4 py-3 text-[15px] leading-6 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/10"
           />
           {error && <p role="alert" className="mt-2 text-sm font-bold text-rose-600">{error}</p>}
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <button type="submit" disabled={busy || !reply.trim()} className="rounded-2xl bg-sky-600 px-5 py-2.5 text-sm font-black text-white disabled:opacity-40">
+            <button type="submit" disabled={busy || !reply.trim()} className="rounded-2xl bg-brand-600 px-5 py-2.5 text-sm font-black text-white disabled:opacity-40">
               {busy ? t("common.loading") : finished ? t("feedback.sendAndReopen") : t("feedback.send")}
             </button>
             {!finished && (
@@ -608,7 +608,7 @@ export default function FeedbackPage() {
         <p className="text-4xl" aria-hidden="true">💬</p>
         <h1 className="mt-2 text-2xl font-black">{t("feedback.title")}</h1>
         <p className="mt-3 text-slate-600 dark:text-slate-300">{t("feedback.loginRequired")}</p>
-        <Link to="/login" className="mt-5 inline-flex rounded-2xl bg-sky-600 px-5 py-3 font-black text-white">
+        <Link to="/login" className="mt-5 inline-flex rounded-2xl bg-brand-600 px-5 py-3 font-black text-white">
           {t("nav.login")}
         </Link>
       </GlassCard>

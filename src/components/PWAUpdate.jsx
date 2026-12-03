@@ -66,7 +66,7 @@ export default function PWAUpdate() {
                 setRefreshing(true);
                 updateRef.current?.(true);
               }}
-              className="rounded-xl bg-sky-500 px-3 py-2 text-xs font-black text-white disabled:opacity-60"
+              className="rounded-xl bg-brand-500 px-3 py-2 text-xs font-black text-white disabled:opacity-60"
             >
               {refreshing ? t("pwa.refreshing") : t("pwa.updateNow")}
             </button>

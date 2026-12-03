@@ -9,8 +9,8 @@ export default function TopikExplanation({ entry, className = "" }) {
   const text = entry[lang] || entry.uz;
   const index = LANG_INDEX[lang] || 1;
   return (
-    <div className={`rounded-2xl border border-sky-200 bg-sky-50/70 p-4 text-sm leading-6 dark:border-sky-400/20 dark:bg-sky-500/10 ${className}`}>
-      <p className="text-xs font-black uppercase tracking-widest text-sky-700 dark:text-sky-300">💡 {t("topik.explain.title")}</p>
+    <div className={`rounded-2xl border border-brand-200 bg-brand-50/70 p-4 text-sm leading-6 dark:border-brand-400/20 dark:bg-brand-500/10 ${className}`}>
+      <p className="text-xs font-black uppercase tracking-widest text-brand-700 dark:text-brand-300">💡 {t("topik.explain.title")}</p>
       <p className="mt-1.5 text-slate-800 dark:text-slate-100">{text}</p>
       {entry.words?.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">

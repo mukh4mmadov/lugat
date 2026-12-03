@@ -7,7 +7,7 @@ import { formatPrice, PREMIUM_PLANS } from "../lib/premium";
 import { Panel, ServerNotice, StatTile } from "./AdminPage";
 import { DEFAULT_PROMO_CODES, normalizePromoCode, validPromoCodes } from "../data/promo";
 
-const input = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900";
+const input = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
 
 const TOGGLES = ["ai_chat_enabled", "speaking_enabled", "live_speaking_enabled", "feedback_ai_enabled"];
 const LIMITS = [
@@ -210,10 +210,10 @@ function PriceForm({ value, busy, onSave }) {
       {PREMIUM_PLANS.map((plan) => (
         <label key={plan.id} className="text-xs font-bold text-slate-500">
           {t("admin.prices.months", { count: plan.months })}
-          <input type="number" min="1000" value={prices[plan.id]} onChange={(event) => setPrices((current) => ({ ...current, [plan.id]: event.target.value }))} className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900 dark:text-white" />
+          <input type="number" min="1000" value={prices[plan.id]} onChange={(event) => setPrices((current) => ({ ...current, [plan.id]: event.target.value }))} className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900 dark:text-white" />
         </label>
       ))}
-      <button type="button" disabled={busy || !valid} onClick={() => onSave("premium_prices", parsed)} className="self-end rounded-xl bg-violet-600 px-3 py-2.5 text-xs font-black text-white disabled:opacity-50">{t("admin.ai.save")}</button>
+      <button type="button" disabled={busy || !valid} onClick={() => onSave("premium_prices", parsed)} className="self-end rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-black text-white disabled:opacity-50">{t("admin.ai.save")}</button>
     </div>
   );
 }

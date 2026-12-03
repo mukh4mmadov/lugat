@@ -27,10 +27,10 @@ function TextRow({ name, value, changed, onSave }) {
   }
   return (
     <li className="rounded-xl border border-slate-100 p-2.5 dark:border-white/5">
-      <p className="break-all font-mono text-[11px] text-slate-500">{name} {changed && <b className="text-violet-600">· {t("adminTexts.changed")}</b>}</p>
-      <textarea value={text} onChange={(event) => setText(event.target.value)} rows={2} maxLength={4000} className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900" />
+      <p className="break-all font-mono text-[11px] text-slate-500">{name} {changed && <b className="text-blue-600">· {t("adminTexts.changed")}</b>}</p>
+      <textarea value={text} onChange={(event) => setText(event.target.value)} rows={2} maxLength={4000} className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900" />
       <div className="mt-1 flex gap-2">
-        <button type="button" disabled={busy || !text.trim() || text === value} onClick={() => save(text)} className="rounded-xl bg-violet-600 px-3 py-1.5 text-xs font-black text-white disabled:opacity-50">{t("admin.ai.save")}</button>
+        <button type="button" disabled={busy || !text.trim() || text === value} onClick={() => save(text)} className="rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-black text-white disabled:opacity-50">{t("admin.ai.save")}</button>
         {changed && <button type="button" disabled={busy} onClick={() => save("")} className="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-black disabled:opacity-50 dark:border-white/15">{t("adminTexts.restore")}</button>}
       </div>
       {error && <p role="alert" className="mt-1 text-xs font-bold text-rose-600">{error}</p>}
@@ -75,7 +75,7 @@ export default function AdminTexts() {
         <select value={language} onChange={(event) => setLanguage(event.target.value)} aria-label={t("adminTexts.title")} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-bold dark:border-white/10 dark:bg-slate-900">
           {LANGUAGES.map((code) => <option key={code} value={code}>{code.toUpperCase()}</option>)}
         </select>
-        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("adminTexts.search")} aria-label={t("adminTexts.search")} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900" />
+        <input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("adminTexts.search")} aria-label={t("adminTexts.search")} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900" />
       </div>
       {!rows.length && <p className="py-6 text-center text-sm text-slate-500">{t(query.trim() ? "adminTexts.none" : "adminTexts.hint")}</p>}
       <ul className="space-y-2">

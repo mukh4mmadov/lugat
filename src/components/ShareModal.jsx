@@ -134,13 +134,13 @@ export default function ShareModal({ isOpen, onClose, selectedTemplate, onSelect
                     onClick={() => onSelectTemplate(template.id)}
                     className={`rounded-2xl border-2 p-4 text-left transition ${
                       isSelected
-                        ? "border-sky-500 bg-sky-50 dark:border-sky-400 dark:bg-sky-500/10"
+                        ? "border-brand-500 bg-brand-50 dark:border-brand-400 dark:bg-brand-500/10"
                         : "border-slate-200 bg-slate-50 hover:border-slate-300 dark:border-white/10 dark:bg-white/5 dark:hover:border-white/20"
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <span className="text-2xl">{template.icon}</span>
-                      <span className={`text-sm font-black ${isSelected ? "text-sky-700 dark:text-sky-200" : "text-slate-700 dark:text-slate-200"}`}>
+                      <span className={`text-sm font-black ${isSelected ? "text-brand-700 dark:text-brand-200" : "text-slate-700 dark:text-slate-200"}`}>
                         {t(template.labelKey)}
                       </span>
                     </div>
@@ -169,7 +169,7 @@ export default function ShareModal({ isOpen, onClose, selectedTemplate, onSelect
                       type="button"
                       onClick={shareCard}
                       disabled={isGenerating}
-                      className="action-btn flex-1 bg-sky-500 text-white"
+                      className="action-btn flex-1 bg-brand-500 text-white"
                     >
                       {t("share.share")}
                     </button>

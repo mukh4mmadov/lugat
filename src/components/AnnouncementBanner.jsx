@@ -34,7 +34,7 @@ export default function AnnouncementBanner() {
   const link = announcement.link;
   const linkClass = "shrink-0 rounded-lg bg-white/20 px-3 py-1 text-xs font-black hover:bg-white/30";
   return (
-    <div role="status" className="relative z-40 flex items-center justify-center gap-3 bg-gradient-to-r from-sky-600 to-violet-600 px-4 py-2 text-sm font-bold text-white">
+    <div role="status" className="relative z-40 flex items-center justify-center gap-3 bg-brand-500 px-4 py-2 text-sm font-bold text-white">
       <span className="min-w-0 text-center">📣 {announcement.text}</span>
       {link && (link.startsWith("/") ? (
         <Link to={link} onClick={dismiss} className={linkClass}>{t("announcement.open")}</Link>

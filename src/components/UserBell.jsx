@@ -113,7 +113,7 @@ export default function UserBell() {
           <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3 dark:border-white/10">
             <p className="font-black">{t("notif.title")}</p>
             {items.some((item) => !item.read_at) && (
-              <button type="button" onClick={markAllRead} className="text-xs font-bold text-sky-600 dark:text-sky-300">{t("notif.markAll")}</button>
+              <button type="button" onClick={markAllRead} className="text-xs font-bold text-brand-600 dark:text-brand-300">{t("notif.markAll")}</button>
             )}
           </div>
           <ul className="max-h-[70vh] divide-y divide-slate-100 overflow-y-auto dark:divide-white/5">
@@ -122,7 +122,7 @@ export default function UserBell() {
               const fresh = !item.read_at;
               return (
                 <li key={item.id}>
-                  <button type="button" onClick={() => openItem(item)} className={`flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-white/5 ${fresh ? "bg-sky-50/70 dark:bg-sky-500/10" : ""}`}>
+                  <button type="button" onClick={() => openItem(item)} className={`flex w-full items-start gap-3 px-4 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-white/5 ${fresh ? "bg-brand-50/70 dark:bg-brand-500/10" : ""}`}>
                     <span className="mt-0.5 text-xl" aria-hidden="true">{ICONS[item.kind] || "📬"}</span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-black">{title}</span>
@@ -132,7 +132,7 @@ export default function UserBell() {
                         {item.link && ` · ${t("notif.open")} →`}
                       </span>
                     </span>
-                    {fresh && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-sky-500" aria-label={t("notif.new")} />}
+                    {fresh && <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand-500" aria-label={t("notif.new")} />}
                   </button>
                 </li>
               );

@@ -75,7 +75,7 @@ export default function LeaderboardPage() {
           <p className="text-sm font-bold text-slate-500 dark:text-slate-400">{t("leaderboard.yourRank")}</p>
           <p className="mt-1 text-2xl font-black">
             #{board.me.rank} <span className="text-base font-bold text-slate-500">/ {board.me.of}</span>
-            <span className="ml-3 text-base text-sky-600 dark:text-sky-300">{t(unit, { count: board.me.score })}</span>
+            <span className="ml-3 text-base text-brand-600 dark:text-brand-300">{t(unit, { count: board.me.score })}</span>
           </p>
         </GlassCard>
       )}
@@ -92,11 +92,11 @@ export default function LeaderboardPage() {
         {board && board.rows.length > 0 && (
           <ol className="divide-y divide-slate-100 dark:divide-white/5">
             {board.rows.map((row) => (
-              <li key={`${row.rank}-${row.name}`} className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 ${row.me ? "bg-sky-50 dark:bg-sky-500/10" : ""}`}>
+              <li key={`${row.rank}-${row.name}`} className={`flex items-center gap-3 rounded-2xl px-3 py-2.5 ${row.me ? "bg-brand-50 dark:bg-brand-500/10" : ""}`}>
                 <span className="w-9 shrink-0 text-center text-lg font-black tabular-nums">{MEDALS[row.rank - 1] || row.rank}</span>
                 <span className="min-w-0 flex-1 truncate font-bold">
                   {row.name}
-                  {row.me && <span className="ml-2 text-xs font-black text-sky-600 dark:text-sky-300">({t("leaderboard.you")})</span>}
+                  {row.me && <span className="ml-2 text-xs font-black text-brand-600 dark:text-brand-300">({t("leaderboard.you")})</span>}
                 </span>
                 {row.streak > 0 && <span className="shrink-0 text-xs font-bold text-amber-600 dark:text-amber-300">🔥{row.streak}</span>}
                 <span className="w-24 shrink-0 text-right text-sm font-black tabular-nums">{t(unit, { count: row.score })}</span>
@@ -109,7 +109,7 @@ export default function LeaderboardPage() {
 
       {user ? (
         <label className="flex items-center gap-3 rounded-2xl bg-white/70 p-4 text-sm font-semibold dark:bg-white/5">
-          <input type="checkbox" checked={!hidden} onChange={(event) => dispatch(setHideFromLeaderboard(!event.target.checked))} className="h-5 w-5 accent-sky-600" />
+          <input type="checkbox" checked={!hidden} onChange={(event) => dispatch(setHideFromLeaderboard(!event.target.checked))} className="h-5 w-5 accent-brand-600" />
           <span>
             {t("leaderboard.showMe")}
             <span className="block text-xs font-normal text-slate-500 dark:text-slate-400">{t("leaderboard.privacy")}</span>
@@ -118,7 +118,7 @@ export default function LeaderboardPage() {
       ) : (
         <p className="rounded-2xl bg-white/70 p-4 text-center text-sm font-semibold dark:bg-white/5">
           {t("leaderboard.joinHint")}{" "}
-          <Link to="/register" className="font-black text-sky-600 underline dark:text-sky-300">{t("nav.register")}</Link>
+          <Link to="/register" className="font-black text-brand-600 underline dark:text-brand-300">{t("nav.register")}</Link>
         </p>
       )}
     </div>

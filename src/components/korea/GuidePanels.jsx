@@ -13,7 +13,7 @@ import { IeqasBadge } from "./Catalog";
 function OfficialLink({ link }) {
   const { i18n } = useTranslation();
   return (
-    <a href={link.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700 underline-offset-2 hover:underline dark:bg-sky-500/10 dark:text-sky-200">
+    <a href={link.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700 underline-offset-2 hover:underline dark:bg-brand-500/10 dark:text-brand-200">
       🔗 {tr(link.name, i18n.language)}
     </a>
   );
@@ -26,7 +26,7 @@ export function ScholarshipsPanel() {
       {SCHOLARSHIPS.map((item) => (
         <GlassCard key={item.id} className="!p-5">
           <div className="flex items-start gap-3">
-            <span className="rounded-xl bg-violet-100 px-2.5 py-1 text-xs font-black text-violet-800 dark:bg-violet-500/20 dark:text-violet-100">{item.name}</span>
+            <span className="rounded-xl bg-blue-100 px-2.5 py-1 text-xs font-black text-blue-800 dark:bg-blue-500/20 dark:text-blue-100">{item.name}</span>
             <h3 className="flex-1 font-black">{tr(item.title, i18n.language)}</h3>
           </div>
           <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700 dark:text-slate-200">
@@ -64,7 +64,7 @@ export function VisaPanel() {
         <ol className="mt-4 space-y-3">
           {VISA_STEPS.steps.map((step, index) => (
             <li key={index} className="flex gap-3 text-sm leading-6">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-sky-600 text-xs font-black text-white">{index + 1}</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-600 text-xs font-black text-white">{index + 1}</span>
               <span>{tr(step, i18n.language)}</span>
             </li>
           ))}
@@ -207,7 +207,7 @@ export function MyPathPanel({ onOpenTab }) {
           )}
         </div>
         {opens && (
-          <p className="mt-3 rounded-xl bg-sky-50 px-3 py-2 text-sm font-bold text-sky-900 dark:bg-sky-500/10 dark:text-sky-100">
+          <p className="mt-3 rounded-xl bg-brand-50 px-3 py-2 text-sm font-bold text-brand-900 dark:bg-brand-500/10 dark:text-brand-100">
             📅 {daysToOpen > 0 ? t("korea.path.opensIn", { count: daysToOpen }) : t("korea.path.openNow")} {tr(INTAKES.find((item) => plan.intake.endsWith(item.id))?.window, i18n.language)}
           </p>
         )}
@@ -218,7 +218,7 @@ export function MyPathPanel({ onOpenTab }) {
           <h3 className="font-black">📝 TOPIK</h3>
           <div className="mt-2 flex items-center gap-3">
             <div className="h-3 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-              <div className="h-full rounded-full bg-gradient-to-r from-sky-500 to-violet-500" style={{ width: `${Math.min(100, (level / plan.topik_goal) * 100)}%` }} />
+              <div className="h-full rounded-full bg-brand-500" style={{ width: `${Math.min(100, (level / plan.topik_goal) * 100)}%` }} />
             </div>
             <span className="text-sm font-black tabular-nums">{level}/{plan.topik_goal}</span>
           </div>
@@ -242,7 +242,7 @@ export function MyPathPanel({ onOpenTab }) {
               <p className="mt-1 text-xs text-slate-500">{formatWon(uni.tuition)}{formatSom(uni.tuition, rate, t) ? ` ≈ ${formatSom(uni.tuition, rate, t)}` : ""} / {t("korea.perYear")}</p>
               <div className="mt-2 flex flex-wrap gap-1">
                 {STATUSES.map((value) => (
-                  <button key={value} type="button" onClick={() => save({ ...plan, applications: { ...plan.applications, [uni.id]: value } })} aria-pressed={(plan.applications[uni.id] || "planning") === value} className={`rounded-full px-2.5 py-1 text-[11px] font-black ${(plan.applications[uni.id] || "planning") === value ? "bg-sky-600 text-white" : "bg-slate-100 dark:bg-white/10"}`}>
+                  <button key={value} type="button" onClick={() => save({ ...plan, applications: { ...plan.applications, [uni.id]: value } })} aria-pressed={(plan.applications[uni.id] || "planning") === value} className={`rounded-full px-2.5 py-1 text-[11px] font-black ${(plan.applications[uni.id] || "planning") === value ? "bg-brand-600 text-white" : "bg-slate-100 dark:bg-white/10"}`}>
                     {t(`korea.status.${value}`)}
                   </button>
                 ))}
@@ -259,7 +259,7 @@ export function MyPathPanel({ onOpenTab }) {
                   <li key={uni.id}>
                     <button type="button" onClick={() => { save({ ...plan, targets: [...new Set([...plan.targets, uni.id])] }); setSearch(""); }} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm">
                       <span className="truncate font-bold">{uniName(uni, i18n.language)} <span className="font-normal text-slate-500" lang="ko">{uni.ko}</span></span>
-                      <span className="text-xs font-black text-sky-600">+</span>
+                      <span className="text-xs font-black text-brand-600">+</span>
                     </button>
                   </li>
                 ))}
@@ -267,7 +267,7 @@ export function MyPathPanel({ onOpenTab }) {
             )}
           </div>
         )}
-        {!targets.length && <button type="button" onClick={() => onOpenTab("universities")} className="mt-3 text-sm font-bold text-sky-600 underline">{t("korea.path.browse")}</button>}
+        {!targets.length && <button type="button" onClick={() => onOpenTab("universities")} className="mt-3 text-sm font-bold text-brand-600 underline">{t("korea.path.browse")}</button>}
       </GlassCard>
 
       <GlassCard className="!p-5">
@@ -286,8 +286,8 @@ export function MyPathPanel({ onOpenTab }) {
           ))}
         </ul>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={() => onOpenTab("docs")} className="rounded-xl bg-violet-600 px-3 py-2 text-xs font-black text-white">✍️ {t("korea.tab.docs")}</button>
-          <button type="button" onClick={() => onOpenTab("interview")} className="rounded-xl bg-violet-100 px-3 py-2 text-xs font-black text-violet-800 dark:bg-violet-500/20 dark:text-violet-100">🎤 {t("korea.tab.interview")}</button>
+          <button type="button" onClick={() => onOpenTab("docs")} className="rounded-xl bg-blue-600 px-3 py-2 text-xs font-black text-white">✍️ {t("korea.tab.docs")}</button>
+          <button type="button" onClick={() => onOpenTab("interview")} className="rounded-xl bg-blue-100 px-3 py-2 text-xs font-black text-blue-800 dark:bg-blue-500/20 dark:text-blue-100">🎤 {t("korea.tab.interview")}</button>
         </div>
       </GlassCard>
       {saved && <p className="text-center text-xs font-bold text-emerald-600">✓ {t("admin.powers.saved")}</p>}

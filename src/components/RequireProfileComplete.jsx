@@ -19,10 +19,10 @@ export default function RequireProfileComplete({ children }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#07111f] flex items-center justify-center px-6">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex items-center justify-center px-6">
         <div className="w-full max-w-md rounded-3xl border border-slate-200 bg-white/80 p-8 text-center shadow-xl shadow-slate-200/60 backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/80 dark:shadow-black/20">
           {!timedOut && (
-            <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-sky-500" />
+            <div className="mx-auto mb-5 h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-brand-500" />
           )}
           <h2 className="text-xl font-black text-slate-900 dark:text-white">
             {timedOut ? t("auth.profileSlowTitle") : t("auth.profileLoading")}

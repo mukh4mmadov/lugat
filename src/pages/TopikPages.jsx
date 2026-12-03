@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useDispatch, useSelector } from "react-redux";
 import { recordTopik, setPreference, store } from "../store";
 import GlassCard from "../components/GlassCard";
+import Icon from "../components/Icon";
 import { useAuth } from "../context/AuthContext";
 import PdfPageViewer from "../components/PdfPageViewer";
 import TopikQuestion, { preloadPaperPages } from "../components/TopikQuestion";
@@ -88,7 +89,6 @@ function variantSummary(t, variant) {
 }
 
 const SECTION_KO = { listening: "듣기", writing: "쓰기", reading: "읽기" };
-const SECTION_ICON = { listening: "🎧", writing: "✍️", reading: "📖" };
 const sectionName = (t, section) => `${SECTION_KO[section]} · ${t(`topik.${section}`)}`;
 
 function sectionRange(questions, section) {
@@ -135,7 +135,7 @@ export function TopikHomePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-5">
       <GlassCard className="relative overflow-hidden p-5 md:p-8">
-        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-violet-300/30 blur-3xl dark:bg-violet-500/20" />
+        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-blue-300/30 blur-3xl dark:bg-blue-500/20" />
         <div className="relative">
           <div role="radiogroup" aria-label={t("topik.levelSwitch")} className="inline-flex rounded-2xl bg-slate-900/5 p-1 dark:bg-white/10">
             {EXAM_LEVELS.map((name) => (
@@ -145,13 +145,13 @@ export function TopikHomePage() {
                 role="radio"
                 aria-checked={level === name}
                 onClick={() => setLevel(name)}
-                className={`rounded-xl px-4 py-1.5 text-sm font-black transition ${level === name ? "bg-white text-sky-700 shadow-sm dark:bg-slate-900 dark:text-sky-300" : "text-slate-500 dark:text-slate-300"}`}
+                className={`rounded-xl px-4 py-1.5 text-sm font-black transition ${level === name ? "bg-white text-brand-700 shadow-sm dark:bg-slate-900 dark:text-brand-300" : "text-slate-500 dark:text-slate-300"}`}
               >
                 {name}
               </button>
             ))}
           </div>
-          <p className="mt-4 text-xs font-black uppercase tracking-[0.25em] text-sky-600 dark:text-sky-300">{level} · 한국어능력시험</p>
+          <p className="mt-4 text-xs font-black uppercase tracking-[0.25em] text-brand-600 dark:text-brand-300">{level} · 한국어능력시험</p>
           <h1 className="mt-2 max-w-3xl text-3xl font-black tracking-tight md:text-4xl">{t(two ? "topik2.title" : "topik.title")}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-300 md:text-base">{t(two ? "topik2.subtitle" : "topik.subtitle")}</p>
           <div className="mt-5 grid grid-cols-3 gap-2 md:max-w-xl">
@@ -190,7 +190,7 @@ function LevelScale({ level, best }) {
   const { t } = useTranslation();
   const max = levelMax(level);
   const cuts = levelCuts({ level }).slice().reverse();
-  const tones = ["bg-sky-200/70 dark:bg-sky-500/20", "bg-sky-300/70 dark:bg-sky-500/30", "bg-emerald-200/80 dark:bg-emerald-500/25", "bg-emerald-300/80 dark:bg-emerald-500/35"];
+  const tones = ["bg-brand-200/70 dark:bg-brand-500/20", "bg-brand-300/70 dark:bg-brand-500/30", "bg-emerald-200/80 dark:bg-emerald-500/25", "bg-emerald-300/80 dark:bg-emerald-500/35"];
   const shades = cuts.length === 2 ? [tones[1], tones[3]] : tones;
   return (
     <div className="mt-5 md:max-w-xl">
@@ -199,7 +199,7 @@ function LevelScale({ level, best }) {
           const end = cuts[index + 1]?.[1] ?? max;
           return <div key={name} className={`absolute inset-y-0 ${shades[index]}`} style={{ left: `${(min / max) * 100}%`, width: `${((end - min) / max) * 100}%` }} />;
         })}
-        {best !== null && <div className="absolute inset-y-0 left-0 rounded-full bg-violet-500/80" style={{ width: `${Math.min(100, (best / max) * 100)}%` }} />}
+        {best !== null && <div className="absolute inset-y-0 left-0 rounded-full bg-blue-500/80" style={{ width: `${Math.min(100, (best / max) * 100)}%` }} />}
       </div>
       <div className="relative mt-1.5 h-4 text-[11px] font-bold text-slate-500 dark:text-slate-400">
         <span className="absolute left-0">0</span>
@@ -224,24 +224,61 @@ function ExamsTab({ attempts, level }) {
   return (
     <section className="space-y-3">
       <p className="text-sm text-slate-600 dark:text-slate-300">{t(two ? "topik2.examsIntro" : "topik.examsIntro")}</p>
-      {!premium && exams.some((exam) => !isFreeExam(exam)) && <p className="text-xs font-semibold text-violet-700 dark:text-violet-300">⭐ {t("topik.freeNote")}</p>}
-      {exams.map((exam) => (
-        <GlassCard key={exam.id} className="p-4 md:p-5">
+      {!premium && exams.some((exam) => !isFreeExam(exam)) && <p className="text-xs font-semibold text-blue-700 dark:text-blue-300">{t("topik.freeNote")}</p>}
+      {exams.map((exam) => {
+        const variants = TOPIK_VARIANTS.filter((variant) => variant.examId === exam.id);
+        const mock = variants.find((variant) => variant.mode === "mock");
+        const parts = variants.filter((variant) => variant !== mock);
+        return (
+        <GlassCard key={exam.id} className="p-3 md:p-5">
+          <div className="md:hidden">
+            <Link to={mock ? `/topik/${mock.id}` : `/topik/words/${exam.id}`} className="flex min-h-[3rem] items-center gap-3">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-slate-100 text-base font-black tabular-nums dark:bg-slate-800">{exam.number}</span>
+              <div className="min-w-0 flex-1">
+                <h2 className="flex items-center gap-1.5 truncate text-base font-bold">
+                  {t(isTopik2(exam) ? "topik2.examTitle" : "topik.examTitle", { number: exam.number })}
+                  {isFreeExam(exam) ? (
+                    <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">{t("premium.free")}</span>
+                  ) : (
+                    <Icon name="lock" className="h-3.5 w-3.5 shrink-0 text-amber-500" label="Premium" />
+                  )}
+                </h2>
+                <p className="truncate text-xs text-slate-500 dark:text-slate-400">{t(isTopik2(exam) ? "topik2.examMeta" : "topik.examMeta", { count: exam.questions.length })}</p>
+              </div>
+              {mock && <VariantStatus variant={mock} attempts={attempts} />}
+            </Link>
+            <details className="group mt-1">
+              <summary className="flex min-h-[2.75rem] cursor-pointer list-none items-center justify-between rounded-xl px-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                {t("topik.moreModes")}
+                <Icon name="chevronDown" className="h-4 w-4 transition group-open:rotate-180" />
+              </summary>
+              <div className="grid gap-2 pb-1">
+                {parts.map((variant) => <VariantCard key={variant.id} variant={variant} attempts={attempts} />)}
+                <Link to={`/topik/words/${exam.id}`} className="flex min-h-[2.75rem] items-center gap-2 rounded-2xl border border-slate-200 px-3 text-sm font-semibold dark:border-slate-800">
+                  <Icon name="book" className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+                  {t("topikWords.link")}
+                </Link>
+              </div>
+            </details>
+          </div>
+          <div className="hidden md:block">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-xs font-black uppercase tracking-widest text-violet-600 dark:text-violet-300">{exam.level}{exam.form ? ` · ${t("topik.form", { form: exam.form })}` : ""}</p>
-              <h2 className="text-xl font-black">{t(isTopik2(exam) ? "topik2.examTitle" : "topik.examTitle", { number: exam.number })} <span className="text-sm font-bold text-slate-400" lang="ko">제{exam.number}회</span>{!isFreeExam(exam) && <span className="ml-2 rounded-full bg-violet-500/15 px-2 py-0.5 align-middle text-[11px] font-black text-violet-700 dark:text-violet-300">⭐ Premium</span>}</h2>
+              <p className="text-xs font-black uppercase tracking-widest text-blue-600 dark:text-blue-300">{exam.level}{exam.form ? ` · ${t("topik.form", { form: exam.form })}` : ""}</p>
+              <h2 className="text-xl font-black">{t(isTopik2(exam) ? "topik2.examTitle" : "topik.examTitle", { number: exam.number })} <span className="text-sm font-bold text-slate-400" lang="ko">제{exam.number}회</span>{!isFreeExam(exam) && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 align-middle text-[11px] font-black text-amber-700 dark:bg-amber-400/15 dark:text-amber-300">Premium</span>}</h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">{t(isTopik2(exam) ? "topik2.examMeta" : "topik.examMeta", { count: exam.questions.length })}</p>
             </div>
-            <Link to={`/topik/words/${exam.id}`} className="rounded-xl bg-violet-100 px-3 py-1.5 text-xs font-black text-violet-700 dark:bg-violet-500/20 dark:text-violet-200">📚 {t("topikWords.link")}</Link>
+            <Link to={`/topik/words/${exam.id}`} className="rounded-xl bg-blue-100 px-3 py-1.5 text-xs font-black text-blue-700 dark:bg-blue-500/20 dark:text-blue-200">{t("topikWords.link")}</Link>
           </div>
           <div className={`mt-3 grid gap-2 ${isTopik2(exam) ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3"}`}>
             {TOPIK_VARIANTS.filter((variant) => variant.examId === exam.id).map((variant) => (
               <VariantCard key={variant.id} variant={variant} attempts={attempts} />
             ))}
           </div>
+          </div>
         </GlassCard>
-      ))}
+        );
+      })}
     </section>
   );
 }
@@ -265,7 +302,7 @@ function TypesTab() {
               const right = answered.filter((item) => results[item.qid] === 1).length;
               const percent = answered.length ? Math.round((right / answered.length) * 100) : null;
               return (
-                <Link key={type.key} to={`/topik/practice/${type.key}`} className="group rounded-3xl border border-slate-200 bg-white/80 p-4 transition hover:-translate-y-0.5 hover:border-sky-300 dark:border-white/10 dark:bg-white/5">
+                <Link key={type.key} to={`/topik/practice/${type.key}`} className="group rounded-3xl border border-slate-200 bg-white/80 p-4 transition hover:-translate-y-0.5 hover:border-brand-300 dark:border-white/10 dark:bg-white/5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="text-lg font-black" lang="ko">{type.ko}</p>
@@ -278,7 +315,7 @@ function TypesTab() {
                   <p className="mt-2 text-xs leading-5 text-slate-500 dark:text-slate-400">💡 {t(`topik.tip.${type.key}`)}</p>
                   <div className="mt-3 flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
                     <span>{t("topik.types.progress", { done: answered.length, total: items.length })}</span>
-                    <span className="text-sky-600 transition group-hover:translate-x-1 dark:text-sky-300">{t("topik.types.start")} →</span>
+                    <span className="text-brand-600 transition group-hover:translate-x-1 dark:text-brand-300">{t("topik.types.start")} →</span>
                   </div>
                 </Link>
               );
@@ -303,7 +340,7 @@ function WordsTab() {
     <section className="grid gap-3 md:grid-cols-2">
       {cards.map((card) => (
         <GlassCard key={card.to} className="flex flex-col p-5">
-          <p className="text-2xl font-black text-sky-600 dark:text-sky-300" lang="ko">{card.ko}</p>
+          <p className="text-2xl font-black text-brand-600 dark:text-brand-300" lang="ko">{card.ko}</p>
           <h2 className="mt-1 text-lg font-black">{card.title}</h2>
           <p className="mt-1 flex-1 text-sm text-slate-600 dark:text-slate-300">{card.text}</p>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -361,19 +398,34 @@ function ResultsTab({ submitted, level }) {
   );
 }
 
-function VariantCard({ variant, attempts }) {
-  const { t } = useTranslation();
+function variantState(attempts, variant) {
   const active = attempts.find((attempt) => attempt.variantId === variant.id && attempt.status === "in_progress");
   const best = attempts
     .filter((attempt) => attempt.variantId === variant.id && attempt.status === "submitted")
     .reduce((max, attempt) => Math.max(max, attempt.result?.total || 0), -1);
-  const icon = variant.mode === "mock" ? "🎯" : SECTION_ICON[variant.mode];
+  return { active, best };
+}
+
+function VariantStatus({ variant, attempts }) {
+  const { t } = useTranslation();
+  const { active, best } = variantState(attempts, variant);
+  return (
+    <span className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-black ${active ? "bg-amber-400 text-slate-950" : best >= 0 ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "bg-slate-900 text-white dark:bg-white dark:text-slate-900"}`}>
+      {active ? t("topik.resume") : best >= 0 ? best : t("topik.start")}
+    </span>
+  );
+}
+
+function VariantCard({ variant, attempts }) {
+  const { t } = useTranslation();
+  const { active, best } = variantState(attempts, variant);
+  const icon = { mock: "target", listening: "headphones", writing: "file", reading: "bookOpen" }[variant.mode] || "file";
   return (
     <Link
       to={`/topik/${variant.id}`}
-      className={`flex items-center gap-3 rounded-2xl border p-3 transition hover:-translate-y-0.5 ${variant.mode === "mock" ? "border-sky-300 bg-sky-50/80 dark:border-sky-400/30 dark:bg-sky-500/10" : "border-slate-200 bg-white/70 dark:border-white/10 dark:bg-white/5"}`}
+      className={`flex items-center gap-3 rounded-2xl border p-3 transition hover:-translate-y-0.5 ${variant.mode === "mock" ? "border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900" : "border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"}`}
     >
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-950/5 text-lg dark:bg-white/10">{icon}</span>
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"><Icon name={icon} /></span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-black">{t(`topik.variantShort.${variant.mode}`)}</span>
         <span className="block truncate text-[11px] font-semibold text-slate-500 dark:text-slate-400">{variantSummary(t, variant)}</span>
@@ -406,7 +458,7 @@ function TopikAttemptRoute({ variantId }) {
         <p className="text-4xl">⭐</p>
         <h1 className="mt-2 text-2xl font-black">{t(isTopik2(lockedExam) ? "topik2.examTitle" : "topik.examTitle", { number: lockedExam.number })}</h1>
         <UpgradeCard feature="topikPapers" className="mt-5" />
-        <Link to="/topik" className="mt-4 inline-block text-sm font-bold text-sky-600 dark:text-sky-300">← {t("topik.back")}</Link>
+        <Link to="/topik" className="mt-4 inline-block text-sm font-bold text-brand-600 dark:text-brand-300">← {t("topik.back")}</Link>
       </GlassCard>
     );
   }
@@ -459,18 +511,18 @@ function TopikIntro({ variant, onStart }) {
 
   return (
     <div className="mx-auto max-w-3xl">
-      <Link to="/topik" className="text-sm font-bold text-sky-600 dark:text-sky-300">← {t("topik.back")}</Link>
+      <Link to="/topik" className="text-sm font-bold text-brand-600 dark:text-brand-300">← {t("topik.back")}</Link>
       <div className="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl dark:border-white/10 dark:bg-slate-900">
-        <div className="flex items-center justify-between bg-[#1a6ef5] px-6 py-4 text-white">
+        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4 dark:border-slate-800">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-sky-200">{exam.level} · 제{exam.number}회 한국어능력시험</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">{exam.level} · 제{exam.number}회 한국어능력시험</p>
             <p className="mt-0.5 text-lg font-black">{variantTitle(t, variant)}</p>
           </div>
-          <p className="text-sm font-bold text-sky-100">{step + 1} / {steps.length}</p>
+          <p className="text-sm font-bold text-slate-500 dark:text-slate-400">{step + 1} / {steps.length}</p>
         </div>
         <ol className="flex border-b border-slate-200 text-xs font-bold dark:border-white/10">
           {steps.map((name, index) => (
-            <li key={name} className={`flex-1 px-3 py-2.5 text-center ${index === step ? "bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-200" : index < step ? "text-emerald-600 dark:text-emerald-300" : "text-slate-400"}`}>
+            <li key={name} className={`flex-1 px-3 py-2.5 text-center ${index === step ? "bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white" : index < step ? "text-emerald-600 dark:text-emerald-300" : "text-slate-400"}`}>
               {index < step ? "✓ " : ""}{t(`topik.introStep.${name}`)}
             </li>
           ))}
@@ -492,9 +544,9 @@ function TopikIntro({ variant, onStart }) {
               <h1 className="text-2xl font-black">소리 확인 <span className="text-base font-bold text-slate-500">· {t("topik.introStep.sound")}</span></h1>
               <p className="mt-3 text-slate-600 dark:text-slate-300">{t("topik.soundCheckText")}</p>
               <audio ref={soundRef} src={exam.audio} preload="none" />
-              <button type="button" onClick={playSample} className="mx-auto mt-6 grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-sky-500 to-indigo-600 text-4xl text-white shadow-xl transition hover:scale-105">🔊</button>
+              <button type="button" onClick={playSample} className="mx-auto mt-6 grid h-24 w-24 place-items-center rounded-full bg-brand-500 text-4xl text-white shadow-xl transition hover:scale-105">🔊</button>
               <label className="mx-auto mt-6 flex max-w-sm items-center justify-center gap-3 rounded-2xl bg-slate-100 p-4 text-left text-sm font-bold dark:bg-white/5">
-                <input type="checkbox" checked={soundOk} onChange={(event) => setSoundOk(event.target.checked)} className="h-5 w-5 accent-sky-600" />
+                <input type="checkbox" checked={soundOk} onChange={(event) => setSoundOk(event.target.checked)} className="h-5 w-5 accent-brand-600" />
                 {t("topik.soundCheckConfirm")}
               </label>
             </div>
@@ -505,7 +557,7 @@ function TopikIntro({ variant, onStart }) {
               <ul className="mt-5 space-y-3">
                 {rules.map((rule, index) => (
                   <li key={rule} className="flex gap-3 rounded-2xl bg-slate-100 p-4 text-sm leading-6 dark:bg-white/5">
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#1a6ef5] text-xs font-black text-white">{index + 1}</span>
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-slate-900 dark:bg-white text-xs font-black text-white dark:text-slate-900">{index + 1}</span>
                     <span>{t(rule)}</span>
                   </li>
                 ))}
@@ -515,11 +567,11 @@ function TopikIntro({ variant, onStart }) {
           <div className="mt-8 flex items-center justify-between gap-3">
             <button type="button" onClick={() => setStep((value) => value - 1)} disabled={step === 0} className="rounded-2xl border border-slate-300 px-5 py-3 font-bold disabled:opacity-0 dark:border-white/20">← {t("topik.previous")}</button>
             {step < steps.length - 1 ? (
-              <button type="button" onClick={() => { soundRef.current?.pause(); setStep((value) => value + 1); }} disabled={current === "sound" && !soundOk} className="rounded-2xl bg-[#1a6ef5] px-6 py-3 font-black text-white disabled:opacity-40">
+              <button type="button" onClick={() => { soundRef.current?.pause(); setStep((value) => value + 1); }} disabled={current === "sound" && !soundOk} className="rounded-2xl bg-slate-900 dark:bg-white px-6 py-3 font-black text-white dark:text-slate-900 disabled:opacity-40">
                 {t("topik.next")} →
               </button>
             ) : (
-              <button type="button" onClick={onStart} className="rounded-2xl bg-rose-600 px-6 py-3 text-lg font-black text-white shadow-lg shadow-rose-600/25 transition hover:-translate-y-0.5">
+              <button type="button" onClick={onStart} className="rounded-2xl bg-brand-500 px-6 py-3 text-lg font-black text-white transition hover:bg-brand-600">
                 시험 시작 · {t("topik.start")}
               </button>
             )}
@@ -589,7 +641,7 @@ function ListeningPanel({ isMock, status, question, blocked, onResume, clip, onP
     if (status?.phase === "done") {
       return (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800 dark:border-emerald-400/20 dark:bg-emerald-500/10 dark:text-emerald-200">
-          <span>✓ {t("topik.listeningDone")}</span>
+          <span className="flex items-center gap-1.5"><Icon name="check" className="h-4 w-4" />{t("topik.listeningDone")}</span>
           {question.section === "listening" && nextSection && (
             <button type="button" onClick={onGoNext} className="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-black text-white">{t(nextSection === "writing" ? "topik.goWriting" : "topik.goReading")} →</button>
           )}
@@ -598,9 +650,9 @@ function ListeningPanel({ isMock, status, question, blocked, onResume, clip, onP
     }
     const playingOther = status && status.number !== question.number && status.phase !== "intro";
     return (
-      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-[#cfe0ff] bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900">
-        <span className="text-sm font-black text-[#0b2a5b] dark:text-sky-100">
-          🎧 {status ? t("topik.audioQuestion", { number: status.number }) : t("topik.audioWaiting")}
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900">
+        <span className="text-sm font-black text-slate-900 dark:text-white">
+          <Icon name="headphones" className="mr-1.5 inline h-4 w-4 align-[-3px]" />{status ? t("topik.audioQuestion", { number: status.number }) : t("topik.audioWaiting")}
         </span>
         <div className="flex items-center gap-1.5" aria-label={t("topik.audioPhase")}>
           {PHASES.map(([phase, label]) => {
@@ -609,7 +661,7 @@ function ListeningPanel({ isMock, status, question, blocked, onResume, clip, onP
               <span
                 key={phase}
                 className={`rounded-lg border px-2.5 py-1 text-xs font-black tabular-nums transition ${
-                  active ? "border-[#1a6ef5] bg-[#1a6ef5] text-white" : "border-slate-200 text-slate-400 dark:border-white/10"
+                  active ? "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900" : "border-slate-200 text-slate-400 dark:border-white/10"
                 }`}
               >
                 {label}
@@ -620,7 +672,7 @@ function ListeningPanel({ isMock, status, question, blocked, onResume, clip, onP
         </div>
         {playingOther && <span className="text-xs font-semibold text-amber-600 dark:text-amber-300">{t("topik.audioElsewhere", { number: status.number })}</span>}
         {blocked && (
-          <button type="button" onClick={onResume} className="ml-auto rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-black text-white">▶ {t("topik.audioResume")}</button>
+          <button type="button" onClick={onResume} className="ml-auto rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-black text-white"><Icon name="play" filled className="mr-1 inline h-3.5 w-3.5 align-[-2px]" />{t("topik.audioResume")}</button>
         )}
       </div>
     );
@@ -628,16 +680,16 @@ function ListeningPanel({ isMock, status, question, blocked, onResume, clip, onP
   if (!canReplay) return null;
   const playing = clip?.number === question.number;
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-[#cfe0ff] bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900">
+    <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-slate-900">
       <button
         type="button"
         onClick={playing ? onStop : onPlay}
-        className="shrink-0 rounded-lg bg-[#1a6ef5] px-4 py-2 text-sm font-black text-white transition hover:bg-[#0f5ad6]"
+        className="shrink-0 rounded-lg bg-slate-900 dark:bg-white px-4 py-2 text-sm font-black text-white dark:text-slate-900 transition hover:bg-slate-700 dark:hover:bg-slate-200"
       >
-        {playing ? `⏸ ${t("topik.stopAudio")}` : `▶ ${t("topik.playQuestion", { number: question.number })}`}
+        <Icon name={playing ? "pause" : "play"} filled className="mr-1.5 inline h-3.5 w-3.5 align-[-2px]" />{playing ? t("topik.stopAudio") : t("topik.playQuestion", { number: question.number })}
       </button>
       <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-        <div className="h-full rounded-full bg-[#1a6ef5] transition-all" style={{ width: `${playing ? Math.min(100, clip.progress * 100) : 0}%` }} />
+        <div className="h-full rounded-full bg-slate-900 dark:bg-white transition-all" style={{ width: `${playing ? Math.min(100, clip.progress * 100) : 0}%` }} />
       </div>
       <span className="hidden text-xs font-semibold text-slate-500 sm:inline">{t("topik.replayHint")}</span>
     </div>
@@ -658,12 +710,12 @@ function AllQuestions({ questions, answers, flagged, cursor, onJump, onClose, on
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/50 sm:items-center sm:p-4" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="topik-all-title" className="flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-3xl bg-white text-slate-900 shadow-2xl dark:bg-slate-900 dark:text-white sm:rounded-3xl" onClick={(event) => event.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-white/10">
-          <h2 id="topik-all-title" className="text-xl font-black text-[#0b2a5b] dark:text-white">전체 문제 <span className="text-sm font-bold text-slate-500">· {t("topik.allQuestions")}</span></h2>
+          <h2 id="topik-all-title" className="text-xl font-black text-slate-900 dark:text-white">전체 문제 <span className="text-sm font-bold text-slate-500">· {t("topik.allQuestions")}</span></h2>
           <button type="button" onClick={onClose} aria-label={t("topik.closeSheet")} className="rounded-lg px-2 py-1 text-xl text-slate-400 hover:text-slate-700 dark:hover:text-white">✕</button>
         </div>
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-4">
           <div className="flex flex-wrap gap-2 text-xs font-black">
-            <span className="rounded-lg bg-[#1a6ef5] px-3 py-1.5 text-white">{t("topik.totalQuestions", { count: questions.length })}</span>
+            <span className="rounded-lg bg-slate-900 dark:bg-white px-3 py-1.5 text-white dark:text-slate-900">{t("topik.totalQuestions", { count: questions.length })}</span>
             <span className={`rounded-lg px-3 py-1.5 ${unanswered ? "bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-200" : "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-200"}`}>
               {t("topik.unansweredCount", { count: unanswered })}
             </span>
@@ -684,12 +736,12 @@ function AllQuestions({ questions, answers, flagged, cursor, onJump, onClose, on
                       onClick={() => onJump(index)}
                       aria-label={t("topik.questionNumber", { number: questionLabel(item) })}
                       aria-current={current ? "step" : undefined}
-                      className={`relative border-b border-r border-slate-200 text-center transition hover:bg-[#eaf2ff] dark:border-white/10 dark:hover:bg-white/10 ${
+                      className={`relative border-b border-r border-slate-200 text-center transition hover:bg-slate-100 dark:border-white/10 dark:hover:bg-white/10 ${
                         chosen ? "" : "bg-rose-50 dark:bg-rose-500/10"
-                      } ${current ? "outline outline-2 -outline-offset-2 outline-[#1a6ef5]" : ""}`}
+                      } ${current ? "outline outline-2 -outline-offset-2 outline-slate-900 dark:outline-white" : ""}`}
                     >
                       <span className="block bg-slate-50 py-1 text-xs font-black tabular-nums text-slate-600 dark:bg-white/5 dark:text-slate-300">{String(questionLabel(item)).padStart(2, "0")}</span>
-                      <span className={`block py-1.5 text-base ${chosen ? "font-black text-[#1a6ef5] dark:text-sky-300" : "text-rose-400"}`}>{chosen ? OPTION_MARKS[chosen] || "✎" : "–"}</span>
+                      <span className={`block py-1.5 text-base ${chosen ? "font-black text-slate-900 dark:text-white dark:text-white" : "text-rose-400"}`}>{chosen ? OPTION_MARKS[chosen] || "✎" : "–"}</span>
                       {flagged[item.number] && <span className="absolute right-1 top-1 text-[10px] text-amber-500">⚑</span>}
                     </button>
                   );
@@ -700,10 +752,48 @@ function AllQuestions({ questions, answers, flagged, cursor, onJump, onClose, on
         </div>
         <div className="flex gap-3 border-t border-slate-200 px-5 py-4 dark:border-white/10">
           <button type="button" onClick={onClose} className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-sm font-bold dark:border-white/15">{t("topik.closeSheet")}</button>
-          <button type="button" onClick={onSubmit} className="flex-1 rounded-xl bg-[#1a6ef5] px-4 py-3 text-sm font-black text-white">답안 제출로 이동 · {t("topik.goSubmit")}</button>
+          <button type="button" onClick={onSubmit} className="flex-1 rounded-xl bg-slate-900 dark:bg-white px-4 py-3 text-sm font-black text-white dark:text-slate-900">답안 제출로 이동 · {t("topik.goSubmit")}</button>
         </div>
       </div>
     </div>
+  );
+}
+
+function ExamSidebar({ questions, answers, flagged, cursor, onJump }) {
+  const { t } = useTranslation();
+  const sections = ["listening", "writing", "reading"].filter((section) => questions.some((item) => item.section === section));
+  return (
+    <aside className="hidden w-72 shrink-0 overflow-y-auto border-l border-slate-200 p-5 dark:border-slate-800 lg:block">
+      {sections.map((section) => (
+        <div key={section} className="mb-5">
+          <p className="mb-2 text-xs font-bold text-slate-500 dark:text-slate-400">{sectionName(t, section)}</p>
+          <div className="grid grid-cols-6 gap-1.5">
+            {questions.map((item, index) => {
+              if (item.section !== section) return null;
+              const chosen = hasAnswer(answers[item.number]);
+              const current = index === cursor;
+              const tone = current
+                ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
+                : chosen
+                  ? "bg-slate-200 text-slate-900 dark:bg-slate-700 dark:text-white"
+                  : "text-slate-500 ring-1 ring-inset ring-slate-200 hover:bg-slate-100 dark:text-slate-400 dark:ring-slate-800 dark:hover:bg-slate-900";
+              return (
+                <button
+                  key={item.number}
+                  type="button"
+                  onClick={() => onJump(index)}
+                  aria-label={t("topik.questionNumber", { number: questionLabel(item) })}
+                  aria-current={current ? "step" : undefined}
+                  className={`relative h-8 rounded-md text-xs font-semibold tabular-nums transition ${tone} ${flagged[item.number] ? "ring-2 ring-inset ring-amber-500" : ""}`}
+                >
+                  {questionLabel(item)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </aside>
   );
 }
 
@@ -723,7 +813,7 @@ function TopikExam({ variant, initialAttempt, onSubmitted }) {
   const [saveError, setSaveError] = useState(false);
   const [warning, setWarning] = useState(null);
   const [timeUp, setTimeUp] = useState(false);
-  const [dark, setDark] = useState(() => readSetting(EXAM_THEME_KEY, "light") === "dark");
+  const [dark, setDark] = useState(() => readSetting(EXAM_THEME_KEY, store.getState().progress.theme || "dark") === "dark");
   const [translate, setTranslate] = useState(() => readSetting(TRANSLATE_KEY, "on") === "on");
   const submittedRef = useRef(false);
   const timeSpentRef = useRef({ ...(initialAttempt.timeSpent || {}) });
@@ -993,13 +1083,9 @@ function TopikExam({ variant, initialAttempt, onSubmitted }) {
 
   if (!question) return <GlassCard role="alert">{t("topik.noQuestions")}</GlassCard>;
 
-  const timerTone = remaining === null
-    ? "bg-white text-[#1a6ef5]"
-    : remaining < 300
-      ? "animate-pulse bg-rose-600 text-white"
-      : remaining < 600
-        ? "bg-amber-300 text-slate-950"
-        : "bg-white text-[#1a6ef5]";
+  const timerTone = remaining !== null && remaining < 300
+    ? "text-rose-600 dark:text-rose-400"
+    : "text-slate-900 dark:text-white";
   const sectionLabel = sectionName(t, question.section);
   const sectionStart = (section) => questions.findIndex((item) => item.section === section);
   const paperSections = examSections(exam).filter((section) => questions.some((item) => item.section === section));
@@ -1009,7 +1095,7 @@ function TopikExam({ variant, initialAttempt, onSubmitted }) {
 
   return (
     <ExamPortal dark={dark}>
-      <div className="fixed inset-0 z-[55] flex flex-col bg-[#eef2f8] text-slate-900 dark:bg-[#0b1220] dark:text-white" role="application" aria-label={variantTitle(t, variant)}>
+      <div className="fixed inset-0 z-[55] flex flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-white" role="application" aria-label={variantTitle(t, variant)}>
         <audio
           ref={audioRef}
           src={exam.audio}
@@ -1034,45 +1120,52 @@ function TopikExam({ variant, initialAttempt, onSubmitted }) {
           {t("topik.audioUnsupported")}
         </audio>
 
-        <header className="shrink-0 bg-[#1a6ef5] text-white shadow-md dark:bg-[#123c8c]">
-          <div className="mx-auto flex max-w-6xl items-center gap-3 px-3 py-2.5 md:px-5">
-            <div className="min-w-0 flex-1 text-left md:text-center">
-              <p className="truncate text-sm font-black md:text-lg">한국어능력시험(TOPIK) {isTopik2(exam) ? "II" : "I"} · 제{exam.number}회</p>
-              <p className="truncate text-xs font-semibold text-blue-100">{sectionLabel}</p>
+        <header className="shrink-0 border-b border-slate-200 dark:border-slate-800">
+          <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2 md:gap-3 md:px-5">
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-bold md:text-base">TOPIK {isTopik2(exam) ? "II" : "I"} · 제{exam.number}회</p>
+              <p className="truncate text-xs text-slate-500 dark:text-slate-400">{sectionLabel}</p>
             </div>
-            <div role="timer" aria-live="off" className={`flex items-center gap-2 rounded-xl px-3 py-1.5 font-black tabular-nums shadow-sm ${timerTone}`}>
-              <span className="hidden text-[11px] font-bold opacity-80 sm:inline">{remaining === null ? "경과 시간" : "남은 시간"}</span>
-              <span className="text-base md:text-lg">{formatClock(remaining === null ? elapsed : remaining)}</span>
+            <div role="timer" aria-live="off" className={`flex items-center gap-1.5 px-1 font-bold tabular-nums ${timerTone}`}>
+              <Icon name="clock" className="h-4 w-4 opacity-60" />
+              <span className="text-lg md:text-xl">{formatClock(remaining === null ? elapsed : remaining)}</span>
             </div>
-            <button type="button" onClick={toggleDark} title={dark ? t("topik.themeLight") : t("topik.themeDark")} aria-label={dark ? t("topik.themeLight") : t("topik.themeDark")} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/15 text-base transition hover:bg-white/25">
-              {dark ? "☀️" : "🌙"}
+            <button type="button" onClick={toggleDark} title={dark ? t("topik.themeLight") : t("topik.themeDark")} aria-label={dark ? t("topik.themeLight") : t("topik.themeDark")} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
+              <Icon name={dark ? "sun" : "moon"} />
             </button>
-            <button type="button" onClick={toggleFullscreen} title={t("topik.fullscreen")} aria-label={t("topik.fullscreen")} className="hidden h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/15 transition hover:bg-white/25 sm:grid">⛶</button>
+            <button type="button" onClick={toggleFullscreen} title={t("topik.fullscreen")} aria-label={t("topik.fullscreen")} className="hidden h-10 w-10 shrink-0 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 sm:grid">
+              <Icon name="maximize" />
+            </button>
+            <button type="button" onClick={() => setConfirmOpen(true)} className="hidden h-10 shrink-0 rounded-xl bg-slate-900 px-4 text-sm font-bold text-white transition hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 lg:block">
+              답안 제출
+            </button>
           </div>
-          <div className="bg-[#155fd6] dark:bg-[#0e2f6e]">
-            <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-1.5 text-xs font-bold md:px-5">
-              {isMock && paperSections.map((section) => (
-                <button key={section} type="button" onClick={() => go(sectionStart(section))} className={`shrink-0 rounded-lg px-2 py-1 transition sm:px-2.5 ${question.section === section ? "bg-white text-[#1a6ef5]" : "text-blue-50 hover:bg-white/15"}`}>
-                  {SECTION_KO[section]} <span className="hidden min-[400px]:inline">{sectionRange(questions, section)}</span>
-                </button>
-              ))}
-              {!isMock && <button type="button" onClick={toggleTranslate} aria-pressed={translate} className={`rounded-lg px-2.5 py-1 transition ${translate ? "bg-white/90 text-[#1a6ef5]" : "text-blue-50 hover:bg-white/15"}`}>
-                🌐 {t("topik.translate")}
-              </button>}
-              <span className="ml-auto tabular-nums text-blue-50">{t("topik.answeredCount", { answered: answeredCount, total: questions.length })}</span>
-              <div className="hidden h-1.5 w-32 overflow-hidden rounded-full bg-white/25 sm:block">
-                <div className="h-full rounded-full bg-white transition-all" style={{ width: `${(answeredCount / questions.length) * 100}%` }} />
-              </div>
-            </div>
+          <div className="mx-auto flex max-w-7xl items-center gap-1 px-3 text-sm md:px-5">
+            {isMock && paperSections.map((section) => (
+              <button key={section} type="button" onClick={() => go(sectionStart(section))} className={`-mb-px shrink-0 border-b-2 px-2.5 py-2 transition ${question.section === section ? "border-slate-900 font-bold text-slate-900 dark:border-white dark:text-white" : "border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"}`}>
+                {SECTION_KO[section]} <span className="hidden tabular-nums min-[400px]:inline">{sectionRange(questions, section)}</span>
+              </button>
+            ))}
+            {!isMock && (
+              <button type="button" onClick={toggleTranslate} aria-pressed={translate} className={`my-1 flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition ${translate ? "bg-slate-100 text-slate-900 dark:bg-slate-800 dark:text-white" : "text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"}`}>
+                <Icon name="globe" className="h-4 w-4" />
+                {t("topik.translate")}
+              </button>
+            )}
+            <span className="ml-auto py-2 text-xs tabular-nums text-slate-500 dark:text-slate-400">{t("topik.answeredCount", { answered: answeredCount, total: questions.length })}</span>
+          </div>
+          <div className="h-0.5 bg-slate-100 dark:bg-slate-900" aria-hidden="true">
+            <div className="h-full bg-slate-900 transition-all dark:bg-white" style={{ width: `${(answeredCount / questions.length) * 100}%` }} />
           </div>
         </header>
 
         {warning && (
-          <div role="alert" className="absolute left-1/2 top-28 z-10 -translate-x-1/2 rounded-2xl bg-amber-300 px-5 py-3 text-center font-black text-slate-950 shadow-2xl">
-            ⏰ 시험 종료 {warning}분 전입니다 · {t("topik.timeWarning", { minutes: warning })}
+          <div role="alert" className="absolute left-1/2 top-28 z-10 -translate-x-1/2 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-center font-bold text-slate-900 shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:text-white">
+            시험 종료 {warning}분 전입니다 · {t("topik.timeWarning", { minutes: warning })}
           </div>
         )}
 
+        <div className="flex min-h-0 flex-1">
         <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
           <main className="mx-auto max-w-4xl space-y-3 p-3 pb-6 md:p-6">
             {saveError && <p role="alert" className="rounded-xl bg-rose-100 p-3 text-sm font-semibold text-rose-800 dark:bg-rose-500/15 dark:text-rose-200">{t("topik.saveError")}</p>}
@@ -1099,25 +1192,27 @@ function TopikExam({ variant, initialAttempt, onSubmitted }) {
               showShared={showSharedFor(exam, question)}
               translate={translate && !isMock}
             />
-            <button type="button" onClick={() => setPaperOpen(true)} className="text-sm font-bold text-slate-500 underline decoration-dotted underline-offset-4 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white">
-              📄 {t("topik.viewOriginalPage", { number: question.page })}
+            <button type="button" onClick={() => setPaperOpen(true)} className="min-h-[2.75rem] text-sm font-semibold text-slate-500 underline decoration-dotted underline-offset-4 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white">
+              {t("topik.viewOriginalPage", { number: question.page })}
             </button>
           </main>
         </div>
+        <ExamSidebar questions={questions} answers={answers} flagged={flagged} cursor={cursor} onJump={go} />
+        </div>
 
-        <footer className="shrink-0 border-t border-[#cfe0ff] bg-[#f3f7ff] px-3 pb-[calc(env(safe-area-inset-bottom)+0.6rem)] pt-2.5 dark:border-white/10 dark:bg-slate-950">
-          <div className="mx-auto flex max-w-6xl items-center gap-2">
-            <button type="button" onClick={() => go(cursor - 1)} disabled={cursor === 0} aria-label={t("topik.prevQuestion")} className="flex items-center gap-1 rounded-xl border-2 border-[#1a6ef5] bg-white px-3 py-2 text-sm font-black text-[#1a6ef5] transition disabled:opacity-30 dark:bg-transparent dark:text-sky-300 md:px-5">
-              ‹ <span className="hidden sm:inline">이전</span>
+        <footer className="shrink-0 border-t border-slate-200 px-3 pb-[calc(env(safe-area-inset-bottom)+0.6rem)] pt-2.5 dark:border-slate-800">
+          <div className="mx-auto flex max-w-7xl items-center gap-2">
+            <button type="button" onClick={() => go(cursor - 1)} disabled={cursor === 0} aria-label={t("topik.prevQuestion")} className="flex min-h-[2.75rem] items-center gap-1 rounded-xl border border-slate-300 px-3 text-sm font-bold text-slate-900 transition disabled:opacity-30 dark:border-slate-700 dark:text-white md:px-5">
+              <Icon name="chevronRight" className="h-4 w-4 rotate-180" /> <span className="hidden sm:inline">이전</span>
             </button>
             {isMock && hasListening && status?.phase !== "done" && (
-              <div className="hidden min-w-0 flex-1 items-center gap-3 rounded-xl bg-white px-4 py-2 dark:bg-white/5 md:flex">
+              <div className="hidden min-w-0 flex-1 items-center gap-3 rounded-xl px-4 py-2 md:flex">
                 <span className="shrink-0 text-xs font-bold tabular-nums text-slate-600 dark:text-slate-300">{formatClock(audioTime)} / {formatClock(audioDuration)}</span>
                 <div className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-                  <div className="h-full rounded-full bg-[#1a6ef5]" style={{ width: `${audioDuration ? Math.min(100, (audioTime / audioDuration) * 100) : 0}%` }} />
+                  <div className="h-full rounded-full bg-slate-900 dark:bg-white" style={{ width: `${audioDuration ? Math.min(100, (audioTime / audioDuration) * 100) : 0}%` }} />
                 </div>
-                <label className="flex shrink-0 items-center gap-1.5 text-xs">
-                  🔈
+                <label className="flex shrink-0 items-center gap-1.5 text-xs text-slate-500">
+                  <Icon name="volume" className="h-4 w-4" />
                   <input
                     type="range"
                     min="0"
@@ -1130,36 +1225,36 @@ function TopikExam({ variant, initialAttempt, onSubmitted }) {
                       setVolume(value);
                       if (audioRef.current) audioRef.current.volume = value;
                     }}
-                    className="w-20 accent-[#1a6ef5]"
+                    className="w-20 accent-slate-900"
                   />
                 </label>
               </div>
             )}
             <div className="flex flex-1 items-center justify-center gap-2 md:flex-none">
-              <button type="button" onClick={() => setListOpen(true)} className="flex items-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-black text-[#0b2a5b] shadow-sm transition hover:bg-[#eaf2ff] dark:bg-white/10 dark:text-white">
-                ☰ <span className="hidden sm:inline">전체 문제</span>
-                <span className="tabular-nums text-slate-500 dark:text-slate-300">{questionLabel(question)}번</span>
+              <button type="button" onClick={() => setListOpen(true)} className="flex min-h-[2.75rem] items-center gap-1.5 rounded-xl border border-slate-300 px-3 text-sm font-bold text-slate-900 transition hover:bg-slate-100 dark:border-slate-700 dark:text-white dark:hover:bg-slate-800 lg:hidden">
+                <Icon name="grid" className="h-4 w-4" /> <span className="hidden sm:inline">전체 문제</span>
+                <span className="tabular-nums text-slate-500 dark:text-slate-400">{questionLabel(question)}번</span>
               </button>
-              <button type="button" onClick={toggleFlag} aria-pressed={!!flagged[question.number]} title={t("topik.flag")} className={`rounded-xl px-3 py-2 text-sm font-black transition ${flagged[question.number] ? "bg-amber-300 text-slate-950" : "bg-white text-slate-600 shadow-sm hover:bg-amber-50 dark:bg-white/10 dark:text-slate-200"}`}>
-                ⚑<span className="hidden lg:inline"> {flagged[question.number] ? t("topik.flagged") : t("topik.flag")}</span>
+              <button type="button" onClick={toggleFlag} aria-pressed={!!flagged[question.number]} title={t("topik.flag")} aria-label={t("topik.flag")} className={`flex min-h-[2.75rem] items-center gap-1.5 rounded-xl border px-3 text-sm font-bold transition ${flagged[question.number] ? "border-amber-500 text-amber-600 dark:text-amber-400" : "border-slate-300 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"}`}>
+                <Icon name="flag" className="h-4 w-4" /><span className="hidden lg:inline">{flagged[question.number] ? t("topik.flagged") : t("topik.flag")}</span>
               </button>
               {!isMock && (
-                <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("k-talim:open-ai-chat"))} aria-label={t("topik.askAi")} title={t("topik.askAi")} className="rounded-xl bg-white px-3 py-2 text-sm font-black text-violet-700 shadow-sm dark:bg-white/10 dark:text-violet-200">
-                  🤖<span className="hidden lg:inline"> {t("topik.askAi")}</span>
+                <button type="button" onClick={() => window.dispatchEvent(new CustomEvent("k-talim:open-ai-chat"))} aria-label={t("topik.askAi")} title={t("topik.askAi")} className="flex min-h-[2.75rem] items-center gap-1.5 rounded-xl border border-slate-300 px-3 text-sm font-bold text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                  <Icon name="sparkle" className="h-4 w-4" /><span className="hidden lg:inline">{t("topik.askAi")}</span>
                 </button>
               )}
             </div>
+            <span className="hidden flex-1 text-center text-xs text-slate-400 lg:block">{t("topik.keysHint")}</span>
             {isLast ? (
-              <button type="button" onClick={() => setConfirmOpen(true)} className="rounded-xl bg-rose-600 px-3 py-2 text-sm font-black text-white md:px-5">
+              <button type="button" onClick={() => setConfirmOpen(true)} className="min-h-[2.75rem] rounded-xl bg-slate-900 px-4 text-sm font-bold text-white dark:bg-white dark:text-slate-900 md:px-5">
                 답안 제출
               </button>
             ) : (
-              <button type="button" onClick={() => go(cursor + 1)} aria-label={t("topik.nextQuestion")} className="flex items-center gap-1 rounded-xl border-2 border-[#1a6ef5] bg-[#1a6ef5] px-3 py-2 text-sm font-black text-white transition hover:bg-[#0f5ad6] md:px-5">
-                <span className="hidden sm:inline">다음</span> ›
+              <button type="button" onClick={() => go(cursor + 1)} aria-label={t("topik.nextQuestion")} className="flex min-h-[2.75rem] items-center gap-1 rounded-xl bg-slate-900 px-4 text-sm font-bold text-white transition hover:bg-slate-700 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200 md:px-5">
+                <span className="hidden sm:inline">다음</span> <Icon name="chevronRight" className="h-4 w-4" />
               </button>
             )}
           </div>
-          <p className="mx-auto mt-1.5 hidden max-w-6xl text-center text-[11px] text-slate-400 md:block">{t("topik.keysHint")}</p>
         </footer>
 
         {paperOpen && (
@@ -1224,7 +1319,7 @@ function AnswerSheet({ questions, answers, flagged, cursor, onJump, results }) {
       <p className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">답안지 · {t("topik.answerSheet")}</p>
       {sections.map((section) => (
         <div key={section}>
-          <p className="mb-2 text-xs font-bold text-slate-500 dark:text-slate-400">{SECTION_ICON[section]} {sectionName(t, section)}</p>
+          <p className="mb-2 text-xs font-bold text-slate-500 dark:text-slate-400">{sectionName(t, section)}</p>
           <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-10 lg:grid-cols-6">
             {questions.map((question, index) => {
               if (question.section !== section) return null;
@@ -1234,14 +1329,14 @@ function AnswerSheet({ questions, answers, flagged, cursor, onJump, results }) {
                 tone = !chosen
                   ? "bg-slate-200 text-slate-500 dark:bg-white/10 dark:text-slate-400"
                   : question.section === "writing"
-                    ? "bg-violet-500 text-white"
+                    ? "bg-blue-500 text-white"
                     : chosen === question.answer
                     ? "bg-emerald-500 text-white"
                     : "bg-rose-500 text-white";
               } else if (index === cursor) {
-                tone = "bg-sky-600 text-white ring-2 ring-sky-300";
+                tone = "bg-brand-600 text-white ring-2 ring-brand-300";
               } else if (chosen) {
-                tone = "bg-[#1a6ef5] text-white dark:bg-sky-500/70";
+                tone = "bg-slate-900 text-white dark:bg-white dark:text-slate-900";
               } else {
                 tone = "bg-white text-slate-700 dark:bg-white/5 dark:text-slate-300";
               }
@@ -1265,9 +1360,9 @@ function AnswerSheet({ questions, answers, flagged, cursor, onJump, results }) {
       ))}
       {!results && (
         <div className="flex flex-wrap gap-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-          <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-[#1a6ef5] dark:bg-sky-500/70" />{t("topik.legendAnswered")}</span>
+          <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-slate-900 dark:bg-white dark:bg-brand-500/70" />{t("topik.legendAnswered")}</span>
           <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-full bg-amber-400" />{t("topik.legendFlagged")}</span>
-          <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-sky-600 ring-1 ring-sky-300" />{t("topik.legendCurrent")}</span>
+          <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded bg-brand-600 ring-1 ring-brand-300" />{t("topik.legendCurrent")}</span>
         </div>
       )}
     </div>
@@ -1286,9 +1381,9 @@ function ConfirmSubmit({ unanswered, flagged, remaining, onCancel, onConfirm }) 
   return (
     <div className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/60 p-4 backdrop-blur-sm sm:items-center" onClick={onCancel}>
       <div role="dialog" aria-modal="true" aria-labelledby="topik-submit-title" className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl dark:bg-slate-900" onClick={(event) => event.stopPropagation()}>
-        <div className="bg-[#1a6ef5] px-6 py-4 text-white">
+        <div className="bg-slate-900 dark:bg-white px-6 py-4 text-white dark:text-slate-900">
           <h2 id="topik-submit-title" className="text-xl font-black">답안을 제출하시겠습니까?</h2>
-          <p className="text-sm text-sky-100">{t("topik.confirmTitle")}</p>
+          <p className="text-sm text-brand-100">{t("topik.confirmTitle")}</p>
         </div>
         <div className="p-6">
           <p className="text-slate-600 dark:text-slate-300">{t("topik.confirmText")}</p>
@@ -1352,25 +1447,25 @@ function AiReviewPanel({ attempt, variant, mistakes, explained, onExplained }) {
   if (!mistakes.length) return null;
   return (
     <GlassCard className="relative overflow-hidden p-6 md:p-8">
-      <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-violet-400/25 blur-3xl" />
+      <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-blue-400/25 blur-3xl" />
       <div className="relative flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl">
-          <p className="text-xs font-black uppercase tracking-widest text-violet-600 dark:text-violet-300">🤖 {t("topik.ai.eyebrow")}</p>
+          <p className="text-xs font-black uppercase tracking-widest text-blue-600 dark:text-blue-300">🤖 {t("topik.ai.eyebrow")}</p>
           <h2 className="mt-1 text-2xl font-black">{t("topik.ai.title")}</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{t("topik.ai.text", { count: mistakes.length })}</p>
           <p className="mt-2 text-xs font-bold text-slate-500 dark:text-slate-400">{t("topik.ai.progress", { done: mistakes.length - pending.length, total: mistakes.length })}</p>
         </div>
         <div className="flex flex-col items-stretch gap-2">
           {!user ? (
-            <Link to="/login" state={{ from: { pathname: window.location.pathname } }} className="rounded-2xl bg-violet-600 px-5 py-3 text-center font-black text-white">{t("topik.ai.signIn")}</Link>
+            <Link to="/login" state={{ from: { pathname: window.location.pathname } }} className="rounded-2xl bg-blue-600 px-5 py-3 text-center font-black text-white">{t("topik.ai.signIn")}</Link>
           ) : pending.length === 0 ? (
             <span className="rounded-2xl bg-emerald-100 px-5 py-3 text-center font-black text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-200">✓ {t("topik.ai.allDone")}</span>
           ) : usedFree || limitReached ? (
-            <Link to="/premium" className="rounded-2xl bg-violet-600 px-5 py-3 text-center font-black text-white">
+            <Link to="/premium" className="rounded-2xl bg-blue-600 px-5 py-3 text-center font-black text-white">
               ⭐ {limitReached && premium ? t("topik.ai.limitPremium") : t("topik.ai.unlock", { count: pending.length })}
             </Link>
           ) : (
-            <button type="button" onClick={run} disabled={busy} className="rounded-2xl bg-violet-600 px-5 py-3 font-black text-white disabled:opacity-60">
+            <button type="button" onClick={run} disabled={busy} className="rounded-2xl bg-blue-600 px-5 py-3 font-black text-white disabled:opacity-60">
               {busy ? t("topik.ai.working") : premium ? t("topik.ai.explainBatch", { count: Math.min(10, pending.length) }) : t("topik.ai.explainOne")}
             </button>
           )}
@@ -1508,8 +1603,8 @@ function Explanation({ data }) {
     ["tip", "💡", "text-slate-800 dark:text-slate-100"],
   ];
   return (
-    <div className="mt-4 space-y-2 rounded-2xl border border-violet-200 bg-violet-50/70 p-4 text-sm leading-6 dark:border-violet-400/20 dark:bg-violet-500/10">
-      <p className="text-xs font-black uppercase tracking-widest text-violet-600 dark:text-violet-300">🤖 {t("topik.ai.eyebrow")}</p>
+    <div className="mt-4 space-y-2 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 text-sm leading-6 dark:border-blue-400/20 dark:bg-blue-500/10">
+      <p className="text-xs font-black uppercase tracking-widest text-blue-600 dark:text-blue-300">🤖 {t("topik.ai.eyebrow")}</p>
       {rows.map(([key, icon, tone]) =>
         data[key] ? (
           <p key={key} className={tone}>
@@ -1538,7 +1633,7 @@ export function TopikResultPage() {
     return (
       <GlassCard role="alert" className="mx-auto max-w-xl text-center">
         <p className="font-bold">{t("topik.resultUnavailable")}</p>
-        <Link to="/topik" className="mt-4 inline-block font-bold text-sky-600 underline dark:text-sky-300">{t("topik.backToTests")}</Link>
+        <Link to="/topik" className="mt-4 inline-block font-bold text-brand-600 underline dark:text-brand-300">{t("topik.backToTests")}</Link>
       </GlassCard>
     );
   }
@@ -1595,11 +1690,11 @@ export function TopikResultPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <GlassCard className="relative overflow-hidden p-6 md:p-8">
-        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-sky-300/30 blur-3xl" />
+        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-300/30 blur-3xl" />
         <div className="relative grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
           <ScoreRing percent={percent} label={`${result.total}`} sub={`/ ${result.maxTotal}`} />
           <div>
-            <p className="text-xs font-black uppercase tracking-widest text-violet-600 dark:text-violet-300">{exam.level} · {t("topik.form", { form: exam.form })}</p>
+            <p className="text-xs font-black uppercase tracking-widest text-blue-600 dark:text-blue-300">{exam.level} · {t("topik.form", { form: exam.form })}</p>
             <h1 className="mt-1 text-3xl font-black">{variantTitle(t, variant)}</h1>
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{formatDate(attempt.submittedAt, i18n.language, { time: true })} · {t("topik.elapsed")}: {formatClock(attempt.elapsedSeconds)}</p>
             {variant.mode === "mock" && (writingPending ? (
@@ -1624,7 +1719,7 @@ export function TopikResultPage() {
           <ScoreTile label={t("topik.unanswered")} value={counts.unanswered} sub={t("topik.questionsWord")} />
         </div>
         {writing && (
-          <p className="relative mt-4 rounded-2xl bg-violet-50 p-4 text-sm leading-6 text-violet-900 dark:bg-violet-500/10 dark:text-violet-100">
+          <p className="relative mt-4 rounded-2xl bg-blue-50 p-4 text-sm leading-6 text-blue-900 dark:bg-blue-500/10 dark:text-blue-100">
             ✍️ {t(writingPending ? "topik.writing.pendingText" : "topik.writing.scoredText")}
           </p>
         )}
@@ -1750,7 +1845,7 @@ export function TopikResultPage() {
               <GlassCard key={question.number} id={`review-${question.number}`} className="scroll-mt-24 p-4 md:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <span className={`grid h-10 w-10 place-items-center rounded-xl text-sm font-black text-white ${status === "correct" ? "bg-emerald-500" : status === "incorrect" ? "bg-rose-500" : status === "written" ? "bg-violet-500" : "bg-slate-400"}`}>{questionLabel(question)}</span>
+                    <span className={`grid h-10 w-10 place-items-center rounded-xl text-sm font-black text-white ${status === "correct" ? "bg-emerald-500" : status === "incorrect" ? "bg-rose-500" : status === "written" ? "bg-blue-500" : "bg-slate-400"}`}>{questionLabel(question)}</span>
                     <div>
                       <p className="font-black">
                         {status === "correct" ? `✓ ${t("topik.correct")}` : status === "incorrect" ? `✗ ${t("topik.incorrect")}` : status === "written" ? `✍️ ${t("topik.writing.written")}` : t("topik.unanswered")}
@@ -1803,7 +1898,7 @@ function ScoreRing({ percent, label, sub }) {
     <div className="relative mx-auto h-36 w-36">
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
         <circle cx="60" cy="60" r={radius} fill="none" strokeWidth="10" className="stroke-slate-200 dark:stroke-white/10" />
-        <circle cx="60" cy="60" r={radius} fill="none" strokeWidth="10" strokeLinecap="round" className="stroke-sky-500 transition-all duration-700" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - percent / 100)} />
+        <circle cx="60" cy="60" r={radius} fill="none" strokeWidth="10" strokeLinecap="round" className="stroke-brand-500 transition-all duration-700" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - percent / 100)} />
       </svg>
       <div className="absolute inset-0 grid place-items-center text-center">
         <div><p className="text-4xl font-black tabular-nums">{label}</p><p className="text-sm font-bold text-slate-500 dark:text-slate-400">{sub}</p></div>

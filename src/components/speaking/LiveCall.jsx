@@ -299,7 +299,7 @@ export default function LiveCall({ level, want, topic: myTopic, status, onClose,
         <GlassCard className="space-y-4 text-center">
           <p className="text-5xl">{problem === "limit" ? "⏱" : problem === "banned" ? "⛔" : "🙏"}</p>
           <p className="font-bold">{t(`live.problem.${problem}`, { defaultValue: t("live.problem.connect") })}</p>
-          {problem === "limit" && <Link to="/premium" className="block rounded-2xl bg-violet-600 px-5 py-3 font-black text-white">⭐ {t("speaking.unlimitedPremium")}</Link>}
+          {problem === "limit" && <Link to="/premium" className="block rounded-2xl bg-blue-600 px-5 py-3 font-black text-white">⭐ {t("speaking.unlimitedPremium")}</Link>}
           {problem === "need_profile" && <Link to="/complete-profile" className="block rounded-2xl bg-orange-500 px-5 py-3 font-black text-white">{t("live.completeProfile")}</Link>}
           <button type="button" onClick={onTalkToAi} className="w-full rounded-2xl border border-orange-300 px-5 py-3 font-black text-orange-700 dark:text-orange-200">🤖 {t("live.talkToAi")}</button>
           <button type="button" onClick={onClose} className="w-full text-sm font-bold text-slate-500">{t("common.back")}</button>
@@ -361,7 +361,7 @@ export default function LiveCall({ level, want, topic: myTopic, status, onClose,
           {reported && <p className="text-sm font-bold text-emerald-600">{t("live.reported")}</p>}
           <div className="grid gap-2">
             {ended?.reason !== "limit" && <button type="button" onClick={searchAgain} className="rounded-2xl bg-orange-500 px-5 py-3 font-black text-white">👥 {t("live.findAnother")}</button>}
-            {ended?.reason === "limit" && <Link to="/premium" className="rounded-2xl bg-violet-600 px-5 py-3 font-black text-white">⭐ {t("speaking.unlimitedPremium")}</Link>}
+            {ended?.reason === "limit" && <Link to="/premium" className="rounded-2xl bg-blue-600 px-5 py-3 font-black text-white">⭐ {t("speaking.unlimitedPremium")}</Link>}
             <button type="button" onClick={onClose} className="text-sm font-bold text-slate-500">{t("common.close")}</button>
           </div>
         </GlassCard>

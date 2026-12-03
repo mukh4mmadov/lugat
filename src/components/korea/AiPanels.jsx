@@ -10,7 +10,7 @@ import { speakKorean } from "../../lib/speech";
 import { studyRequest, uniName, useWonRate } from "../../lib/studyKorea";
 import { microphoneSupported, startRecording } from "../../lib/wavRecorder";
 
-const input = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-violet-400 dark:border-white/10 dark:bg-slate-900";
+const input = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-400 dark:border-white/10 dark:bg-slate-900";
 const MAX_ANSWER_SECONDS = 90;
 
 function useStudyStatus() {
@@ -31,7 +31,7 @@ function SignInCard() {
     <GlassCard className="text-center">
       <p className="text-4xl">🔐</p>
       <p className="mt-2 font-bold">{t("korea.ai.signIn")}</p>
-      <Link to="/login" state={{ from: { pathname: "/korea" } }} className="mt-4 inline-block rounded-2xl bg-violet-600 px-5 py-2.5 font-black text-white">{t("common.login")}</Link>
+      <Link to="/login" state={{ from: { pathname: "/korea" } }} className="mt-4 inline-block rounded-2xl bg-blue-600 px-5 py-2.5 font-black text-white">{t("common.login")}</Link>
     </GlassCard>
   );
 }
@@ -44,7 +44,7 @@ function LimitNote({ tool, status }) {
   return (
     <p className="text-xs font-bold text-slate-500">
       {t(`korea.ai.left.${info.period}`, { left: info.left, limit: info.limit })}
-      {!status.premium && <Link to="/premium" className="ml-2 text-violet-600 underline dark:text-violet-300">⭐ {t("korea.ai.more")}</Link>}
+      {!status.premium && <Link to="/premium" className="ml-2 text-blue-600 underline dark:text-blue-300">⭐ {t("korea.ai.more")}</Link>}
     </p>
   );
 }
@@ -106,18 +106,18 @@ export function ConsultantPanel() {
         <p className="text-sm text-slate-600 dark:text-slate-300">{t("korea.ai.consultIntro")}</p>
         {!messages.length && (
           <div className="mt-3 flex flex-wrap gap-2">
-            {examples.map((example) => <button key={example} type="button" onClick={() => ask(example)} className="rounded-full bg-violet-50 px-3 py-1.5 text-left text-xs font-bold text-violet-800 dark:bg-violet-500/10 dark:text-violet-100">{example}</button>)}
+            {examples.map((example) => <button key={example} type="button" onClick={() => ask(example)} className="rounded-full bg-blue-50 px-3 py-1.5 text-left text-xs font-bold text-blue-800 dark:bg-blue-500/10 dark:text-blue-100">{example}</button>)}
           </div>
         )}
       </GlassCard>
       {messages.map((message, index) => (
-        <div key={index} className={`rounded-2xl px-4 py-3 text-sm leading-6 ${message.role === "user" ? "ml-8 bg-violet-600 text-white" : "mr-4 bg-white/90 dark:bg-white/5"}`}>
+        <div key={index} className={`rounded-2xl px-4 py-3 text-sm leading-6 ${message.role === "user" ? "ml-8 bg-blue-600 text-white" : "mr-4 bg-white/90 dark:bg-white/5"}`}>
           <p className="whitespace-pre-wrap">{message.text}</p>
           {message.universityIds?.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1.5">
               {message.universityIds.map((id) => {
                 const uni = UNIVERSITIES.find((item) => item.id === id);
-                return uni ? <Link key={id} to={`/korea/u/${id}`} className="rounded-full bg-sky-50 px-2.5 py-1 text-xs font-bold text-sky-700 dark:bg-sky-500/10 dark:text-sky-200">🏛 {uniName(uni, i18n.language)}</Link> : null;
+                return uni ? <Link key={id} to={`/korea/u/${id}`} className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-200">🏛 {uniName(uni, i18n.language)}</Link> : null;
               })}
             </div>
           )}
@@ -129,7 +129,7 @@ export function ConsultantPanel() {
       <div ref={end} />
       <form onSubmit={(event) => { event.preventDefault(); ask(); }} className="flex gap-2">
         <input value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={800} placeholder={t("korea.ai.askPlaceholder")} className={input} />
-        <button type="submit" disabled={busy || question.trim().length < 3} className="rounded-xl bg-violet-600 px-4 text-sm font-black text-white disabled:opacity-50">{t("korea.ai.ask")}</button>
+        <button type="submit" disabled={busy || question.trim().length < 3} className="rounded-xl bg-blue-600 px-4 text-sm font-black text-white disabled:opacity-50">{t("korea.ai.ask")}</button>
       </form>
       <LimitNote tool="consult" status={status} />
       <p className="text-[11px] text-slate-500">{t("korea.ai.consultDisclaimer")}</p>
@@ -181,7 +181,7 @@ export function DocsPanel() {
     <div className="space-y-4">
       <div className="grid grid-cols-2 gap-1 rounded-2xl bg-white/70 p-1 dark:bg-white/5">
         {["write", "review"].map((value) => (
-          <button key={value} type="button" onClick={() => { setMode(value); setResult(null); }} aria-pressed={mode === value} className={`rounded-xl px-3 py-2 text-sm font-black ${mode === value ? "bg-violet-600 text-white" : ""}`}>{t(`korea.docs.${value}`)}</button>
+          <button key={value} type="button" onClick={() => { setMode(value); setResult(null); }} aria-pressed={mode === value} className={`rounded-xl px-3 py-2 text-sm font-black ${mode === value ? "bg-blue-600 text-white" : ""}`}>{t(`korea.docs.${value}`)}</button>
         ))}
       </div>
       <GlassCard className="!p-5">
@@ -220,7 +220,7 @@ export function DocsPanel() {
               <span className="mt-1 block text-right font-normal tabular-nums">{text.length}/{limit}</span>
             </label>
           )}
-          <button type="submit" disabled={busy} className="w-full rounded-2xl bg-violet-600 px-5 py-3 font-black text-white disabled:opacity-60">
+          <button type="submit" disabled={busy} className="w-full rounded-2xl bg-blue-600 px-5 py-3 font-black text-white disabled:opacity-60">
             {busy ? t("korea.ai.working") : mode === "write" ? `✍️ ${t("korea.docs.writeButton")}` : `🔍 ${t("korea.docs.reviewButton")}`}
           </button>
           <LimitNote tool="doc" status={status} />
@@ -388,7 +388,7 @@ export function InterviewPanel() {
           <input value={major} onChange={(event) => setMajor(event.target.value)} maxLength={120} placeholder={t("korea.docs.major")} className={input} />
         </div>
         {!microphoneSupported() && <p className="text-sm font-bold text-rose-600">{t("korea.interview.mic")}</p>}
-        <button type="button" disabled={busy || !microphoneSupported()} onClick={start} className="w-full rounded-2xl bg-violet-600 px-5 py-3 font-black text-white disabled:opacity-60">{busy ? t("korea.ai.working") : `🎤 ${t("korea.interview.start")}`}</button>
+        <button type="button" disabled={busy || !microphoneSupported()} onClick={start} className="w-full rounded-2xl bg-blue-600 px-5 py-3 font-black text-white disabled:opacity-60">{busy ? t("korea.ai.working") : `🎤 ${t("korea.interview.start")}`}</button>
         <LimitNote tool="interview" status={status} />
         {error && <p role="alert" className="text-sm font-bold text-rose-600">{error}</p>}
       </GlassCard>
@@ -403,14 +403,14 @@ export function InterviewPanel() {
           <p className="rounded-xl bg-slate-50 p-2 italic dark:bg-white/5" lang={docLanguage}>🗣 {turn.transcript}</p>
           <p><span className="font-black">{"⭐".repeat(turn.score)}</span> {turn.feedback}</p>
           <details>
-            <summary className="cursor-pointer text-xs font-bold text-violet-700 dark:text-violet-300">{t("korea.interview.better")}</summary>
+            <summary className="cursor-pointer text-xs font-bold text-blue-700 dark:text-blue-300">{t("korea.interview.better")}</summary>
             <p className="mt-1 whitespace-pre-wrap" lang={docLanguage}>{turn.betterAnswer}</p>
           </details>
         </GlassCard>
       ))}
       {current && (
         <GlassCard className="!p-5 text-center">
-          <p className="text-xs font-black uppercase text-violet-600">{t("korea.interview.question", { number: answered.length + 1, total: session.total })}</p>
+          <p className="text-xs font-black uppercase text-blue-600">{t("korea.interview.question", { number: answered.length + 1, total: session.total })}</p>
           <button type="button" onClick={() => speak(current.question)} className="mt-2 text-lg font-black" lang={docLanguage}>{current.question} 🔊</button>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{current.translation}</p>
           {busy ? (
@@ -418,20 +418,20 @@ export function InterviewPanel() {
           ) : recording ? (
             <button type="button" onClick={send} className="mt-5 rounded-full bg-rose-600 px-8 py-4 font-black text-white">⏹ {t("korea.interview.stop")} · {seconds}s</button>
           ) : (
-            <button type="button" onClick={record} className="mt-5 rounded-full bg-violet-600 px-8 py-4 font-black text-white">🎙 {t("korea.interview.answer")}</button>
+            <button type="button" onClick={record} className="mt-5 rounded-full bg-blue-600 px-8 py-4 font-black text-white">🎙 {t("korea.interview.answer")}</button>
           )}
           {error && <p role="alert" className="mt-3 text-sm font-bold text-rose-600">{error}</p>}
         </GlassCard>
       )}
       {summary && (
         <GlassCard className="!p-5 text-center">
-          <p className="text-5xl font-black text-violet-600">{summary.overall}</p>
+          <p className="text-5xl font-black text-blue-600">{summary.overall}</p>
           <p className="mt-1 font-bold">{summary.verdict}</p>
           <div className="mt-4 grid gap-3 text-left text-sm sm:grid-cols-2">
             <ul className="space-y-1 text-emerald-700 dark:text-emerald-300">{summary.strengths.map((item, index) => <li key={index}>✓ {item}</li>)}</ul>
             <ul className="space-y-1 text-amber-700 dark:text-amber-300">{summary.improve.map((item, index) => <li key={index}>→ {item}</li>)}</ul>
           </div>
-          <button type="button" onClick={() => setSession(null)} className="mt-5 rounded-2xl bg-violet-600 px-5 py-2.5 font-black text-white">{t("korea.interview.again")}</button>
+          <button type="button" onClick={() => setSession(null)} className="mt-5 rounded-2xl bg-blue-600 px-5 py-2.5 font-black text-white">{t("korea.interview.again")}</button>
         </GlassCard>
       )}
     </div>

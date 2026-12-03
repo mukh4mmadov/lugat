@@ -57,19 +57,19 @@ function StreakReward() {
   if (!user) return <p className="text-sm text-slate-500"><Link to="/login" className="font-bold underline">{t("nav.login")}</Link> · {t("rewards.signIn")}</p>;
   if (!status) return null;
   return (
-    <div className="rounded-2xl border border-violet-200 bg-violet-50 p-4 dark:border-violet-400/20 dark:bg-violet-500/10">
+    <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4 dark:border-blue-400/20 dark:bg-blue-500/10">
       <p className="font-black">🎁 {t("rewards.streakTitle", { days: status.required })}</p>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("rewards.streakText", { days: status.required, premium: status.days })}</p>
       {status.available ? (
-        <button type="button" disabled={busy} onClick={claim} className="mt-3 rounded-2xl bg-violet-600 px-5 py-2.5 text-sm font-black text-white disabled:opacity-60">
+        <button type="button" disabled={busy} onClick={claim} className="mt-3 rounded-2xl bg-blue-600 px-5 py-2.5 text-sm font-black text-white disabled:opacity-60">
           {busy ? t("common.loading") : t("rewards.claim", { count: status.days })}
         </button>
       ) : status.nextAt ? (
-        <p className="mt-3 text-sm font-bold text-violet-700 dark:text-violet-200">✓ {t("rewards.nextAt", { date: formatDate(status.nextAt, i18n.language) })}</p>
+        <p className="mt-3 text-sm font-bold text-blue-700 dark:text-blue-200">✓ {t("rewards.nextAt", { date: formatDate(status.nextAt, i18n.language) })}</p>
       ) : (
         <div className="mt-3">
-          <div className="h-2 overflow-hidden rounded-full bg-violet-200 dark:bg-violet-500/20">
-            <div className="h-full rounded-full bg-violet-600" style={{ width: `${Math.min(100, (status.streak / status.required) * 100)}%` }} />
+          <div className="h-2 overflow-hidden rounded-full bg-blue-200 dark:bg-blue-500/20">
+            <div className="h-full rounded-full bg-blue-600" style={{ width: `${Math.min(100, (status.streak / status.required) * 100)}%` }} />
           </div>
           <p className="mt-1 text-xs font-bold text-slate-500">{t("rewards.progress", { streak: status.streak, required: status.required })}</p>
         </div>
@@ -132,7 +132,7 @@ export default function AchievementsPage() {
           </div>
         </div>
         <details className="relative mt-4 text-sm">
-          <summary className="cursor-pointer font-bold text-sky-600 dark:text-sky-300">{t("xp.howToEarn")}</summary>
+          <summary className="cursor-pointer font-bold text-brand-600 dark:text-brand-300">{t("xp.howToEarn")}</summary>
           <ul className="mt-2 grid gap-1 text-slate-600 dark:text-slate-300 sm:grid-cols-2">
             {["correct", "dictation", "goal", "session", "grammar", "story", "topik", "speaking"].map((key) => (
               <li key={key}>• {t(`xp.rule.${key}`)}</li>

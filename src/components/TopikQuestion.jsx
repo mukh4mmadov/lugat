@@ -177,23 +177,23 @@ export default function TopikQuestion({ exam, question, selected, onSelect, revi
       if (id === selected) return "border-rose-500 bg-rose-50 text-rose-900 dark:bg-rose-500/15 dark:text-rose-100";
       return "border-slate-200 bg-white opacity-60 dark:border-white/10 dark:bg-white/5";
     }
-    if (id === selected) return "border-[#1a6ef5] bg-[#eaf2ff] text-[#0b3d91] dark:border-sky-400 dark:bg-sky-500/15 dark:text-sky-100";
-    return "border-slate-200 bg-white hover:border-[#1a6ef5]/60 hover:bg-[#f5f9ff] dark:border-white/10 dark:bg-white/5 dark:hover:border-sky-400/50 dark:hover:bg-white/10";
+    if (id === selected) return "border-slate-900 dark:border-white bg-slate-100 text-slate-900 dark:border-white dark:bg-white/10 dark:text-white";
+    return "border-slate-200 bg-white hover:border-slate-400 hover:bg-slate-50 dark:border-white/10 dark:bg-white/5 dark:hover:border-slate-500 dark:hover:bg-white/10";
   };
 
   const circleTone = (id) => {
     if (review && id === question.answer) return "border-emerald-600 bg-emerald-600 text-white";
     if (review && id === selected) return "border-rose-600 bg-rose-600 text-white";
-    if (!review && id === selected) return "border-[#1a6ef5] bg-[#1a6ef5] text-white dark:border-sky-400 dark:bg-sky-500";
+    if (!review && id === selected) return "border-slate-900 bg-slate-900 text-white dark:border-white dark:bg-white dark:text-slate-900";
     return "border-slate-400 text-slate-600 dark:border-slate-500 dark:text-slate-300";
   };
 
   return (
     <article className="space-y-4">
       {content.instruction && (
-        <div className="rounded-xl border border-[#cfe0ff] bg-[#f3f7ff] px-4 py-3 dark:border-white/10 dark:bg-white/5">
-          <p className="text-[15px] font-bold leading-7 text-[#0b2a5b] dark:text-slate-100 md:text-base">
-            <span className="mr-1 text-[#1a6ef5] dark:text-sky-300">※ [{from}~{to}]</span> {content.instruction}
+        <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-white/10 dark:bg-white/5">
+          <p className="text-[15px] font-bold leading-7 text-slate-900 dark:text-slate-100 md:text-base">
+            <span className="mr-1 text-slate-900 dark:text-white dark:text-white">※ [{from}~{to}]</span> {content.instruction}
           </p>
           {translation && <p className="mt-1 text-sm font-semibold leading-6 text-slate-600 dark:text-slate-300">{translation}</p>}
         </div>
@@ -209,7 +209,7 @@ export default function TopikQuestion({ exam, question, selected, onSelect, revi
 
       <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900 md:p-6">
         <p className="text-lg font-bold leading-8 text-slate-900 dark:text-white md:text-xl">
-          <span className="mr-2 font-black text-[#1a6ef5] dark:text-sky-300">{label}.</span>
+          <span className="mr-2 font-black text-slate-900 dark:text-white dark:text-white">{label}.</span>
           {content.prompt}
           <span className="ml-2 text-sm font-semibold text-slate-500 dark:text-slate-400">({question.points}점)</span>
         </p>
@@ -293,7 +293,7 @@ function WritingAnswer({ spec, model, value, onChange, review }) {
           <p className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">{t("topik.writing.yourAnswer")}</p>
           {blanks ? (
             spec.blanks.map((mark) => (
-              <p key={mark} lang="ko" className="mt-2 text-[16px] leading-7"><b className="mr-2 text-[#1a6ef5] dark:text-sky-300">{mark}</b>{shown[mark]?.trim() || "—"}</p>
+              <p key={mark} lang="ko" className="mt-2 text-[16px] leading-7"><b className="mr-2 text-slate-900 dark:text-white dark:text-white">{mark}</b>{shown[mark]?.trim() || "—"}</p>
             ))
           ) : (
             <>
@@ -323,7 +323,7 @@ function WritingAnswer({ spec, model, value, onChange, review }) {
       <div className="mt-5 space-y-3">
         {spec.blanks.map((mark) => (
           <label key={mark} className="flex items-start gap-3">
-            <span className="mt-2.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#1a6ef5] text-base font-black text-white">{mark}</span>
+            <span className="mt-2.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-900 dark:bg-white text-base font-black text-white dark:text-slate-900">{mark}</span>
             <textarea
               lang="ko"
               rows={2}
@@ -332,7 +332,7 @@ function WritingAnswer({ spec, model, value, onChange, review }) {
               onBlur={flush}
               placeholder={t("topik.writing.blankPlaceholder", { mark })}
               aria-label={t("topik.writing.blankLabel", { mark })}
-              className="min-w-0 flex-1 resize-y rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-[17px] leading-7 outline-none transition focus:border-[#1a6ef5] dark:border-white/10 dark:bg-white/5 dark:focus:border-sky-400"
+              className="min-w-0 flex-1 resize-y rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-[17px] leading-7 outline-none transition focus:border-slate-900 dark:border-white/10 dark:bg-white/5 dark:focus:border-white"
             />
           </label>
         ))}
@@ -353,7 +353,7 @@ function WritingAnswer({ spec, model, value, onChange, review }) {
         onBlur={flush}
         placeholder={t("topik.writing.essayPlaceholder")}
         aria-label={t("topik.writing.essayLabel")}
-        className="w-full resize-y rounded-xl border-2 border-slate-200 bg-white px-3 py-3 text-[17px] leading-8 outline-none transition focus:border-[#1a6ef5] dark:border-white/10 dark:bg-white/5 dark:focus:border-sky-400"
+        className="w-full resize-y rounded-xl border-2 border-slate-200 bg-white px-3 py-3 text-[17px] leading-8 outline-none transition focus:border-slate-900 dark:border-white/10 dark:bg-white/5 dark:focus:border-white"
       />
       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
         <span className={`tabular-nums ${tone}`}>{t("topik.writing.count", { count, min: spec.min, max: spec.max })}</span>

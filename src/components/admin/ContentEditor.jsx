@@ -7,7 +7,7 @@ import { EDITABLE_FIELDS, allContent, contentOverride, originalContent, refreshC
 
 registerContent("university", UNIVERSITIES);
 
-const input = "w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-slate-900";
+const input = "w-full rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
 const small = "rounded-lg px-2.5 py-1 text-xs font-black";
 const isStrings = (value) => Array.isArray(value) && value.every((item) => typeof item === "string");
 const isStringObject = (value) => value && typeof value === "object" && !Array.isArray(value) && Object.values(value).every((item) => typeof item === "string");
@@ -64,7 +64,7 @@ function FieldEditor({ value, onChange, onInvalid }) {
             </div>
           </div>
         ))}
-        <button type="button" onClick={() => onChange([...rows, blank])} className={`${small} bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-200`}>+</button>
+        <button type="button" onClick={() => onChange([...rows, blank])} className={`${small} bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-200`}>+</button>
       </div>
     );
   }
@@ -149,7 +149,7 @@ export default function ContentEditor() {
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
         {["story", "grammar", "topic", "university"].map((option) => (
-          <button key={option} type="button" onClick={() => pickKind(option)} aria-pressed={kind === option} className={`rounded-full px-3.5 py-1.5 text-xs font-black ${kind === option ? "bg-sky-600 text-white" : "bg-slate-100 dark:bg-white/10"}`}>
+          <button key={option} type="button" onClick={() => pickKind(option)} aria-pressed={kind === option} className={`rounded-full px-3.5 py-1.5 text-xs font-black ${kind === option ? "bg-brand-600 text-white" : "bg-slate-100 dark:bg-white/10"}`}>
             {t(`admin.edit.kind.${option}`)}
           </button>
         ))}

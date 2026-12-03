@@ -12,7 +12,7 @@ export default function UserMessages() {
   if (!message) return null;
 
   return (
-    <div role="status" className="relative z-40 flex items-start justify-center gap-3 bg-sky-600 px-4 py-2 text-sm text-white">
+    <div role="status" className="relative z-40 flex items-start justify-center gap-3 bg-brand-600 px-4 py-2 text-sm text-white">
       <button
         type="button"
         disabled={!message.link}

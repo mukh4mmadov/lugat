@@ -91,9 +91,9 @@ export default function InstallAppButton({ className = "" }) {
                 </button>
               </div>
               <div className="text-center">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-sky-100 dark:bg-sky-500/15">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-100 dark:bg-brand-500/15">
                   <svg
-                    className="h-8 w-8 text-sky-600 dark:text-sky-300"
+                    className="h-8 w-8 text-brand-600 dark:text-brand-300"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"

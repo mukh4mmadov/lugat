@@ -83,7 +83,7 @@ export function InvitePanel() {
           </button>
           <button type="button" onClick={share} className="rounded-xl bg-orange-500 px-3 py-2.5 text-sm font-black text-white">📤 {t("invite.share")}</button>
         </div>
-        <a href={`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer" className="mt-2 block rounded-xl bg-sky-500 px-3 py-2.5 text-sm font-black text-white">✈️ Telegram</a>
+        <a href={`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer" className="mt-2 block rounded-xl bg-brand-500 px-3 py-2.5 text-sm font-black text-white">✈️ Telegram</a>
       </div>
 
       <div className="grid grid-cols-2 gap-2 text-center">
@@ -110,7 +110,7 @@ export function InvitePanel() {
         </ul>
       )}
       {invite?.available > 0 && (
-        <button type="button" disabled={busy} onClick={claim} className="w-full rounded-2xl bg-violet-600 px-5 py-3 font-black text-white disabled:opacity-50">
+        <button type="button" disabled={busy} onClick={claim} className="w-full rounded-2xl bg-blue-600 px-5 py-3 font-black text-white disabled:opacity-50">
           🎁 {t("invite.claim", { count: invite.available })}
         </button>
       )}

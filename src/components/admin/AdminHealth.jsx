@@ -78,7 +78,7 @@ export default function AdminHealth() {
 
       <Panel title={t("adminHealth.checkTitle")}>
         <p className="mb-3 text-xs text-slate-500">{t("adminHealth.checkText")}</p>
-        <button type="button" disabled={busy} onClick={runCheck} className="rounded-xl bg-sky-600 px-4 py-2 text-sm font-black text-white disabled:opacity-50">{busy && !check ? t("common.loading") : t("adminHealth.check")}</button>
+        <button type="button" disabled={busy} onClick={runCheck} className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-black text-white disabled:opacity-50">{busy && !check ? t("common.loading") : t("adminHealth.check")}</button>
         {check && (
           <ul className="mt-3 divide-y divide-slate-100 text-sm dark:divide-white/5">
             {check.map((item) => (

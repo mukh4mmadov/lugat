@@ -17,7 +17,7 @@ export default function WordNote({ wordKey }) {
       onBlur={() => draft.trim() !== saved && dispatch(setWordNote({ key: wordKey, text: draft }))}
       placeholder={t("anki.notePlaceholder")}
       aria-label={t("anki.note")}
-      className="mx-auto mt-3 block w-full max-w-xl rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-left text-sm outline-none focus:border-sky-400 dark:border-white/10 dark:bg-white/5"
+      className="mx-auto mt-3 block w-full max-w-xl rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-left text-sm outline-none focus:border-brand-400 dark:border-white/10 dark:bg-white/5"
     />
   );
 }

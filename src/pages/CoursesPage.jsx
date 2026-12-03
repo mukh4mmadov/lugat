@@ -37,7 +37,7 @@ export default function CoursesPage() {
           </p>
           <button
             onClick={() => navigate("/courses")}
-            className="mt-4 rounded-2xl bg-sky-500 px-6 py-3 font-black text-white"
+            className="mt-4 rounded-2xl bg-brand-500 px-6 py-3 font-black text-white"
           >
             {t("courses.backToCourses")}
           </button>
@@ -88,7 +88,7 @@ export default function CoursesPage() {
                 className="group rounded-[1.5rem] border border-white/70 bg-white/75 p-4 shadow-xl shadow-slate-200/60 backdrop-blur-xl transition hover:-translate-y-1 hover:shadow-2xl dark:border-white/10 dark:bg-white/10 dark:shadow-black/20"
               >
                 <div className="flex items-center justify-between">
-                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-sky-400 to-violet-500 text-lg font-black text-white shadow-lg">
+                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-500 text-lg font-black text-white shadow-lg">
                     {lesson.lesson}
                   </div>
                   <div className="flex flex-col items-end gap-1">
@@ -117,7 +117,7 @@ export default function CoursesPage() {
                 </p>
                 <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-sky-400 to-emerald-400"
+                    className="h-full rounded-full bg-brand-500"
                     style={{ width: `${percent}%` }}
                   />
                 </div>
@@ -134,7 +134,7 @@ export default function CoursesPage() {
                       {t("practice.flashcards")}
                     </Link>
                     <Link
-                      className="text-sky-600 transition group-hover:translate-x-1 dark:text-sky-300"
+                      className="text-brand-600 transition group-hover:translate-x-1 dark:text-brand-300"
                       to={`/topic/${lesson.lesson}/study`}
                     >
                       {t(percent > 0 ? "home.continue" : "home.start")} →
@@ -152,7 +152,7 @@ export default function CoursesPage() {
   return (
     <div className="space-y-8">
       <GlassCard className="relative overflow-hidden p-6 md:p-10">
-        <div className="absolute right-4 top-4 hidden h-28 w-28 rounded-full bg-sky-300/25 blur-3xl md:block" />
+        <div className="absolute right-4 top-4 hidden h-28 w-28 rounded-full bg-brand-300/25 blur-3xl md:block" />
         <WordBadge tone="green">
           {t("courses.selectCourse", { defaultValue: "Select Course" })}
         </WordBadge>
@@ -182,10 +182,10 @@ export default function CoursesPage() {
             >
               <Link to={`/courses/${course.id}`} className="group block">
                 <GlassCard className="relative overflow-hidden p-6 transition hover:-translate-y-1 hover:shadow-2xl">
-                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-sky-300/20 blur-2xl transition group-hover:scale-110" />
+                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-brand-300/20 blur-2xl transition group-hover:scale-110" />
                   <div className="relative space-y-3">
                     <div className="flex items-center justify-between">
-                      <div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-sky-400 to-violet-500 text-xl font-black text-white shadow-lg">
+                      <div className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-500 text-xl font-black text-white shadow-lg">
                         {COURSE_ICON[course.id] || "📚"}
                       </div>
                       <WordBadge tone="green">
@@ -225,7 +225,7 @@ export default function CoursesPage() {
                       />
                     </div>
                     <div className="pt-1">
-                      <span className="inline-flex items-center gap-2 rounded-2xl bg-sky-500 px-5 py-2.5 font-black text-white transition group-hover:scale-105">
+                      <span className="inline-flex items-center gap-2 rounded-2xl bg-brand-500 px-5 py-2.5 font-black text-white transition group-hover:scale-105">
                         {t("courses.openCourse", {
                           defaultValue: "Open Course",
                         })}

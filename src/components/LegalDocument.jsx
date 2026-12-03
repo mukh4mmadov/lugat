@@ -27,11 +27,11 @@ export default function LegalDocument({ prefix, count }) {
   const sections = Array.from({ length: count }, (_, index) => `s${index + 1}`);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#07111f]">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-sky-400 via-indigo-500 to-violet-500 text-base font-black text-white">K</div>
+            <div className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-base font-black text-white">K</div>
             <span className="text-sm font-black tracking-tight text-slate-900 dark:text-white">K-TALIM</span>
           </Link>
           <LanguageSelector />
@@ -50,7 +50,7 @@ export default function LegalDocument({ prefix, count }) {
             <nav aria-label={t(`${prefix}.title`)} className="mb-8 rounded-2xl bg-slate-100 p-4 dark:bg-white/5">
               <ol className="grid gap-1 text-sm font-bold sm:grid-cols-2">
                 {sections.map((key) => (
-                  <li key={key}><a href={`#${prefix}-${key}`} className="text-sky-700 hover:underline dark:text-sky-300">{t(`${prefix}.${key}.title`)}</a></li>
+                  <li key={key}><a href={`#${prefix}-${key}`} className="text-brand-700 hover:underline dark:text-brand-300">{t(`${prefix}.${key}.title`)}</a></li>
                 ))}
               </ol>
             </nav>

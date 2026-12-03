@@ -30,7 +30,7 @@ import {
 } from "../lib/studySession";
 
 const OPTION_TONE = {
-  idle: "border-slate-200 bg-white/70 hover:-translate-y-0.5 hover:border-sky-300 dark:border-white/10 dark:bg-white/10",
+  idle: "border-slate-200 bg-white/70 hover:-translate-y-0.5 hover:border-brand-300 dark:border-white/10 dark:bg-white/10",
   correct: "border-emerald-400 bg-emerald-50 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-200",
   wrong: "border-rose-400 bg-rose-50 text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-200",
   dim: "border-slate-200 bg-white/70 opacity-45 dark:border-white/10 dark:bg-white/10",
@@ -202,7 +202,7 @@ function StudyHeader({ title, backTo, backLabel, introduced, total, mastered, on
     <GlassCard className="p-5 md:p-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <Link to={backTo} className="text-xs font-bold text-sky-600 dark:text-sky-300">← {backLabel}</Link>
+          <Link to={backTo} className="text-xs font-bold text-brand-600 dark:text-brand-300">← {backLabel}</Link>
           <h1 className="mt-1 text-2xl font-black">{title}</h1>
         </div>
         <div className="flex items-center gap-3">
@@ -214,12 +214,12 @@ function StudyHeader({ title, backTo, backLabel, introduced, total, mastered, on
         </div>
       </div>
       <div className="relative mt-4 h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-        <div className="absolute inset-y-0 left-0 rounded-full bg-sky-300/70 transition-all dark:bg-sky-400/30" style={{ width: `${(introduced / total) * 100}%` }} />
+        <div className="absolute inset-y-0 left-0 rounded-full bg-brand-300/70 transition-all dark:bg-brand-400/30" style={{ width: `${(introduced / total) * 100}%` }} />
         <div className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-emerald-400 to-emerald-500 transition-all" style={{ width: `${(mastered / total) * 100}%` }} />
       </div>
       <div className="mt-2 flex flex-wrap gap-4 text-xs font-semibold text-slate-500 dark:text-slate-400">
         <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-emerald-500" />{mastered} {t("study.mastered")}</span>
-        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-sky-400" />{introduced - mastered} {t("study.learning")}</span>
+        <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand-400" />{introduced - mastered} {t("study.learning")}</span>
         <span className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-slate-300 dark:bg-white/20" />{total - introduced} {t("mastery.new").toLowerCase()}</span>
       </div>
     </GlassCard>
@@ -241,7 +241,7 @@ function SpeakButton({ text, settings, large = false }) {
       type="button"
       onClick={() => speakKorean(text, settings.speechRate)}
       aria-label={t("study.listen")}
-      className={`grid place-items-center rounded-full bg-gradient-to-br from-sky-400 to-violet-500 text-white shadow-lg shadow-sky-500/25 transition hover:scale-105 ${large ? "h-24 w-24 text-4xl" : "h-11 w-11 text-lg"}`}
+      className={`grid place-items-center rounded-full bg-brand-500 text-white shadow-lg shadow-brand-500/25 transition hover:scale-105 ${large ? "h-24 w-24 text-4xl" : "h-11 w-11 text-lg"}`}
     >
       🔊
     </button>
@@ -482,7 +482,7 @@ function MissingSyllableBody({ exercise, word, result, onAnswer }) {
         <p className="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400">{t("study.chooseMissingSyllable")}</p>
         <p className="mt-3 text-5xl font-black tracking-wide">
           {chars.map((char, index) => (
-            <span key={index} className={index === exercise.blankIndex ? "mx-1 inline-block min-w-[1.2em] rounded-lg border-b-4 border-sky-500 text-sky-600 dark:text-sky-300" : ""}>
+            <span key={index} className={index === exercise.blankIndex ? "mx-1 inline-block min-w-[1.2em] rounded-lg border-b-4 border-brand-500 text-brand-600 dark:text-brand-300" : ""}>
               {index === exercise.blankIndex ? (answered ? answer : "?") : char}
             </span>
           ))}
@@ -541,7 +541,7 @@ function TypingBody({ word, result, onAnswer }) {
           spellCheck={false}
           aria-label={t("study.koreanInputLabel")}
           placeholder={t("study.typePlaceholder")}
-          className={`min-w-0 flex-1 rounded-2xl border-2 bg-white/80 px-4 py-3 text-center text-2xl font-bold outline-none transition focus:border-sky-400 dark:bg-white/10 ${answered ? (result.correct ? "border-emerald-400" : "border-rose-400") : "border-slate-200 dark:border-white/10"}`}
+          className={`min-w-0 flex-1 rounded-2xl border-2 bg-white/80 px-4 py-3 text-center text-2xl font-bold outline-none transition focus:border-brand-400 dark:bg-white/10 ${answered ? (result.correct ? "border-emerald-400" : "border-rose-400") : "border-slate-200 dark:border-white/10"}`}
         />
         {!answered && (
           <button type="button" onClick={submit} disabled={!value.trim()} className="rounded-2xl bg-slate-950 px-5 font-black text-white disabled:opacity-40 dark:bg-white dark:text-slate-950">
@@ -613,7 +613,7 @@ function StudyComplete({ session, total, onAgain, onFlashcards, onNext }) {
           <Stat label={t("study.studyTime")} value={t("study.minutes", { count: minutes })} />
         </div>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
-          {onNext && <button type="button" onClick={onNext} className="rounded-2xl bg-sky-500 px-6 py-3 font-black text-white">{t("study.nextLesson")}</button>}
+          {onNext && <button type="button" onClick={onNext} className="rounded-2xl bg-brand-500 px-6 py-3 font-black text-white">{t("study.nextLesson")}</button>}
           {onFlashcards && <button type="button" onClick={onFlashcards} className="rounded-2xl bg-emerald-500 px-6 py-3 font-black text-white">{t("practice.flashcards")}</button>}
           <button type="button" onClick={onAgain} className="rounded-2xl border border-slate-300 px-6 py-3 font-bold dark:border-white/20">{t("home.studyAgain")}</button>
         </div>
