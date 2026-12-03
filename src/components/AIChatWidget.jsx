@@ -342,7 +342,7 @@ export default function AIChatWidget() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-[5.25rem] right-4 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-slate-950 text-white shadow-xl shadow-slate-900/30 transition hover:-translate-y-1 hover:shadow-2xl active:translate-y-0 dark:bg-white dark:text-slate-950 md:bottom-6 md:right-6 md:h-14 md:w-14"
+            className="fixed bottom-[4.9rem] right-3 z-[60] flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-lg shadow-slate-900/10 transition hover:-translate-y-0.5 active:translate-y-0 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:shadow-black/40 md:bottom-6 md:right-6 md:h-14 md:w-14"
         style={{
           paddingBottom: "env(safe-area-inset-bottom)",
           paddingRight: "env(safe-area-inset-right)",

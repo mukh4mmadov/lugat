@@ -28,8 +28,8 @@ export default function SpeakingSetup({ userId, initial = {}, suggestedLevel, on
   }
 
   const option = (active) =>
-    `flex flex-col items-center gap-1 rounded-2xl border-2 p-3 text-sm font-black transition ${
-      active ? "border-orange-500 bg-orange-50 dark:border-orange-400 dark:bg-orange-500/10" : "border-slate-200 bg-white/70 dark:border-white/10 dark:bg-white/5"
+    `flex min-w-0 flex-col items-center gap-1 break-words rounded-2xl border-2 px-1.5 py-3 text-center text-[13px] font-black leading-tight transition sm:p-3 sm:text-sm ${
+      active ? "border-brand-500 bg-brand-50 dark:border-brand-400 dark:bg-brand-500/10" : "border-slate-200 bg-white/70 dark:border-white/10 dark:bg-white/5"
     }`;
 
   return (
@@ -66,7 +66,7 @@ export default function SpeakingSetup({ userId, initial = {}, suggestedLevel, on
       </fieldset>
       {error && <p role="alert" className="text-sm font-bold text-rose-600">{error}</p>}
       <div className="flex gap-2">
-        <button type="submit" disabled={saving} className="flex-1 rounded-2xl bg-orange-500 px-5 py-3 font-black text-white disabled:opacity-60">
+        <button type="submit" disabled={saving} className="flex-1 rounded-2xl bg-brand-500 px-5 py-3 font-black text-white disabled:opacity-60">
           {saving ? t("common.loading") : t("common.save")}
         </button>
         {onCancel && (

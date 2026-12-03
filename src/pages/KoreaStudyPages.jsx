@@ -155,14 +155,14 @@ export function UniversityPage() {
       </GlassCard>
 
       <GlassCard className="!p-5">
-        <h2 className="font-black">🎓 {t("korea.topikTitle")}</h2>
+        <h2 className="font-black">{t("korea.topikTitle")}</h2>
         <ul className="mt-2 space-y-1.5 text-sm leading-6 text-slate-700 dark:text-slate-200">
           {TOPIK_GUIDE.points.map((point, index) => <li key={index}>• {tr(point, i18n.language)}</li>)}
         </ul>
       </GlassCard>
 
       <GlassCard className="!p-5">
-        <h2 className="font-black">📅 {t("korea.intakesTitle")}</h2>
+        <h2 className="font-black">{t("korea.intakesTitle")}</h2>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           {INTAKES.map((intake) => (
             <div key={intake.id} className="rounded-2xl bg-slate-50 p-3 text-sm dark:bg-white/5">

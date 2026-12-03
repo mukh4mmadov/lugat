@@ -135,7 +135,6 @@ export function TopikHomePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-5">
       <GlassCard className="relative overflow-hidden p-5 md:p-8">
-        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-blue-300/30 blur-3xl dark:bg-blue-500/20" />
         <div className="relative">
           <div role="radiogroup" aria-label={t("topik.levelSwitch")} className="inline-flex rounded-2xl bg-slate-900/5 p-1 dark:bg-white/10">
             {EXAM_LEVELS.map((name) => (
@@ -294,7 +293,7 @@ function TypesTab() {
       <p className="text-sm text-slate-600 dark:text-slate-300">{t("topik.types.intro")}</p>
       {["listening", "reading"].map((section) => (
         <div key={section}>
-          <h2 className="text-lg font-black">{section === "listening" ? `🎧 듣기 · ${t("topik.listening")}` : `📖 읽기 · ${t("topik.reading")}`}</h2>
+          <h2 className="text-lg font-black">{section === "listening" ? `듣기 · ${t("topik.listening")}` : `읽기 · ${t("topik.reading")}`}</h2>
           <div className="mt-3 grid gap-3 md:grid-cols-2">
             {types.filter((type) => type.section === section).map((type) => {
               const items = questionsOfType(type.key, premium);
@@ -1447,7 +1446,6 @@ function AiReviewPanel({ attempt, variant, mistakes, explained, onExplained }) {
   if (!mistakes.length) return null;
   return (
     <GlassCard className="relative overflow-hidden p-6 md:p-8">
-      <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-blue-400/25 blur-3xl" />
       <div className="relative flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl">
           <p className="text-xs font-black uppercase tracking-widest text-blue-600 dark:text-blue-300">🤖 {t("topik.ai.eyebrow")}</p>
@@ -1512,22 +1510,21 @@ function WritingCheckPanel({ attempt, variant, onChecked }) {
 
   return (
     <GlassCard className="relative overflow-hidden p-6 md:p-8">
-      <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-fuchsia-400/25 blur-3xl" />
       <div className="relative flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl">
-          <p className="text-xs font-black uppercase tracking-widest text-fuchsia-600 dark:text-fuchsia-300">✍️ {t("topik.writingCheck.eyebrow")}</p>
+          <p className="text-xs font-black uppercase tracking-widest text-blue-600 dark:text-blue-300">✍️ {t("topik.writingCheck.eyebrow")}</p>
           <h2 className="mt-1 text-2xl font-black">{t("topik.writingCheck.title")}</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{t("topik.writingCheck.text")}</p>
         </div>
         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto">
           {!user ? (
-            <Link to="/login" state={{ from: { pathname: window.location.pathname } }} className="rounded-2xl bg-fuchsia-600 px-5 py-3 text-center font-black text-white">{t("topik.writingCheck.signIn")}</Link>
+            <Link to="/login" state={{ from: { pathname: window.location.pathname } }} className="rounded-2xl bg-blue-600 px-5 py-3 text-center font-black text-white">{t("topik.writingCheck.signIn")}</Link>
           ) : limitReached ? (
             premium
               ? <span className="rounded-2xl bg-slate-100 px-5 py-3 text-center font-black text-slate-700 dark:bg-white/10 dark:text-slate-200">{t("topik.writingCheck.limitPremium")}</span>
-              : <Link to="/premium" className="rounded-2xl bg-fuchsia-600 px-5 py-3 text-center font-black text-white">⭐ {t("topik.writingCheck.limitFree")}</Link>
+              : <Link to="/premium" className="rounded-2xl bg-blue-600 px-5 py-3 text-center font-black text-white">⭐ {t("topik.writingCheck.limitFree")}</Link>
           ) : (
-            <button type="button" onClick={run} disabled={busy} className="rounded-2xl bg-fuchsia-600 px-5 py-3 font-black text-white disabled:opacity-60">
+            <button type="button" onClick={run} disabled={busy} className="rounded-2xl bg-blue-600 px-5 py-3 font-black text-white disabled:opacity-60">
               {busy ? t("topik.writingCheck.working") : `🤖 ${t("topik.writingCheck.run")}`}
             </button>
           )}
@@ -1545,9 +1542,9 @@ function WritingFeedback({ check, question }) {
     ? check.blanks.map((row) => [row.blank, row.score, 5])
     : Object.entries(check.criteria || {}).map(([key, value]) => [t(`topik.writingCheck.${key}`), value, WRITING_CRITERIA_MAX[question.number]?.[key] ?? value]);
   return (
-    <div className="mt-4 space-y-3 rounded-2xl border border-fuchsia-200 bg-fuchsia-50/70 p-4 text-sm leading-6 dark:border-fuchsia-400/20 dark:bg-fuchsia-500/10">
+    <div className="mt-4 space-y-3 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 text-sm leading-6 dark:border-blue-400/20 dark:bg-blue-500/10">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-black uppercase tracking-widest text-fuchsia-600 dark:text-fuchsia-300">🤖 {t("topik.writingCheck.score")}</p>
+        <p className="text-xs font-black uppercase tracking-widest text-blue-600 dark:text-blue-300">🤖 {t("topik.writingCheck.score")}</p>
         <p className="text-lg font-black tabular-nums">{check.score} / {question.points}</p>
       </div>
       {parts.length > 0 && (
@@ -1690,7 +1687,6 @@ export function TopikResultPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <GlassCard className="relative overflow-hidden p-6 md:p-8">
-        <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-brand-300/30 blur-3xl" />
         <div className="relative grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
           <ScoreRing percent={percent} label={`${result.total}`} sub={`/ ${result.maxTotal}`} />
           <div>
@@ -1919,8 +1915,8 @@ function ScoreTile({ label, value, sub }) {
 
 function StatTile({ label, value }) {
   return (
-    <div className="rounded-2xl border border-white/60 bg-white/70 p-3 dark:border-white/10 dark:bg-white/5">
-      <p className="text-[11px] font-bold leading-tight text-slate-500 [overflow-wrap:anywhere] dark:text-slate-400">{label}</p>
+    <div className="min-w-0 rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+      <p className="text-[11px] font-bold leading-tight text-slate-500 [hyphens:auto] [overflow-wrap:break-word] dark:text-slate-400">{label}</p>
       <p className="mt-1 text-xl font-black tabular-nums">{value}</p>
     </div>
   );

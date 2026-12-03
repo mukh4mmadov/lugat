@@ -49,7 +49,7 @@ export default function LeaderboardPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <header className="px-1">
-        <h1 className="text-2xl font-black md:text-3xl">🏆 {t("leaderboard.title")}</h1>
+        <h1 className="text-2xl font-black md:text-3xl">{t("leaderboard.title")}</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t(`leaderboard.${tab}Hint`)}</p>
       </header>
 

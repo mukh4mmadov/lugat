@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { allWords, getWordKey, originalWord } from "../data";
+import { allWords, getWordKey, loadAllWordLanguages, originalWord } from "../data";
 import { formatDate } from "../lib/dates";
 import { searchWords } from "../lib/search";
 import { supabase } from "../lib/supabase";
@@ -144,6 +144,11 @@ export default function AdminWordsPage() {
   const [query, setQuery] = useState("");
   const [view, setView] = useState("all");
   const selectedKey = params.get("word");
+  const [packsReady, setPacksReady] = useState(false);
+
+  useEffect(() => {
+    loadAllWordLanguages().finally(() => setPacksReady(true));
+  }, []);
 
   const load = useCallback(async () => {
     const { data, error } = await supabase.from("word_overrides").select("*").order("updated_at", { ascending: false });
@@ -166,6 +171,8 @@ export default function AdminWordsPage() {
   }, [query, view, overrideByKey]);
 
   const selected = selectedKey ? allWords.find((word) => getWordKey(word) === selectedKey) : null;
+
+  if (!packsReady) return null;
 
   return (
     <div className="space-y-5">

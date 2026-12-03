@@ -81,7 +81,7 @@ export default function TopikWordsPage() {
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
         <Link to="/topik" className="text-sm font-bold text-brand-600 dark:text-brand-300">← {t("topik.backToTests")}</Link>
-        <h1 className="mt-2 text-2xl font-black md:text-3xl">📚 {t(isTopik2(paper) ? "topikWords.title2" : "topikWords.title", { number: paper.number })}</h1>
+        <h1 className="mt-2 text-2xl font-black md:text-3xl">{t(isTopik2(paper) ? "topikWords.title2" : "topikWords.title", { number: paper.number })}</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("topikWords.subtitle")}</p>
       </div>
 

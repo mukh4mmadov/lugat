@@ -3,6 +3,7 @@ import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import GlassCard from "../components/GlassCard";
+import Icon from "../components/Icon";
 import LessonAudio from "../components/LessonAudio";
 import AnkiSettingsPanel from "../components/anki/AnkiSettingsPanel";
 import AnkiStats from "../components/anki/AnkiStats";
@@ -256,8 +257,8 @@ export function ReviewHub() {
 
 function StatTile({ label, value, tone = "" }) {
   return (
-    <div className="rounded-2xl bg-slate-950/5 p-3 dark:bg-white/10">
-      <p className={`text-xl font-black tabular-nums ${tone}`}>{value}</p>
+    <div className="min-w-0 rounded-2xl bg-slate-100 p-3 dark:bg-slate-800">
+      <p className={`truncate font-black tabular-nums ${String(value).length > 6 ? "text-sm leading-7" : "text-xl"} ${tone}`}>{value}</p>
       <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">{label}</p>
     </div>
   );
@@ -315,15 +316,21 @@ function SetHome({ set }) {
       </GlassCard>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Link to={set.study} className="rounded-3xl bg-brand-500 p-5 text-white shadow-xl shadow-brand-500/25 transition hover:-translate-y-0.5">
-          <p className="text-2xl">📘</p>
-          <p className="mt-1 text-lg font-black">{t("sets.study")}</p>
-          <p className="text-sm opacity-90">{t("sets.studyText", { count: stats.fresh })}</p>
+        <Link to={set.study} className="flex items-center gap-4 rounded-3xl bg-brand-500 p-5 text-white transition hover:bg-brand-600">
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/15"><Icon name="bookOpen" className="h-6 w-6" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-black">{t("sets.study")}</span>
+            <span className="block text-sm opacity-90">{t("sets.studyText", { count: stats.fresh })}</span>
+          </span>
+          <Icon name="chevronRight" className="h-5 w-5 shrink-0 opacity-80" />
         </Link>
-        <Link to={set.cards} className={`relative rounded-3xl p-5 shadow-xl transition hover:-translate-y-0.5 ${stats.due ? "bg-rose-500 text-white shadow-rose-500/25" : "border border-slate-200 bg-white/70 dark:border-white/10 dark:bg-white/5"}`}>
-          <p className="text-2xl">🃏</p>
-          <p className="mt-1 text-lg font-black">{t("sets.cards")}</p>
-          <p className={`text-sm ${stats.due ? "opacity-90" : "text-slate-500 dark:text-slate-400"}`}>{stats.due ? t("sets.reviewNow", { count: stats.due }) : t("sets.cardsText")}</p>
+        <Link to={set.cards} className={`flex items-center gap-4 rounded-3xl p-5 transition ${stats.due ? "bg-rose-600 text-white hover:bg-rose-700" : "border border-slate-200 bg-white hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-slate-700"}`}>
+          <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${stats.due ? "bg-white/15" : "bg-slate-100 text-brand-500 dark:bg-slate-800 dark:text-brand-400"}`}><Icon name="cards" className="h-6 w-6" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-black">{t("sets.cards")}</span>
+            <span className={`block text-sm ${stats.due ? "opacity-90" : "text-slate-500 dark:text-slate-400"}`}>{stats.due ? t("sets.reviewNow", { count: stats.due }) : t("sets.cardsText")}</span>
+          </span>
+          <Icon name="chevronRight" className="h-5 w-5 shrink-0 opacity-60" />
         </Link>
       </div>
 

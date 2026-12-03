@@ -20,7 +20,7 @@ function PartnerBubble({ message, rate, showTranslation }) {
   const [open, setOpen] = useState(false);
   return (
     <li className="flex justify-start">
-      <div className="max-w-[88%] rounded-3xl rounded-bl-md border border-orange-200 bg-orange-50 px-4 py-3 dark:border-orange-400/20 dark:bg-orange-500/10">
+      <div className="max-w-[88%] rounded-3xl rounded-bl-md border border-brand-200 bg-brand-50 px-4 py-3 dark:border-brand-400/20 dark:bg-brand-500/10">
         <div className="flex items-start gap-2">
           <p className="text-lg font-bold leading-8 text-slate-900 dark:text-white" lang="ko">{message.text}</p>
           <button type="button" onClick={() => speakKorean(message.text, rate, message.audio)} aria-label={t("speaking.replay")} className="mt-1 shrink-0 text-lg">🔊</button>
@@ -28,7 +28,7 @@ function PartnerBubble({ message, rate, showTranslation }) {
         {message.translation && (showTranslation || open ? (
           <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{message.translation}</p>
         ) : (
-          <button type="button" onClick={() => setOpen(true)} className="mt-1 text-xs font-bold text-orange-700 underline dark:text-orange-300">{t("speaking.showTranslation")}</button>
+          <button type="button" onClick={() => setOpen(true)} className="mt-1 text-xs font-bold text-brand-700 underline dark:text-brand-300">{t("speaking.showTranslation")}</button>
         ))}
       </div>
     </li>
@@ -125,7 +125,7 @@ function Summary({ session, onClose }) {
           </ul>
         </section>
       )}
-      <button type="button" onClick={onClose} className="w-full rounded-2xl bg-orange-500 px-5 py-3.5 font-black text-white">
+      <button type="button" onClick={onClose} className="w-full rounded-2xl bg-brand-500 px-5 py-3.5 font-black text-white">
         {t("speaking.done")}
       </button>
     </div>
@@ -271,7 +271,7 @@ export default function AiConversation({ topic, level, premium, onClose }) {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-3" style={{ minHeight: "calc(100dvh - 12rem)" }}>
       <header className="flex items-center gap-3 rounded-3xl border border-slate-200 bg-white/80 p-3 dark:border-white/10 dark:bg-white/5">
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-orange-100 text-2xl dark:bg-orange-500/20">🤖</span>
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand-100 text-2xl dark:bg-brand-500/20">🤖</span>
         <div className="min-w-0 flex-1">
           <p className="font-black">{t("speaking.partnerName")}</p>
           <button type="button" onClick={() => setShowTopic((value) => !value)} className="truncate text-left text-xs font-bold text-slate-500 dark:text-slate-400">
@@ -287,8 +287,8 @@ export default function AiConversation({ topic, level, premium, onClose }) {
       </header>
 
       {showTopic && (
-        <div className="rounded-3xl border border-orange-200 bg-orange-50/70 p-4 text-sm dark:border-orange-400/20 dark:bg-orange-500/10">
-          <p className="text-[11px] font-black uppercase tracking-wide text-orange-700 dark:text-orange-200">💡 {t("speaking.questionsHint")}</p>
+        <div className="rounded-3xl border border-brand-200 bg-brand-50/70 p-4 text-sm dark:border-brand-400/20 dark:bg-brand-500/10">
+          <p className="text-[11px] font-black uppercase tracking-wide text-brand-700 dark:text-brand-200">💡 {t("speaking.questionsHint")}</p>
           <ul className="mt-2 space-y-1.5">
             {topic.questions.map((question) => (
               <li key={question.ko}>
@@ -301,12 +301,12 @@ export default function AiConversation({ topic, level, premium, onClose }) {
       )}
 
       <label className="flex items-center gap-2 self-end text-xs font-bold text-slate-500 dark:text-slate-400">
-        <input type="checkbox" checked={showTranslation} onChange={(event) => setShowTranslation(event.target.checked)} className="accent-orange-500" />
+        <input type="checkbox" checked={showTranslation} onChange={(event) => setShowTranslation(event.target.checked)} className="accent-brand-500" />
         {t("speaking.alwaysTranslate")}
       </label>
 
       <ol className="flex-1 space-y-4" aria-live="polite">
-        {phase === "starting" && <li className="h-20 animate-pulse rounded-3xl bg-orange-50 dark:bg-white/5" />}
+        {phase === "starting" && <li className="h-20 animate-pulse rounded-3xl bg-brand-50 dark:bg-white/5" />}
         {messages.map((message) =>
           message.role === "partner" ? (
             <PartnerBubble key={message.id} message={message} rate={rate} showTranslation={showTranslation} />
@@ -315,7 +315,7 @@ export default function AiConversation({ topic, level, premium, onClose }) {
           ),
         )}
         {phase === "thinking" && (
-          <li className="flex items-center gap-2 text-xs font-bold text-orange-600 dark:text-orange-300">
+          <li className="flex items-center gap-2 text-xs font-bold text-brand-600 dark:text-brand-300">
             {[0, 150, 300].map((delay) => <span key={delay} className="h-1.5 w-1.5 animate-bounce rounded-full bg-current" style={{ animationDelay: `${delay}ms` }} />)}
             {t("speaking.thinking")}
           </li>
@@ -355,7 +355,7 @@ export default function AiConversation({ topic, level, premium, onClose }) {
             disabled={phase !== "idle"}
             className="mx-auto flex flex-col items-center gap-2 disabled:opacity-50"
           >
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-orange-500 text-white shadow-lg shadow-orange-300/60 transition hover:bg-orange-600 dark:shadow-black/40">
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-brand-500 text-white transition hover:bg-brand-600 dark:shadow-black/40">
               <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3" />
               </svg>

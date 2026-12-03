@@ -152,7 +152,6 @@ export default function CoursesPage() {
   return (
     <div className="space-y-8">
       <GlassCard className="relative overflow-hidden p-6 md:p-10">
-        <div className="absolute right-4 top-4 hidden h-28 w-28 rounded-full bg-brand-300/25 blur-3xl md:block" />
         <WordBadge tone="green">
           {t("courses.selectCourse", { defaultValue: "Select Course" })}
         </WordBadge>
@@ -182,7 +181,6 @@ export default function CoursesPage() {
             >
               <Link to={`/courses/${course.id}`} className="group block">
                 <GlassCard className="relative overflow-hidden p-6 transition hover:-translate-y-1 hover:shadow-2xl">
-                  <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-brand-300/20 blur-2xl transition group-hover:scale-110" />
                   <div className="relative space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="grid h-14 w-14 place-items-center rounded-2xl bg-brand-500 text-xl font-black text-white shadow-lg">

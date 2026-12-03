@@ -31,7 +31,7 @@ export default function AnkiStats() {
   const dueLabels = stats.due.map((_, index) => (index === 0 ? t("anki.today") : `+${index}`));
   return (
     <GlassCard className="p-4 md:p-5">
-      <h2 className="text-lg font-black">📊 {t("anki.stats.title", { count: stats.total })}</h2>
+      <h2 className="text-lg font-black">{t("anki.stats.title", { count: stats.total })}</h2>
       <div className="grid gap-5 md:grid-cols-2">
         <div>
           <p className="mt-2 text-xs font-bold text-slate-500 dark:text-slate-400">{t("anki.forecast")}</p>

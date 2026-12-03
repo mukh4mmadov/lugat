@@ -66,8 +66,8 @@ export function InvitePanel() {
   const next = invite?.tiers.find((tier) => !tier.reached);
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50 p-4 text-center dark:border-orange-400/30 dark:bg-orange-500/10">
-        <p className="text-xs font-black uppercase text-orange-700 dark:text-orange-200">{t("invite.yourCode")}</p>
+      <div className="rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50 p-4 text-center dark:border-amber-400/30 dark:bg-amber-500/10">
+        <p className="text-xs font-black uppercase text-amber-700 dark:text-amber-200">{t("invite.yourCode")}</p>
         <p className="mt-1 font-mono text-3xl font-black tracking-[0.3em]">{referral.code}</p>
         <p className="mt-1 break-all text-xs text-slate-500">{link}</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
@@ -77,11 +77,11 @@ export function InvitePanel() {
               await navigator.clipboard?.writeText(link);
               setCopied(true);
             }}
-            className="rounded-xl border border-orange-300 px-3 py-2.5 text-sm font-black"
+            className="rounded-xl border border-amber-300 px-3 py-2.5 text-sm font-black"
           >
             {copied ? `✓ ${t("invite.copied")}` : `📋 ${t("invite.copy")}`}
           </button>
-          <button type="button" onClick={share} className="rounded-xl bg-orange-500 px-3 py-2.5 text-sm font-black text-white">📤 {t("invite.share")}</button>
+          <button type="button" onClick={share} className="rounded-xl bg-amber-500 px-3 py-2.5 text-sm font-black text-white">📤 {t("invite.share")}</button>
         </div>
         <a href={`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(shareText)}`} target="_blank" rel="noreferrer" className="mt-2 block rounded-xl bg-brand-500 px-3 py-2.5 text-sm font-black text-white">✈️ Telegram</a>
       </div>
@@ -100,10 +100,10 @@ export function InvitePanel() {
       {invite && (
         <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {invite.tiers.map((tier) => (
-            <li key={tier.friends} className={`rounded-2xl border p-3 text-center ${tier.claimed ? "border-emerald-300 bg-emerald-50 dark:bg-emerald-500/10" : tier.reached ? "border-orange-400 bg-orange-50 dark:bg-orange-500/10" : "border-slate-200 dark:border-white/10"}`}>
+            <li key={tier.friends} className={`rounded-2xl border p-3 text-center ${tier.claimed ? "border-emerald-300 bg-emerald-50 dark:bg-emerald-500/10" : tier.reached ? "border-amber-400 bg-amber-50 dark:bg-amber-500/10" : "border-slate-200 dark:border-white/10"}`}>
               <p className="text-2xl font-black">{tier.friends}</p>
               <p className="text-xs font-bold text-slate-500">{t("speaking.friends", { count: tier.friends })}</p>
-              <p className="mt-1 text-sm font-black text-orange-700 dark:text-orange-200">⭐ {t("speaking.premiumDays", { count: tier.days })}</p>
+              <p className="mt-1 text-sm font-black text-amber-700 dark:text-amber-200">⭐ {t("speaking.premiumDays", { count: tier.days })}</p>
               {tier.claimed && <p className="mt-1 text-xs font-black text-emerald-600">✓ {t("invite.received")}</p>}
             </li>
           ))}

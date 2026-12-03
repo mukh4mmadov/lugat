@@ -1,4 +1,3 @@
-import { GRAMMAR, GRAMMAR_COURSES } from "../data/grammar";
 import { SPEAKING_TOPICS } from "../data/speakingTopics";
 import { STORIES } from "../data/stories";
 import { contentChanged, isNewItem, showDrafts } from "./contentVersion";
@@ -15,7 +14,6 @@ export const EDITABLE_FIELDS = {
 
 const LISTS = {
   story: [STORIES],
-  grammar: [GRAMMAR, ...GRAMMAR_COURSES.map((course) => course.points)],
   topic: [SPEAKING_TOPICS],
 };
 const FULL = Object.fromEntries(Object.entries(LISTS).map(([kind, lists]) => [kind, lists.map((list) => [...list])]));
@@ -48,14 +46,14 @@ export function applyContentOverrides(rows = []) {
   contentChanged();
 }
 
-export function registerContent(kind, list) {
+export function registerContent(kind, ...lists) {
   if (LISTS[kind]) return;
-  LISTS[kind] = [list];
-  FULL[kind] = [[...list]];
+  LISTS[kind] = lists;
+  FULL[kind] = lists.map((list) => [...list]);
   applyContentOverrides(current);
 }
 
-export const allContent = (kind) => FULL[kind][0];
+export const allContent = (kind) => FULL[kind]?.[0] || [];
 export const originalContent = (kind, id) => originals.get(keyOf(kind, id)) || null;
 export const contentOverride = (kind, id) => current.find((row) => row.kind === kind && row.item_id === id) || null;
 

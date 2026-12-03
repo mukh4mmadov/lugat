@@ -36,13 +36,21 @@ export function setTextOverrides(overrides) {
   Object.keys(builtIn).forEach(applyOverrides);
 }
 
+const extraLoaders = [];
+
+export function onLanguageLoad(loader) {
+  extraLoaders.push(loader);
+}
+
 export async function loadLanguage(language) {
   const code = LOADERS[language] ? language : "uz";
+  const extras = Promise.all(extraLoaders.map((loader) => Promise.resolve(loader(code)).catch(() => null)));
   if (!i18n.hasResourceBundle(code, "translation")) {
     const module = await LOADERS[code]();
     builtIn[code] = module.default;
     applyOverrides(code);
   }
+  await extras;
   return code;
 }
 

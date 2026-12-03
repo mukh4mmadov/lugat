@@ -13,7 +13,7 @@ export default function SeoulMap({ compact = false }) {
     <div>
       <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="text-xl font-black">🗺️ {t("journey.title")}</h2>
+          <h2 className="text-xl font-black">{t("journey.title")}</h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">{t("journey.progress", { visited, total: places.length })}</p>
         </div>
         {compact && (

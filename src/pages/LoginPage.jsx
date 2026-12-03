@@ -118,7 +118,6 @@ export default function LoginPage() {
           transition={{ duration: 0.4 }}
         >
           <GlassCard className="relative overflow-hidden p-6 md:p-10">
-            <div className="absolute right-4 top-4 hidden h-28 w-28 rounded-full bg-brand-300/25 blur-3xl md:block" />
             <div className="mb-8 text-center">
               <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white md:text-4xl">
                 {t("login.title")}

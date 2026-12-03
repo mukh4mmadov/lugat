@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { getGrammarPoint } from "../../data/grammar";
+import { getGrammarPoint } from "../../data/grammarLive";
 import { getSpeakingTopic } from "../../data/speakingTopics";
 import { getTopikVariant, TOPIK_EXAMS } from "../../data/topik/exams";
 import "../../lib/customTopik";

@@ -102,10 +102,9 @@ export default function AchievementsPage() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <h1 className="px-1 text-2xl font-black md:text-3xl">🏅 {t("xp.pageTitle")}</h1>
+      <h1 className="px-1 text-2xl font-black md:text-3xl">{t("xp.pageTitle")}</h1>
 
       <GlassCard className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-amber-300/30 blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-5">
           <div className="grid h-24 w-24 shrink-0 place-items-center rounded-[1.75rem] bg-gradient-to-br from-amber-300 to-orange-500 text-white shadow-xl">
             <span className="text-xs font-black uppercase tracking-wide opacity-90">{t("xp.levelWord")}</span>
@@ -160,7 +159,7 @@ export default function AchievementsPage() {
       </GlassCard>
 
       <GlassCard className="!p-5">
-        <h2 className="text-xl font-black">🏆 {t("xp.badges")} <span className="text-base text-slate-500">{earnedCount}/{BADGES.length}</span></h2>
+        <h2 className="text-xl font-black">{t("xp.badges")} <span className="text-base text-slate-500">{earnedCount}/{BADGES.length}</span></h2>
         <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {BADGES.map((badge) => {
             const at = earned[badge.id];

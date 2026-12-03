@@ -300,8 +300,8 @@ export default function LiveCall({ level, want, topic: myTopic, status, onClose,
           <p className="text-5xl">{problem === "limit" ? "⏱" : problem === "banned" ? "⛔" : "🙏"}</p>
           <p className="font-bold">{t(`live.problem.${problem}`, { defaultValue: t("live.problem.connect") })}</p>
           {problem === "limit" && <Link to="/premium" className="block rounded-2xl bg-blue-600 px-5 py-3 font-black text-white">⭐ {t("speaking.unlimitedPremium")}</Link>}
-          {problem === "need_profile" && <Link to="/complete-profile" className="block rounded-2xl bg-orange-500 px-5 py-3 font-black text-white">{t("live.completeProfile")}</Link>}
-          <button type="button" onClick={onTalkToAi} className="w-full rounded-2xl border border-orange-300 px-5 py-3 font-black text-orange-700 dark:text-orange-200">🤖 {t("live.talkToAi")}</button>
+          {problem === "need_profile" && <Link to="/complete-profile" className="block rounded-2xl bg-brand-500 px-5 py-3 font-black text-white">{t("live.completeProfile")}</Link>}
+          <button type="button" onClick={onTalkToAi} className="w-full rounded-2xl border border-brand-300 px-5 py-3 font-black text-brand-700 dark:text-brand-200">🤖 {t("live.talkToAi")}</button>
           <button type="button" onClick={onClose} className="w-full text-sm font-bold text-slate-500">{t("common.back")}</button>
         </GlassCard>
       </div>
@@ -313,8 +313,8 @@ export default function LiveCall({ level, want, topic: myTopic, status, onClose,
       <div className="mx-auto max-w-md">
         <GlassCard className="space-y-5 text-center">
           <div className="relative mx-auto grid h-32 w-32 place-items-center">
-            <span className="absolute inset-0 animate-ping rounded-full bg-orange-400/30" />
-            <span className="relative grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-orange-400 to-rose-500 text-4xl text-white">👥</span>
+            <span className="absolute inset-0 animate-ping rounded-full bg-brand-400/30" />
+            <span className="relative grid h-24 w-24 place-items-center rounded-full bg-brand-500 text-4xl text-white">👥</span>
           </div>
           <div>
             <h2 className="text-xl font-black">{t("live.searching")}</h2>
@@ -325,9 +325,9 @@ export default function LiveCall({ level, want, topic: myTopic, status, onClose,
             </p>
           </div>
           {waited >= OFFER_AI_AFTER && (
-            <div className="rounded-2xl bg-orange-50 p-3 text-sm dark:bg-orange-500/10">
+            <div className="rounded-2xl bg-brand-50 p-3 text-sm dark:bg-brand-500/10">
               <p className="font-bold">{t("live.nobodyYet")}</p>
-              <button type="button" onClick={onTalkToAi} className="mt-2 w-full rounded-xl bg-orange-500 px-4 py-2.5 font-black text-white">🤖 {t("live.talkToAi")}</button>
+              <button type="button" onClick={onTalkToAi} className="mt-2 w-full rounded-xl bg-brand-500 px-4 py-2.5 font-black text-white">🤖 {t("live.talkToAi")}</button>
             </div>
           )}
           <button type="button" onClick={onClose} className="w-full rounded-2xl border border-slate-300 px-5 py-3 font-bold dark:border-white/15">{t("common.cancel")}</button>
@@ -360,7 +360,7 @@ export default function LiveCall({ level, want, topic: myTopic, status, onClose,
           {reporting && !reported && <ReportForm callId={callRef.current} onDone={() => { setReported(true); setReporting(false); }} />}
           {reported && <p className="text-sm font-bold text-emerald-600">{t("live.reported")}</p>}
           <div className="grid gap-2">
-            {ended?.reason !== "limit" && <button type="button" onClick={searchAgain} className="rounded-2xl bg-orange-500 px-5 py-3 font-black text-white">👥 {t("live.findAnother")}</button>}
+            {ended?.reason !== "limit" && <button type="button" onClick={searchAgain} className="rounded-2xl bg-brand-500 px-5 py-3 font-black text-white">👥 {t("live.findAnother")}</button>}
             {ended?.reason === "limit" && <Link to="/premium" className="rounded-2xl bg-blue-600 px-5 py-3 font-black text-white">⭐ {t("speaking.unlimitedPremium")}</Link>}
             <button type="button" onClick={onClose} className="text-sm font-bold text-slate-500">{t("common.close")}</button>
           </div>
@@ -391,10 +391,10 @@ export default function LiveCall({ level, want, topic: myTopic, status, onClose,
 
       {topic && current && (
         <GlassCard className="!p-5">
-          <p className="text-xs font-black uppercase text-orange-600">{topic.emoji} {localized(topic, i18n.language)}</p>
+          <p className="text-xs font-black uppercase text-brand-600">{topic.emoji} {localized(topic, i18n.language)}</p>
           <button type="button" onClick={() => speakKorean(current.ko, rate)} className="mt-2 text-left text-lg font-black" lang="ko">{current.ko} 🔊</button>
           <p className="text-sm text-slate-600 dark:text-slate-300">{localized(current, i18n.language)}</p>
-          <button type="button" onClick={nextQuestion} className="mt-3 rounded-xl bg-orange-100 px-3 py-2 text-xs font-black text-orange-800 dark:bg-orange-500/20 dark:text-orange-100">{t("live.nextQuestion")} →</button>
+          <button type="button" onClick={nextQuestion} className="mt-3 rounded-xl bg-brand-100 px-3 py-2 text-xs font-black text-brand-800 dark:bg-brand-500/20 dark:text-brand-100">{t("live.nextQuestion")} →</button>
         </GlassCard>
       )}
 

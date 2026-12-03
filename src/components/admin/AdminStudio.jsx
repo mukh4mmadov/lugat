@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { TOPIK1_GROUPS } from "../../data/grammar";
+import { TOPIK1_GROUPS } from "../../data/grammarLive";
 import { useTranslation } from "react-i18next";
 import { lessonInfo } from "../../data";
 import { SPEAKING_LEVELS } from "../../data/speakingTopics";

@@ -14,7 +14,7 @@ export default function AudioCreditsPage() {
 
   return (
     <GlassCard className="mx-auto max-w-3xl">
-      <h1 className="text-2xl font-black md:text-3xl">🎙 {t("audioCredits.title")}</h1>
+      <h1 className="text-2xl font-black md:text-3xl">{t("audioCredits.title")}</h1>
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t("audioCredits.text", { count: credits.length })}</p>
       <input
         type="search"

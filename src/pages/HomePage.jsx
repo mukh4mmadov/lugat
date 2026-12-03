@@ -27,11 +27,11 @@ function useNextContent(progress) {
   const storiesRead = progress.stories;
   useEffect(() => {
     let cancelled = false;
-    Promise.all([import("../data/grammar"), import("../data/stories")]).then(([grammar, stories]) => {
-      if (cancelled || !grammar?.GRAMMAR || !stories?.STORIES) return;
-      const point = grammar.GRAMMAR.find((item) => !grammarDone?.[item.id]?.done) || null;
+    Promise.all([import("../data/grammarIndex"), import("../data/stories")]).then(([grammar, stories]) => {
+      if (cancelled || !grammar?.GRAMMAR_INDEX || !stories?.STORIES) return;
+      const point = grammar.GRAMMAR_INDEX.find((item) => !grammarDone?.[item.id]?.done) || null;
       const story = stories.STORIES.find((item) => !item.id.endsWith("-b") && !storiesRead?.[item.id]?.read) || null;
-      setNext({ grammar: point, story, tr: grammar.tr });
+      setNext({ grammar: point, story, tr: (text, language) => (typeof text === "string" ? text : text?.[language] || text?.uz || "") });
     });
     return () => {
       cancelled = true;

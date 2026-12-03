@@ -45,7 +45,7 @@ export default function TopicWheel({ topics, onPick }) {
           viewBox={`0 0 ${SIZE} ${SIZE}`}
           width={SIZE}
           height={SIZE}
-          className="rounded-full shadow-2xl shadow-orange-200/60 dark:shadow-black/40"
+          className="rounded-full dark:shadow-black/40"
           style={{ transform: `rotate(${rotation}deg)`, transition: spinning ? "transform 3.5s cubic-bezier(0.17, 0.67, 0.12, 0.99)" : "none" }}
           role="img"
           aria-label={t("speaking.wheelLabel")}
@@ -70,7 +70,7 @@ export default function TopicWheel({ topics, onPick }) {
           type="button"
           onClick={spin}
           disabled={spinning}
-          className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-orange-500 text-xs font-black uppercase tracking-wide text-white shadow-lg transition hover:bg-orange-600 disabled:opacity-80"
+          className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-500 text-xs font-black uppercase tracking-wide text-white shadow-lg transition hover:bg-brand-600 disabled:opacity-80"
         >
           {spinning ? "…" : t("speaking.spin")}
         </button>

@@ -6,7 +6,7 @@ import GlassCard from "../components/GlassCard";
 import RequireAccount from "../components/RequireAccount";
 import UpgradeCard from "../components/UpgradeCard";
 import { lessons } from "../data";
-import { GRAMMAR, GRAMMAR_COURSES, getGrammarPoint, isTopikPoint, rowText, TOPIK1_GROUPS, TOPIK_LEVELS, tr } from "../data/grammar";
+import { GRAMMAR, GRAMMAR_COURSES, getGrammarPoint, isTopikPoint, rowText, TOPIK1_GROUPS, TOPIK_LEVELS, tr } from "../data/grammarLive";
 import "../lib/contentOverrides";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useAuth } from "../hooks/useAuth";
@@ -72,7 +72,7 @@ export function GrammarCatalogPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-5">
       <header className="px-1">
-        <h1 className="text-2xl font-black md:text-3xl">📐 {t("grammar.title")}</h1>
+        <h1 className="text-2xl font-black md:text-3xl">{t("grammar.title")}</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("grammar.subtitle", { done: topikDone, total: topik.length })}</p>
       </header>
       {levels.map((item) => (
@@ -337,7 +337,7 @@ function GrammarPoint({ pointId }) {
       </GlassCard>
 
       <GlassCard className="!p-5">
-        <h2 className="text-lg font-black">💬 {t("grammar.examples")}</h2>
+        <h2 className="text-lg font-black">{t("grammar.examples")}</h2>
         <ul className="mt-3 space-y-3">
           {point.examples.map((example) => (
             <li key={example[0]} className="rounded-2xl bg-slate-50 px-4 py-3 dark:bg-white/5">

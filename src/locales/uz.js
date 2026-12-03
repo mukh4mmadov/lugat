@@ -811,7 +811,7 @@ export default {
   "settings.passwordFailed": "Parolni yangilab bo'lmadi.",
   "settings.exportData": "Ma'lumotlarimni yuklab olish",
   "settings.exportLocalData": "Ushbu qurilmada saqlangan progressni yuklab oling.",
-  "topik.statAttempts": "Yakunlangan testlar",
+  "topik.statAttempts": "Tugatilgan testlar",
   "topik.statBestMock": "Eng yaxshi mock natija",
   "topik.statLatestLevel": "Oxirgi mock darajasi",
   "topik.form": "{{form}} varianti",

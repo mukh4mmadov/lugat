@@ -41,7 +41,7 @@ export default function RecordVoicePage() {
 
   return (
     <GlassCard className="mx-auto max-w-xl">
-      <h1 className="text-2xl font-black">🎙 {t("voices.pageTitle")}</h1>
+      <h1 className="text-2xl font-black">{t("voices.pageTitle")}</h1>
       {state.loading && <div className="mt-4 h-40 animate-pulse rounded-3xl bg-slate-200 dark:bg-white/10" />}
       {state.invalid && <p className="mt-4 font-bold text-rose-600">{t("voices.linkInvalid")}</p>}
       {state.stored && (

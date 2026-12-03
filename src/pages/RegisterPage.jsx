@@ -159,7 +159,6 @@ export default function RegisterPage() {
       <div className="mx-auto max-w-md px-4 py-8">
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
           <GlassCard className="relative overflow-hidden p-6 md:p-8">
-            <div className="absolute right-4 top-4 hidden h-28 w-28 rounded-full bg-brand-300/25 blur-3xl md:block" />
             <div className="mb-6 text-center">
               <h1 className="text-3xl font-black tracking-tight text-slate-900 dark:text-white">{t("register.title")}</h1>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t("register.quickSubtitle")}</p>

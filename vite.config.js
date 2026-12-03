@@ -1,6 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import { VitePWA } from "vite-plugin-pwa";
+import { readFileSync, readdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const VENDOR_CHUNKS = {
   react: ["react", "react-dom", "react-router", "react-router-dom", "scheduler"],
@@ -37,6 +40,48 @@ function preloadStartupData() {
   };
 }
 
+const VOCAB_DIR = fileURLToPath(new URL("./data/vocab/", import.meta.url));
+const DECK_FILE = /[\\/]data[\\/]vocab[\\/]deck-\d+\.json$/;
+const VOCAB_PACK = "virtual:vocab-lang/";
+
+function vocabLanguagePacks() {
+  const packFor = (language) => {
+    const pack = {};
+    readdirSync(VOCAB_DIR)
+      .filter((file) => /^deck-\d+\.json$/.test(file))
+      .forEach((file) => {
+        JSON.parse(readFileSync(path.join(VOCAB_DIR, file), "utf8")).forEach((word) => {
+          const example = word.example?.[language] ? { [language]: word.example[language] } : undefined;
+          const extra = language === "ru" ? { russian: word.russian, example } : { example };
+          if (extra.russian || extra.example) pack[`${word.lesson}-${word.id}`] = extra;
+        });
+      });
+    return pack;
+  };
+  return {
+    name: "vocab-language-packs",
+    enforce: "pre",
+    resolveId(id) {
+      if (id.startsWith(VOCAB_PACK)) return `\0${id}`;
+      return undefined;
+    },
+    load(id) {
+      if (!id.startsWith(`\0${VOCAB_PACK}`)) return undefined;
+      const language = id.slice(VOCAB_PACK.length + 1);
+      return `export default ${JSON.stringify(packFor(language))};`;
+    },
+    transform(code, id) {
+      if (!DECK_FILE.test(id.split("?")[0])) return undefined;
+      const words = JSON.parse(code).map((word) => {
+        const base = { ...word, example: word.example && { ko: word.example.ko, uz: word.example.uz } };
+        delete base.russian;
+        return base;
+      });
+      return { code: JSON.stringify(words), map: null };
+    },
+  };
+}
+
 export default defineConfig({
   build: {
     rollupOptions: { output: { manualChunks: vendorChunk } },
@@ -46,6 +91,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    vocabLanguagePacks(),
     preloadStartupData(),
     VitePWA({
       manifest: {

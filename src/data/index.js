@@ -1,7 +1,5 @@
 import lessonMetadata from "../../data/vocab/decks.json";
-import i18n from "../lib/i18n";
-
-
+import i18n, { onLanguageLoad } from "../lib/i18n";
 
 export const lessons = [];
 const DEFAULT_COURSE = "basics";
@@ -9,7 +7,44 @@ const DEFAULT_COURSE = "basics";
 export const lessonInfo = lessonMetadata.map((lesson) => ({ ...lesson, words: [] }));
 export const allWords = [];
 
-export const dataReady = import("./lessonsData.js").then(({ default: loaded }) => {
+const PACKS = {
+  en: () => import("virtual:vocab-lang/en"),
+  ru: () => import("virtual:vocab-lang/ru"),
+};
+const loadedPacks = {};
+let wordsLoaded = false;
+
+function mergeExtra(target, extra) {
+  if (extra.russian) target.russian = extra.russian;
+  if (extra.example && target.example) Object.assign(target.example, extra.example);
+}
+
+function mergePack(pack) {
+  [...lessons.flat(), ...allWords].forEach((word) => {
+    const extra = pack[getWordKey(word)];
+    if (!extra || word.custom) return;
+    const original = originals.get(getWordKey(word));
+    if (original) mergeExtra(original, extra);
+    mergeExtra(word, extra);
+  });
+  if (lastOverrideRows) applyWordOverrides(lastOverrideRows);
+}
+
+function loadPack(language) {
+  const code = String(language || "").slice(0, 2);
+  if (!PACKS[code]) return Promise.resolve();
+  loadedPacks[code] ??= PACKS[code]().then(({ default: pack }) => {
+    if (wordsLoaded) mergePack(pack);
+    return pack;
+  });
+  return loadedPacks[code];
+}
+
+onLanguageLoad(loadPack);
+
+export const loadAllWordLanguages = () => dataReady.then(() => Promise.all(Object.keys(PACKS).map(loadPack)));
+
+export const dataReady = Promise.all([import("./lessonsData.js"), loadPack(i18n.language).catch(() => null)]).then(([{ default: loaded }]) => {
   loaded.forEach((words, index) => {
     lessons[index] = words;
   });
@@ -23,6 +58,8 @@ export const dataReady = import("./lessonsData.js").then(({ default: loaded }) =
       course: lessonInfo.find((info) => info.lesson === word.lesson)?.course || DEFAULT_COURSE,
     })),
   );
+  wordsLoaded = true;
+  return Promise.all(Object.values(loadedPacks)).then((packs) => packs.forEach((pack) => pack && mergePack(pack)));
 });
 
 export function deckName(info, t) {
@@ -124,8 +161,10 @@ export function applyCustomContent(rows = [], drafts = false) {
 
 const OVERRIDE_FIELDS = ["uzbek", "english", "russian", "romanization", "example"];
 const originals = new Map();
+let lastOverrideRows = null;
 
 export function applyWordOverrides(rows = []) {
+  lastOverrideRows = rows;
   const byKey = new Map(rows.map((row) => [row.word_key, row]));
   const targets = [...lessons.flat(), ...allWords];
   targets.forEach((word) => {

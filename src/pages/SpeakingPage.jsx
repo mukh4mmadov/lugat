@@ -46,7 +46,7 @@ function UsageBar({ status }) {
       </div>
       {!status.premium && (
         <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-          <div className={`h-full rounded-full ${percent >= 100 ? "bg-rose-500" : "bg-orange-500"}`} style={{ width: `${percent}%` }} />
+          <div className={`h-full rounded-full ${percent >= 100 ? "bg-rose-500" : "bg-brand-500"}`} style={{ width: `${percent}%` }} />
         </div>
       )}
     </div>
@@ -78,14 +78,14 @@ function TopicCard({ topic, onTalk }) {
         {topic.words.map((ko) => {
           const word = allWords.find((item) => item.korean === ko);
           return (
-            <span key={ko} className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-800 dark:bg-orange-500/10 dark:text-orange-200">
+            <span key={ko} className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-800 dark:bg-brand-500/10 dark:text-brand-200">
               <span lang="ko">{ko}</span>
               {word && <span className="font-semibold opacity-80"> · {meaning(word, language)}</span>}
             </span>
           );
         })}
       </div>
-      <button type="button" onClick={() => onTalk(topic)} className="mt-5 w-full rounded-2xl bg-orange-500 px-5 py-3 font-black text-white hover:bg-orange-600">
+      <button type="button" onClick={() => onTalk(topic)} className="mt-5 w-full rounded-2xl bg-brand-500 px-5 py-3 font-black text-white hover:bg-brand-600">
         🎙 {t("speaking.talkAboutThis")}
       </button>
     </GlassCard>
@@ -94,7 +94,7 @@ function TopicCard({ topic, onTalk }) {
 
 function StartSheet({ status, level, onLevel, partner, onPartner, want, onWant, liveStatus, onStart, onClose }) {
   const { t } = useTranslation();
-  const choice = (active) => `flex flex-col items-center gap-1 rounded-2xl border-2 p-3 text-sm font-black ${active ? "border-orange-500 bg-orange-50 dark:bg-orange-500/10" : "border-slate-200 dark:border-white/10"}`;
+  const choice = (active) => `flex flex-col items-center gap-1 rounded-2xl border-2 p-3 text-sm font-black ${active ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "border-slate-200 dark:border-white/10"}`;
   const liveBlocked = liveStatus && liveStatus.status !== "ok";
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/50 p-3 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="speaking-start-title" onClick={onClose}>
@@ -115,7 +115,7 @@ function StartSheet({ status, level, onLevel, partner, onPartner, want, onWant, 
             <p className="text-sm font-black">{t("live.partnerGender")}</p>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {[["any", "🌐"], ["male", "👨"], ["female", "👩"]].map(([value, icon]) => (
-                <button key={value} type="button" aria-pressed={want === value} onClick={() => onWant(value)} className={`rounded-2xl border-2 px-2 py-2.5 text-sm font-black ${want === value ? "border-orange-500 bg-orange-50 dark:bg-orange-500/10" : "border-slate-200 dark:border-white/10"}`}>
+                <button key={value} type="button" aria-pressed={want === value} onClick={() => onWant(value)} className={`rounded-2xl border-2 px-2 py-2.5 text-sm font-black ${want === value ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "border-slate-200 dark:border-white/10"}`}>
                   {icon} {t(`live.want.${value}`)}
                 </button>
               ))}
@@ -133,7 +133,7 @@ function StartSheet({ status, level, onLevel, partner, onPartner, want, onWant, 
                 type="button"
                 aria-pressed={level === value}
                 onClick={() => onLevel(value)}
-                className={`rounded-2xl border-2 px-2 py-2.5 text-sm font-black ${level === value ? "border-orange-500 bg-orange-50 dark:bg-orange-500/10" : "border-slate-200 dark:border-white/10"}`}
+                className={`rounded-2xl border-2 px-2 py-2.5 text-sm font-black ${level === value ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10" : "border-slate-200 dark:border-white/10"}`}
               >
                 {LEVEL_ICONS[value]} {t(`speaking.level.${value}`)}
               </button>
@@ -141,7 +141,7 @@ function StartSheet({ status, level, onLevel, partner, onPartner, want, onWant, 
           </div>
         </div>
         <UsageBar status={status} />
-        <button type="button" onClick={onStart} disabled={partner === "people" && liveBlocked} className="w-full rounded-2xl bg-orange-500 px-5 py-3.5 font-black text-white hover:bg-orange-600 disabled:opacity-50">
+        <button type="button" onClick={onStart} disabled={partner === "people" && liveBlocked} className="w-full rounded-2xl bg-brand-500 px-5 py-3.5 font-black text-white hover:bg-brand-600 disabled:opacity-50">
           {partner === "people" ? `👥 ${t("live.findPartner")}` : `🎲 ${t("speaking.startRandom")}`}
         </button>
         <button type="button" onClick={onClose} className="w-full text-sm font-bold text-slate-500">{t("common.cancel")}</button>
@@ -159,7 +159,7 @@ function SessionList({ sessions }) {
         const topic = getSpeakingTopic(session.topic_id);
         return (
           <li key={session.id} className="flex items-center gap-3 py-3">
-            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-orange-50 text-xl dark:bg-orange-500/10">{topic?.emoji || "🎙"}</span>
+            <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand-50 text-xl dark:bg-brand-500/10">{topic?.emoji || "🎙"}</span>
             <div className="min-w-0 flex-1">
               <p className="truncate font-bold">{session.kind === "ai" ? "🤖 " : "👥 "}{topic ? localized(topic, i18n.language) : t("speaking.freeTalk")}</p>
               <p className="text-xs text-slate-500">{timeAgo(session.started_at, i18n.language)}</p>
@@ -243,7 +243,7 @@ export default function SpeakingPage() {
           <p className="text-5xl">🎙</p>
           <h1 className="mt-3 text-2xl font-black">{t("speaking.title")}</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{t("speaking.signInText")}</p>
-          <Link to="/login" state={{ from: { pathname: "/speaking" } }} className="mt-5 inline-block rounded-2xl bg-orange-500 px-6 py-3 font-black text-white">{t("speaking.signIn")}</Link>
+          <Link to="/login" state={{ from: { pathname: "/speaking" } }} className="mt-5 inline-block rounded-2xl bg-brand-500 px-6 py-3 font-black text-white">{t("speaking.signIn")}</Link>
         </GlassCard>
       </div>
     );
@@ -307,14 +307,14 @@ export default function SpeakingPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <header className="flex flex-wrap items-center gap-2 px-1">
-        <h1 className="mr-auto text-2xl font-black md:text-3xl">🎙 {t("speaking.title")}</h1>
+        <h1 className="mr-auto text-2xl font-black md:text-3xl">{t("speaking.title")}</h1>
         {status && !status.premium && (
           <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-black shadow-sm dark:bg-white/10">
             ⏱ {t("speaking.usage", { used: formatMinutes(Math.min(status.usedSeconds, status.limitSeconds)), limit: formatMinutes(status.limitSeconds) })}
           </span>
         )}
         <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-black shadow-sm dark:bg-white/10">🔥 {streak}</span>
-        <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-black uppercase text-orange-800 dark:bg-orange-500/20 dark:text-orange-100">
+        <span className="rounded-full bg-brand-100 px-3 py-1 text-xs font-black uppercase text-brand-800 dark:bg-brand-500/20 dark:text-brand-100">
           {LEVEL_ICONS[currentLevel]} {t(`speaking.level.${currentLevel}`)}
         </span>
       </header>
@@ -327,7 +327,7 @@ export default function SpeakingPage() {
             role="tab"
             aria-selected={tab === key}
             onClick={() => selectTab(key)}
-            className={`rounded-xl px-2 py-2.5 text-xs font-black transition sm:text-sm ${tab === key ? "bg-orange-500 text-white shadow" : "text-slate-600 dark:text-slate-300"}`}
+            className={`rounded-xl px-2 py-2.5 text-xs font-black transition sm:text-sm ${tab === key ? "bg-brand-500 text-white shadow" : "text-slate-600 dark:text-slate-300"}`}
           >
             <span aria-hidden="true" className="hidden sm:inline">{TAB_ICONS[key]} </span>
             {t(`speaking.tab.${key}`)}
@@ -351,7 +351,7 @@ export default function SpeakingPage() {
               type="button"
               onClick={() => setSheet(true)}
               disabled={!status || status.enabled === false}
-              className="grid h-32 w-32 place-items-center rounded-full bg-gradient-to-br from-orange-400 to-rose-500 text-white shadow-2xl shadow-orange-300/60 transition hover:scale-105 disabled:opacity-50 dark:shadow-black/40"
+              className="grid h-32 w-32 place-items-center rounded-full bg-brand-500 text-white transition hover:scale-105 disabled:opacity-50 dark:shadow-black/40"
               aria-label={t("speaking.tapToStart")}
             >
               <svg viewBox="0 0 24 24" className="h-14 w-14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -368,7 +368,7 @@ export default function SpeakingPage() {
             )}
           </GlassCard>
           <GlassCard className="!p-5">
-            <h2 className="font-black">🕘 {t("speaking.recent")}</h2>
+            <h2 className="font-black">{t("speaking.recent")}</h2>
             <SessionList sessions={status?.recent?.filter((session) => session.turns > 0).slice(0, 5)} />
           </GlassCard>
         </>
@@ -377,7 +377,7 @@ export default function SpeakingPage() {
       {tab === "topics" && (
         <>
           <GlassCard className="!p-5 text-center">
-            <h2 className="text-xl font-black">🎲 {t("speaking.spinTitle")}</h2>
+            <h2 className="text-xl font-black">{t("speaking.spinTitle")}</h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("speaking.spinText")}</p>
             <div className="mt-4 flex justify-center gap-2">
               {SPEAKING_LEVELS.map((value) => (
@@ -389,7 +389,7 @@ export default function SpeakingPage() {
                     setWheelLevel(value);
                     setPicked(null);
                   }}
-                  className={`rounded-full px-3 py-1.5 text-xs font-black ${wheelLevel === value ? "bg-orange-500 text-white" : "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300"}`}
+                  className={`rounded-full px-3 py-1.5 text-xs font-black ${wheelLevel === value ? "bg-brand-500 text-white" : "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300"}`}
                 >
                   {LEVEL_ICONS[value]} {t(`speaking.level.${value}`)}
                 </button>
@@ -405,7 +405,7 @@ export default function SpeakingPage() {
             <ul className="mt-3 grid gap-2 sm:grid-cols-2">
               {wheelTopics.map((topic) => (
                 <li key={topic.id}>
-                  <button type="button" onClick={() => setPicked(topic)} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white/70 p-3 text-left hover:border-orange-300 dark:border-white/10 dark:bg-white/5">
+                  <button type="button" onClick={() => setPicked(topic)} className="flex w-full items-center gap-3 rounded-2xl border border-slate-200 bg-white/70 p-3 text-left hover:border-brand-300 dark:border-white/10 dark:bg-white/5">
                     <span className="text-2xl" aria-hidden="true">{topic.emoji}</span>
                     <span className="min-w-0">
                       <span className="block truncate font-black" lang="ko">{topic.ko}</span>
@@ -465,7 +465,7 @@ export default function SpeakingPage() {
             <PushToggle />
           </GlassCard>
           <GlassCard className="!p-5">
-            <h2 className="font-black">📜 {t("speaking.history")}</h2>
+            <h2 className="font-black">{t("speaking.history")}</h2>
             <SessionList sessions={status.recent?.filter((session) => session.turns > 0)} />
           </GlassCard>
           <div className="grid grid-cols-2 gap-3 text-sm font-bold">

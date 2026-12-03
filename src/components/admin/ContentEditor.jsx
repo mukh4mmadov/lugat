@@ -1,3 +1,4 @@
+import "../../data/grammarLive";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { adminRequest } from "../../lib/adminApi";

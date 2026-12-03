@@ -36,7 +36,7 @@ function StoryCard({ story }) {
       to={`/stories/${story.id}`}
       className={`flex items-center gap-3 rounded-2xl border p-3 transition hover:-translate-y-0.5 ${read ? "border-emerald-200 bg-emerald-50 dark:border-emerald-400/20 dark:bg-emerald-500/10" : "border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"}`}
     >
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-orange-100 text-2xl dark:bg-orange-500/20">{story.emoji}</span>
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-100 text-2xl dark:bg-brand-500/20">{story.emoji}</span>
       <span className="min-w-0 flex-1">
         <span className="block truncate font-black" lang="ko">{story.title.ko}</span>
         <span className="block truncate text-xs text-slate-500">{titleText(story, i18n.language)}</span>
@@ -55,7 +55,7 @@ export function StoriesLibraryPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-5">
       <header className="px-1">
-        <h1 className="text-2xl font-black md:text-3xl">📖 {t("stories.title")}</h1>
+        <h1 className="text-2xl font-black md:text-3xl">{t("stories.title")}</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("stories.subtitle", { read, total: STORIES.length })}</p>
       </header>
       <GlassCard className="!p-5">
@@ -82,7 +82,7 @@ export function LessonStoriesPage() {
     <div className="space-y-6">
       <ModeHeader lesson={Number(lessonId)} />
       <GlassCard className="!p-5">
-        <h2 className="text-xl font-black">📖 {t("stories.lessonTitle")}</h2>
+        <h2 className="text-xl font-black">{t("stories.lessonTitle")}</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("stories.lessonText")}</p>
         {stories.length ? (
           <div className="mt-4 grid gap-2 sm:grid-cols-2">{stories.map((story) => <StoryCard key={story.id} story={story} />)}</div>
@@ -142,7 +142,7 @@ function Questions({ story, onDone }) {
   const score = story.questions.filter(([, , right], index) => answers[index] === right).length;
   return (
     <GlassCard className="!p-5">
-      <h2 className="text-lg font-black">❓ {t("stories.questions")}</h2>
+      <h2 className="text-lg font-black">{t("stories.questions")}</h2>
       <ol className="mt-3 space-y-4">
         {story.questions.map(([question, options, right], index) => (
           <li key={question}>
@@ -252,7 +252,7 @@ function StoryReader({ storyId }) {
 
       <GlassCard>
         <div className="flex items-center gap-4">
-          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-3xl bg-orange-100 text-4xl dark:bg-orange-500/20">{story.emoji}</span>
+          <span className="grid h-16 w-16 shrink-0 place-items-center rounded-3xl bg-brand-100 text-4xl dark:bg-brand-500/20">{story.emoji}</span>
           <div className="min-w-0">
             <h1 className="text-2xl font-black" lang="ko">{story.title.ko}</h1>
             <p className="text-slate-600 dark:text-slate-300">{titleText(story, language)}</p>
@@ -262,7 +262,7 @@ function StoryReader({ storyId }) {
           {story.words.map((ko) => {
             const word = allWords.find((item) => item.korean === ko);
             return (
-              <span key={ko} className="rounded-full bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-800 dark:bg-orange-500/10 dark:text-orange-200">
+              <span key={ko} className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-800 dark:bg-brand-500/10 dark:text-brand-200">
                 <span lang="ko">{ko}</span>{word && <span className="opacity-80"> · {meaning(word, language)}</span>}
               </span>
             );
@@ -291,10 +291,10 @@ function StoryReader({ storyId }) {
             {playing >= 0 ? (
               <button type="button" onClick={stop} className="rounded-xl bg-rose-500 px-4 py-2 text-sm font-black text-white">■ {t("stories.stop")}</button>
             ) : (
-              <button type="button" onClick={playAll} className="rounded-xl bg-orange-500 px-4 py-2 text-sm font-black text-white">▶ {t("stories.playAll")}</button>
+              <button type="button" onClick={playAll} className="rounded-xl bg-brand-500 px-4 py-2 text-sm font-black text-white">▶ {t("stories.playAll")}</button>
             )}
             <label className="ml-auto flex items-center gap-2 px-2 text-xs font-bold text-slate-600 dark:text-slate-300">
-              <input type="checkbox" checked={showTranslation} onChange={(event) => setShowTranslation(event.target.checked)} className="accent-orange-500" />
+              <input type="checkbox" checked={showTranslation} onChange={(event) => setShowTranslation(event.target.checked)} className="accent-brand-500" />
               {t("stories.translation")}
             </label>
           </div>
@@ -303,7 +303,7 @@ function StoryReader({ storyId }) {
             <p className="mb-3 text-xs font-bold text-slate-500">💡 {t("stories.tapHint")}</p>
             <ol className="space-y-3">
               {story.lines.map((line, index) => (
-                <li key={index} className={`rounded-2xl px-3 py-2 transition ${playing === index ? "bg-orange-100 dark:bg-orange-500/20" : ""}`}>
+                <li key={index} className={`rounded-2xl px-3 py-2 transition ${playing === index ? "bg-brand-100 dark:bg-brand-500/20" : ""}`}>
                   <div className="flex items-start gap-2">
                     <p className="flex-1 text-xl leading-9" lang="ko">
                       {line[0].split(" ").map((part, partIndex) => (
