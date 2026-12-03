@@ -8,6 +8,7 @@ import { DAILY_GOALS, selectCurrentStreak, selectLessonProgress, selectReviewCou
 import { dailyKey } from "../lib/study";
 import Icon from "../components/Icon";
 import Hangi from "../components/Hangi";
+import WelcomeIntro from "../components/WelcomeIntro";
 
 const SECTIONS = [
   { to: "/study", ko: "어휘", key: "vocab" },
@@ -166,9 +167,11 @@ function LearnerHome() {
   const upNext = plan.find((item) => !item.done);
   const allDone = !upNext;
   const days = weekDays(t("home.days").split(","));
+  const firstVisit = !progress.settings.introSeen && !(progress.xp > 0) && !Object.keys(progress.words || {}).length;
 
   return (
     <div className="mx-auto max-w-5xl space-y-5">
+      {firstVisit && <WelcomeIntro />}
       <div className="flex items-center gap-3">
         <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-lg font-black dark:border-slate-700 dark:bg-slate-800">
           {(profile?.first_name || "K").slice(0, 1).toUpperCase()}
