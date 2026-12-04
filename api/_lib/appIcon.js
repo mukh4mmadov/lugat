@@ -30,12 +30,12 @@ function icon(name) {
   return files.get(name);
 }
 
-export default async function handler(req, res) {
+export async function sendAppIcon(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.setHeader("Allow", "GET, HEAD");
     return res.status(405).end();
   }
-  const size = SIZES.has(String(req.query?.size)) ? String(req.query.size) : "192";
+  const size = SIZES.has(String(req.query?.icon)) ? String(req.query.icon) : "192";
   const name = `${(await newYearOn()) ? "newyear" : "k-talim"}-${size}.png`;
   try {
     const body = icon(name);

@@ -1,7 +1,10 @@
+import { sendAppIcon } from "./_lib/appIcon.js";
+
 let cache = { at: 0, value: null };
 const SOURCE = "https://cbu.uz/uz/arkhiv-kursov-valyut/json/KRW/";
 
 export default async function handler(req, res) {
+  if (req.query?.icon !== undefined) return sendAppIcon(req, res);
   if (req.method !== "GET") {
     res.setHeader("Allow", "GET");
     return res.status(405).json({ error: "Method not allowed" });

@@ -28,7 +28,7 @@
     "api/study-ai.js": {
       "maxDuration": 60
     },
-    "api/app-icon.js": {
+    "api/fx.js": {
       "includeFiles": "public/icons/*.png"
     }
   },
@@ -49,11 +49,11 @@
     },
     {
       "source": "/icon-192.png",
-      "destination": "/api/app-icon?size=192"
+      "destination": "/api/fx?icon=192"
     },
     {
       "source": "/icon-512.png",
-      "destination": "/api/app-icon?size=512"
+      "destination": "/api/fx?icon=512"
     },
     {
       "source": "/((?!assets/).*)",
