@@ -24,14 +24,25 @@ export function setSeason(next) {
   if (typeof document !== "undefined") {
     if (on) document.documentElement.dataset.season = NEW_YEAR;
     else delete document.documentElement.dataset.season;
+    syncIcons(on);
   }
   if (on === active) return;
   active = on;
   listeners.forEach((listener) => listener());
 }
 
+function syncIcons(on) {
+  document.querySelectorAll('link[rel="icon"]').forEach((link) => {
+    if (!link.dataset.base) link.dataset.base = link.getAttribute("href") || "";
+    link.setAttribute("href", on ? "/icons/newyear-192.png" : link.dataset.base);
+  });
+}
+
 active = cached();
-if (typeof document !== "undefined" && active) document.documentElement.dataset.season = NEW_YEAR;
+if (typeof document !== "undefined" && active) {
+  document.documentElement.dataset.season = NEW_YEAR;
+  syncIcons(true);
+}
 
 const subscribe = (listener) => {
   listeners.add(listener);

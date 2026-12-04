@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { getMasteryOverview } from "../lib/mastery";
+import { drawGarland, drawGreeting, drawHat, drawSnow } from "../lib/newYearCanvas";
+import { useSeason } from "../lib/season";
 
 const CARD_WIDTH = 1080;
 const CARD_HEIGHT = 1080;
-const SCALE = 2;
 
 const PALETTE = {
   bg: "#0f172a",
@@ -35,6 +36,7 @@ function drawRoundedRect(ctx, x, y, width, height, radius) {
 export default function ShareCardCanvas({ template, progress }) {
   const { t } = useTranslation();
   const canvasRef = useRef(null);
+  const festive = useSeason();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -46,7 +48,7 @@ export default function ShareCardCanvas({ template, progress }) {
     canvas.height = CARD_HEIGHT * dpr;
     canvas.style.width = `${CARD_WIDTH}px`;
     canvas.style.height = `${CARD_HEIGHT}px`;
-    ctx.scale(SCALE, SCALE);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     ctx.fillStyle = PALETTE.bg;
     ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
@@ -56,6 +58,10 @@ export default function ShareCardCanvas({ template, progress }) {
     gradient.addColorStop(1, "rgba(15, 23, 42, 0)");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
+    if (festive) {
+      drawSnow(ctx, CARD_WIDTH, CARD_HEIGHT);
+      drawGarland(ctx, CARD_WIDTH, 0, 14, 7);
+    }
 
     ctx.fillStyle = PALETTE.textPrimary;
     ctx.font = "bold 56px Inter, ui-sans-serif, system-ui, sans-serif";
@@ -65,6 +71,7 @@ export default function ShareCardCanvas({ template, progress }) {
     ctx.fillStyle = PALETTE.textSecondary;
     ctx.font = "28px Inter, ui-sans-serif, system-ui, sans-serif";
     ctx.fillText(t("share.tagline"), CARD_WIDTH / 2, 170);
+    if (festive) drawGreeting(ctx, CARD_WIDTH / 2, 250, "800 40px Inter, ui-sans-serif, system-ui, sans-serif", "center");
 
     let statValue = "";
     let statLabel = "";
@@ -109,7 +116,7 @@ export default function ShareCardCanvas({ template, progress }) {
 
     const iconSize = 80;
     const iconX = CARD_WIDTH / 2 - iconSize / 2;
-    const iconY = CARD_HEIGHT - 180;
+    const iconY = CARD_HEIGHT - 210;
     drawRoundedRect(ctx, iconX - 10, iconY - 10, iconSize + 20, iconSize + 20, 20);
     ctx.fillStyle = PALETTE.bgSecondary;
     ctx.fill();
@@ -120,8 +127,9 @@ export default function ShareCardCanvas({ template, progress }) {
     ctx.fillStyle = PALETTE.textPrimary;
     ctx.font = "bold 40px Inter, ui-sans-serif, system-ui, sans-serif";
     ctx.fillText("K", iconX + iconSize / 2, iconY + iconSize / 2 + 14);
+    if (festive) drawHat(ctx, iconX + iconSize / 2, iconY - 2, 96);
 
-  }, [template, progress, t]);
+  }, [template, progress, t, festive]);
 
   return <canvas ref={canvasRef} className="w-full rounded-2xl shadow-2xl" style={{ maxWidth: CARD_WIDTH, aspectRatio: "1/1" }} />;
 }

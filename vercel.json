@@ -27,6 +27,9 @@
     },
     "api/study-ai.js": {
       "maxDuration": 60
+    },
+    "api/app-icon.js": {
+      "includeFiles": "public/icons/*.png"
     }
   },
   "redirects": [
@@ -43,6 +46,14 @@
     {
       "source": "/manifest.webmanifest",
       "destination": "/manifest.webmanifest"
+    },
+    {
+      "source": "/icon-192.png",
+      "destination": "/api/app-icon?size=192"
+    },
+    {
+      "source": "/icon-512.png",
+      "destination": "/api/app-icon?size=512"
     },
     {
       "source": "/((?!assets/).*)",

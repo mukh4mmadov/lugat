@@ -213,7 +213,7 @@ const home = page({
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "WebSite", name: "K-TALIM", url: `${SITE}/`, inLanguage: ["uz", "en", "ru"], description: homeDescription },
-      { "@type": "Organization", name: "K-TALIM", url: `${SITE}/`, logo: `${SITE}/icon-512.png` },
+      { "@type": "Organization", name: "K-TALIM", url: `${SITE}/`, logo: `${SITE}/icons/k-talim-512.png` },
     ],
   },
 });

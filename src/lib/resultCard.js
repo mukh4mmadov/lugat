@@ -1,3 +1,6 @@
+import { drawGarland, drawGreeting, drawHat, drawSnow } from "./newYearCanvas";
+import { seasonActive } from "./season";
+
 const SIZE = 1080;
 const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
 export const SITE_URL = "https://www.ktalim.uz";
@@ -31,6 +34,11 @@ export function drawResultCard(card) {
   glow(ctx, 160, 120, 620, "rgba(56,189,248,0.40)");
   glow(ctx, 980, 160, 560, "rgba(168,85,247,0.40)");
   glow(ctx, 620, 1160, 640, "rgba(34,197,94,0.22)");
+  const festive = seasonActive();
+  if (festive) {
+    drawSnow(ctx, SIZE, SIZE);
+    drawGarland(ctx, SIZE, 0, 14, 7);
+  }
 
   const logo = ctx.createLinearGradient(80, 80, 176, 176);
   logo.addColorStop(0, "#38bdf8");
@@ -47,6 +55,10 @@ export function drawResultCard(card) {
   ctx.textAlign = "left";
   ctx.font = `900 52px ${FONT}`;
   ctx.fillText("K-TALIM", 202, 128);
+  if (festive) {
+    drawHat(ctx, 128, 92, 104);
+    drawGreeting(ctx, SIZE - 80, 128, `800 34px ${FONT}`);
+  }
 
   ctx.fillStyle = "#7dd3fc";
   ctx.font = `800 40px ${FONT}`;

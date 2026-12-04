@@ -40,11 +40,7 @@ export default function ShareModal({ isOpen, onClose, selectedTemplate, onSelect
     }
   };
 
-  const getCanvas = () => {
-    if (canvasRef.current) return canvasRef.current;
-    const existing = document.querySelector("canvas");
-    return existing;
-  };
+  const getCanvas = () => canvasRef.current?.querySelector("canvas") || null;
 
   const downloadCard = async () => {
     const canvas = getCanvas();
@@ -98,7 +94,7 @@ export default function ShareModal({ isOpen, onClose, selectedTemplate, onSelect
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={backdropConfig}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/40 backdrop-blur-sm p-4"
           onClick={handleBackdropClick}
         >
           <motion.div
@@ -106,7 +102,7 @@ export default function ShareModal({ isOpen, onClose, selectedTemplate, onSelect
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={modalConfig}
-            className="w-full max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95"
+            className="my-auto w-full max-w-lg rounded-3xl border border-slate-200 bg-white/95 p-6 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95"
           >
             <div className="mb-6 flex items-center justify-between">
               <h3 className="text-xl font-black text-slate-900 dark:text-white">{t("share.title")}</h3>
@@ -151,8 +147,8 @@ export default function ShareModal({ isOpen, onClose, selectedTemplate, onSelect
 
             {selectedTemplate && (
               <div className="space-y-4">
-                <div className="flex justify-center">
-                  <ShareCardCanvas ref={canvasRef} template={selectedTemplate} progress={progress} />
+                <div ref={canvasRef} className="flex justify-center">
+                  <ShareCardCanvas template={selectedTemplate} progress={progress} />
                 </div>
 
                 <div className="flex gap-3">
