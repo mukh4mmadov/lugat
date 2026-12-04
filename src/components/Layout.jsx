@@ -358,7 +358,7 @@ export default function Layout() {
                   <motion.span
                     animate={{ rotate: moreMenuOpen ? 180 : 0 }}
                     transition={{ duration: 0.2 }}
-                    className="text-slate-400"
+                    className="text-slate-500 dark:text-slate-400"
                   >
                     ▼
                   </motion.span>
@@ -379,7 +379,7 @@ export default function Layout() {
                           ...navGroups,
                         ].map((group) => (
                           <div key={group.key}>
-                            <p className="px-3 pb-1.5 text-[11px] font-black uppercase tracking-wider text-slate-400">{t(`nav.group.${group.key}`)}</p>
+                            <p className="px-3 pb-1.5 text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">{t(`nav.group.${group.key}`)}</p>
                             <div className="space-y-0.5">
                               {group.items.map(([to, label, icon, count]) => (
                                 <NavLink
@@ -438,7 +438,7 @@ export default function Layout() {
                     <motion.span
                       animate={{ rotate: userMenuOpen ? 180 : 0 }}
                       transition={{ duration: 0.2 }}
-                      className="text-slate-400"
+                      className="text-slate-500 dark:text-slate-400"
                     >
                       ▼
                     </motion.span>
@@ -597,7 +597,7 @@ export default function Layout() {
                     ...navGroups,
                   ].map((group) => (
                     <div key={group.key}>
-                      <p className="px-1 pb-1.5 text-[11px] font-black uppercase tracking-wider text-slate-400">{t(`nav.group.${group.key}`)}</p>
+                      <p className="px-1 pb-1.5 text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">{t(`nav.group.${group.key}`)}</p>
                       <div className="grid grid-cols-2 gap-2">
                         {group.items.map(([to, label, icon, count]) => (
                           <NavLink

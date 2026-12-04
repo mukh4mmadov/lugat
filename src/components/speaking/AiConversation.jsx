@@ -55,7 +55,7 @@ function LearnerBubble({ message, premium }) {
           {message.corrections.map((item, index) => (
             <div key={index}>
               <p lang="ko">
-                <span className="text-rose-600 line-through dark:text-rose-300">{item.wrong}</span>
+                <span className="text-rose-700 line-through dark:text-rose-300">{item.wrong}</span>
                 {" → "}
                 <span className="font-bold text-emerald-700 dark:text-emerald-300">{item.right}</span>
               </p>
@@ -96,7 +96,7 @@ function Summary({ session, onClose }) {
           <ul className="mt-2 space-y-2 text-sm">
             {corrections.map((item, index) => (
               <li key={index}>
-                <span lang="ko" className="text-rose-600 line-through dark:text-rose-300">{item.wrong}</span> → <span lang="ko" className="font-bold text-emerald-700 dark:text-emerald-300">{item.right}</span>
+                <span lang="ko" className="text-rose-700 line-through dark:text-rose-300">{item.wrong}</span> → <span lang="ko" className="font-bold text-emerald-700 dark:text-emerald-300">{item.right}</span>
                 {item.note && <p className="text-slate-600 dark:text-slate-300">{item.note}</p>}
               </li>
             ))}

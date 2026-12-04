@@ -73,7 +73,7 @@ export default function AnkiSettingsPanel({ onClose }) {
         <div role="dialog" aria-modal="true" aria-label={t("anki.settings.title")} onClick={(event) => event.stopPropagation()} className="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl bg-white text-slate-900 shadow-2xl dark:bg-slate-950 dark:text-white sm:rounded-3xl">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-white/10">
             <h2 className="text-lg font-black">{t("anki.settings.title")}</h2>
-            <button type="button" onClick={onClose} aria-label={t("common.close")} className="rounded-lg px-2 py-1 text-xl text-slate-400">✕</button>
+            <button type="button" onClick={onClose} aria-label={t("common.close")} className="rounded-lg px-2 py-1 text-xl text-slate-500 dark:text-slate-400">✕</button>
           </div>
           <div className="space-y-4 overflow-y-auto px-5 py-4">
             <p className="text-xs text-slate-500 dark:text-slate-400">{t("anki.settings.intro")}</p>

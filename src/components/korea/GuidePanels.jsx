@@ -280,7 +280,7 @@ export function MyPathPanel({ onOpenTab }) {
             <li key={doc.id}>
               <label className="flex items-center gap-3 rounded-xl px-2 py-1.5 text-sm hover:bg-slate-50 dark:hover:bg-white/5">
                 <input type="checkbox" checked={Boolean(plan.checklist[doc.id])} onChange={(event) => save({ ...plan, checklist: { ...plan.checklist, [doc.id]: event.target.checked } })} className="h-4 w-4 accent-emerald-600" />
-                <span className={plan.checklist[doc.id] ? "text-slate-400 line-through" : ""}>{tr(doc.label, i18n.language)}</span>
+                <span className={plan.checklist[doc.id] ? "text-slate-500 dark:text-slate-400 line-through" : ""}>{tr(doc.label, i18n.language)}</span>
               </label>
             </li>
           ))}

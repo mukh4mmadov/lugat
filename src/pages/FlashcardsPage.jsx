@@ -261,7 +261,7 @@ function Reviewer({ scope, onSettings }) {
                 )}
                 {options.showRomanization && word.romanization && <p className="mt-2 text-base font-semibold text-slate-500 dark:text-slate-400">[{word.romanization}]</p>}
                 {(word.pos || word.hanja) && (
-                  <p className="mt-1 text-xs font-bold text-slate-400">{[word.pos && t(`pos.${word.pos}`, { defaultValue: word.pos }), word.hanja].filter(Boolean).join(" · ")}</p>
+                  <p className="mt-1 text-xs font-bold text-slate-500 dark:text-slate-400">{[word.pos && t(`pos.${word.pos}`, { defaultValue: word.pos }), word.hanja].filter(Boolean).join(" · ")}</p>
                 )}
                 {options.showExample && example?.ko && (
                   <div className="mx-auto mt-3 max-w-xl rounded-2xl bg-slate-100 p-3 text-left dark:bg-white/5">
@@ -271,9 +271,9 @@ function Reviewer({ scope, onSettings }) {
                 )}
                 <WordNote key={wordKeyOf(current.id)} wordKey={wordKeyOf(current.id)} />
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-xs font-bold">
-                  <button type="button" onClick={() => dispatch(toggleFavorite(wordKeyOf(current.id)))} className={favorite ? "text-amber-500" : "text-slate-400"}>{favorite ? "★" : "☆"} {t("anki.favorite")}</button>
-                  <button type="button" onClick={() => dispatch(toggleManualDifficult(wordKeyOf(current.id)))} className={difficult ? "text-rose-500" : "text-slate-400"}>⚑ {t("anki.markDifficult")}</button>
-                  <button type="button" onClick={() => dispatch(toggleSuspended(wordKeyOf(current.id)))} className="text-slate-400">⏸ {t("anki.suspend")}</button>
+                  <button type="button" onClick={() => dispatch(toggleFavorite(wordKeyOf(current.id)))} className={favorite ? "text-amber-500" : "text-slate-500 dark:text-slate-400"}>{favorite ? "★" : "☆"} {t("anki.favorite")}</button>
+                  <button type="button" onClick={() => dispatch(toggleManualDifficult(wordKeyOf(current.id)))} className={difficult ? "text-rose-500" : "text-slate-500 dark:text-slate-400"}>⚑ {t("anki.markDifficult")}</button>
+                  <button type="button" onClick={() => dispatch(toggleSuspended(wordKeyOf(current.id)))} className="text-slate-500 dark:text-slate-400">⏸ {t("anki.suspend")}</button>
                   <ReportWordLink word={word} />
                 </div>
               </motion.div>
@@ -298,7 +298,7 @@ function Reviewer({ scope, onSettings }) {
             {t("anki.showAnswer")}
           </button>
         )}
-        <p className="mt-2 hidden text-center text-[11px] text-slate-400 md:block">{t("anki.keysHint")}</p>
+        <p className="mt-2 hidden text-center text-[11px] text-slate-500 dark:text-slate-400 md:block">{t("anki.keysHint")}</p>
       </div>
     </>
   );

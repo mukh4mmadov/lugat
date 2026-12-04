@@ -163,7 +163,7 @@ export default function LanguageSelector({ className = "" }) {
           animate={{ rotate: isOpen ? 180 : 0 }}
           aria-hidden="true"
           transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-          className="text-slate-400"
+          className="text-slate-500 dark:text-slate-400"
         >
           ▼
         </motion.span>

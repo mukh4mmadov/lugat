@@ -121,7 +121,7 @@ function WordPopover({ token, onClose }) {
             <p className="mt-1 text-sm text-slate-500">{t("stories.notInDictionary")}</p>
           )}
         </div>
-        <button type="button" onClick={onClose} aria-label={t("common.close")} className="text-xl text-slate-400">×</button>
+        <button type="button" onClick={onClose} aria-label={t("common.close")} className="text-xl text-slate-500 dark:text-slate-400">×</button>
       </div>
       <div className="mt-3 flex gap-2">
         <button type="button" onClick={() => speakKorean(word?.korean || token, rate)} className="rounded-xl bg-slate-100 px-3 py-2 text-sm font-black dark:bg-white/10">🔊 {t("stories.listen")}</button>
@@ -246,7 +246,7 @@ function StoryReader({ storyId }) {
     <div className="mx-auto max-w-3xl space-y-5">
       <div className="flex flex-wrap items-center gap-2 px-1 text-sm font-bold">
         <Link to="/stories" className="text-brand-600 dark:text-brand-300">📖 {t("stories.title")}</Link>
-        <span className="text-slate-400">/</span>
+        <span className="text-slate-500 dark:text-slate-400">/</span>
         <Link to={`/topic/${story.lesson}/stories`} className="text-brand-600 dark:text-brand-300">{t("card.lesson", { lesson: story.lesson })}</Link>
       </div>
 
@@ -317,7 +317,7 @@ function StoryReader({ storyId }) {
                   {showTranslation || opened[index] ? (
                     <p className="text-sm text-slate-600 dark:text-slate-300">{lineText(line, language)}</p>
                   ) : (
-                    <button type="button" onClick={() => setOpened({ ...opened, [index]: true })} className="text-xs font-bold text-slate-400 underline">{t("stories.showLine")}</button>
+                    <button type="button" onClick={() => setOpened({ ...opened, [index]: true })} className="text-xs font-bold text-slate-500 underline dark:text-slate-400">{t("stories.showLine")}</button>
                   )}
                 </li>
               ))}

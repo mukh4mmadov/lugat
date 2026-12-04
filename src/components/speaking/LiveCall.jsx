@@ -377,7 +377,7 @@ export default function LiveCall({ level, want, topic: myTopic, status, onClose,
         <span className="text-5xl">{partner?.gender === "female" ? "👩" : "👨"}</span>
         <h2 className="mt-2 text-xl font-black">{partner?.name || "…"}</h2>
         <p className="text-sm text-slate-500">{partner && `${LEVEL_ICONS[partner.level] || ""} ${t(`speaking.level.${partner.level}`)}`}</p>
-        <p className={`mt-3 text-3xl font-black tabular-nums ${phase === "live" ? "" : "text-slate-400"}`}>{phase === "live" ? clock(elapsed) : t("live.connecting")}</p>
+        <p className={`mt-3 text-3xl font-black tabular-nums ${phase === "live" ? "" : "text-slate-500 dark:text-slate-400"}`}>{phase === "live" ? clock(elapsed) : t("live.connecting")}</p>
         {phase === "live" && quality?.roundTrip !== undefined && quality?.roundTrip !== null && (
           <p className="mt-1 text-xs font-bold text-slate-500">
             {quality.type === "relay" ? t("live.viaServer") : t("live.direct")}

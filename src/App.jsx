@@ -11,6 +11,7 @@ import PageLoader from "./components/PageLoader";
 import PageTitle from "./components/PageTitle";
 import { isChunkError, reloadForNewVersion } from "./lib/errorReport";
 import RequireAccount from "./components/RequireAccount";
+import StandaloneShell from "./components/StandaloneShell";
 import i18n from "./lib/i18n";
 
 const page = (load, name = "default") =>
@@ -265,28 +266,30 @@ export default function App() {
             </Route>
             <Route path="*" element={<NotFoundPage />} />
           </Route>
-          <Route path="complete-profile" element={<CompleteProfilePage />} />
-          <Route
-            path="register"
-            element={
-              <RedirectIfAuthed>
-                <RegisterPage />
-              </RedirectIfAuthed>
-            }
-          />
-          <Route
-            path="login"
-            element={
-              <RedirectIfAuthed>
-                <LoginPage />
-              </RedirectIfAuthed>
-            }
-          />
-          <Route path="forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="reset-password" element={<ResetPasswordPage />} />
-          <Route path="auth/callback" element={<AuthCallbackPage />} />
-          <Route path="privacy" element={<PrivacyPolicyPage />} />
-          <Route path="terms" element={<TermsOfServicePage />} />
+          <Route element={<StandaloneShell />}>
+            <Route path="complete-profile" element={<CompleteProfilePage />} />
+            <Route
+              path="register"
+              element={
+                <RedirectIfAuthed>
+                  <RegisterPage />
+                </RedirectIfAuthed>
+              }
+            />
+            <Route
+              path="login"
+              element={
+                <RedirectIfAuthed>
+                  <LoginPage />
+                </RedirectIfAuthed>
+              }
+            />
+            <Route path="forgot-password" element={<ForgotPasswordPage />} />
+            <Route path="reset-password" element={<ResetPasswordPage />} />
+            <Route path="auth/callback" element={<AuthCallbackPage />} />
+            <Route path="privacy" element={<PrivacyPolicyPage />} />
+            <Route path="terms" element={<TermsOfServicePage />} />
+          </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         </ErrorBoundary>

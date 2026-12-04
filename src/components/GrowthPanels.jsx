@@ -132,7 +132,7 @@ export function PushToggle() {
 
   if (!state) return null;
   if (!state.supported || !state.configured) {
-    return <p className="text-xs text-slate-500">{t(state.supported ? "push.notReady" : "push.unsupported")}</p>;
+    return <p className="text-xs text-slate-600 dark:text-slate-400">{t(state.supported ? "push.notReady" : "push.unsupported")}</p>;
   }
 
   async function toggle() {

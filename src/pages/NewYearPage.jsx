@@ -92,7 +92,7 @@ export default function NewYearPage() {
           <p className="text-sm font-black uppercase tracking-widest text-gold-400">{upcomingYear()} · 새해</p>
           <h1 className="mt-2 text-3xl font-black md:text-4xl">{c.title}</h1>
           <p className="mt-3 text-slate-300">{c.lead}</p>
-          <div className="mt-5" role="progressbar" aria-valuemin={0} aria-valuemax={ny.total} aria-valuenow={ny.learned}>
+          <div className="mt-5" role="progressbar" aria-label={c.learned} aria-valuemin={0} aria-valuemax={ny.total} aria-valuenow={ny.learned}>
             <div className="h-3 overflow-hidden rounded-full bg-white/10">
               <div className="h-full rounded-full bg-gold-400 transition-all" style={{ width: `${(ny.learned / ny.total) * 100}%` }} />
             </div>
@@ -115,7 +115,7 @@ export default function NewYearPage() {
       )}
 
       <section className={`${card} p-5 md:p-6`}>
-        <p className="text-sm font-bold text-gold-600 dark:text-gold-400">{c.phrase}</p>
+        <p className="text-sm font-bold text-gold-700 dark:text-gold-400">{c.phrase}</p>
         <div className="mt-2 flex items-start justify-between gap-3">
           <div>
             <p className="text-2xl font-black md:text-3xl">{NEW_YEAR_PHRASE.ko}</p>
@@ -151,9 +151,9 @@ export default function NewYearPage() {
                         <span className="mt-2 block">
                           <span className="block text-sm text-slate-500 dark:text-slate-400">{word.rom}</span>
                           {open ? (
-                            <span className="block text-lg font-bold text-gold-600 dark:text-gold-400">{word[lang]}</span>
+                            <span className="block text-lg font-bold text-gold-700 dark:text-gold-400">{word[lang]}</span>
                           ) : (
-                            <span aria-hidden="true" className="block text-lg font-bold text-slate-400 dark:text-slate-500">· · ·</span>
+                            <span aria-hidden="true" className="block text-lg font-bold text-slate-500 dark:text-slate-400">· · ·</span>
                           )}
                         </span>
                       </button>

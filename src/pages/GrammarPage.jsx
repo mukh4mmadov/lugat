@@ -85,7 +85,7 @@ export function GrammarCatalogPage() {
           <GlassCard className="!p-5">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <h2 className="text-xl font-black">{tr(item.text.title, language)}</h2>
-              <span className="text-sm font-black text-emerald-600 dark:text-emerald-300">{item.done} / {item.points.length}</span>
+              <span className="text-sm font-black text-emerald-700 dark:text-emerald-300">{item.done} / {item.points.length}</span>
             </div>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{tr(item.text.intro, language)}</p>
             <ProgressBar done={item.done} total={item.points.length} />
@@ -317,7 +317,7 @@ function GrammarPoint({ pointId }) {
     <div className="mx-auto max-w-3xl space-y-5">
       <div className="flex flex-wrap items-center gap-2 px-1 text-sm font-bold">
         <Link to="/grammar" className="text-brand-600 dark:text-brand-300">{t("grammar.title")}</Link>
-        <span className="text-slate-400">/</span>
+        <span className="text-slate-500 dark:text-slate-400">/</span>
         {topik ? (
           <Link to={`/grammar#${point.level}`} className="text-brand-600 dark:text-brand-300">{point.level === "topik2" ? "TOPIK II" : "TOPIK I"}</Link>
         ) : (
@@ -358,7 +358,7 @@ function GrammarPoint({ pointId }) {
             <p className="font-black text-rose-700 dark:text-rose-200">⚠️ {t("grammar.mistakes")}</p>
             {point.mistakes.map(([wrong, right, note]) => (
               <p key={wrong} className="mt-2">
-                <span className="text-rose-600 line-through dark:text-rose-300" lang="ko">{wrong}</span> → <span className="font-bold text-emerald-700 dark:text-emerald-300" lang="ko">{right}</span>
+                <span className="text-rose-700 line-through dark:text-rose-300" lang="ko">{wrong}</span> → <span className="font-bold text-emerald-700 dark:text-emerald-300" lang="ko">{right}</span>
                 <span className="block text-slate-600 dark:text-slate-300">{tr(note, language)}</span>
               </p>
             ))}

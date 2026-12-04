@@ -506,9 +506,9 @@ export function SettingsPage() {
           </section>
         )}
         <section className="rounded-3xl bg-slate-950/5 p-5 dark:bg-white/10">
-          <h3 className="text-xl font-black">
+          <h2 className="text-xl font-black">
             {t("settings.accountTitle", { defaultValue: "Account" })}
-          </h3>
+          </h2>
           {user ? (
             <>
               <form
@@ -613,7 +613,7 @@ export function SettingsPage() {
           )}
         </section>
         <div className="rounded-3xl bg-slate-950/5 p-5 dark:bg-white/10">
-          <h3 className="text-xl font-black">{t("settings.pronunciation")}</h3>
+          <h2 className="text-xl font-black">{t("settings.pronunciation")}</h2>
           <p className="mt-2 text-slate-600 dark:text-slate-300">
             {t("settings.pronunciationText")}
           </p>
@@ -622,7 +622,7 @@ export function SettingsPage() {
           </Link>
         </div>
         <div className="rounded-3xl bg-slate-950/5 p-5 dark:bg-white/10">
-          <h3 className="text-xl font-black">{t("settings.audioSection")}</h3>
+          <h2 className="text-xl font-black">{t("settings.audioSection")}</h2>
           <div className="mt-4 space-y-4">
             <VoiceCheck rate={progress.settings.speechRate} />
             <div>
@@ -689,9 +689,9 @@ export function SettingsPage() {
         </div>
         {!user && (
         <div className="rounded-3xl bg-rose-50 p-5 dark:bg-rose-500/10">
-          <h3 className="text-xl font-black text-rose-700 dark:text-rose-200">
+          <h2 className="text-xl font-black text-rose-700 dark:text-rose-200">
             {t("settings.resetProgress")}
-          </h3>
+          </h2>
           <p className="mt-2 text-slate-600 dark:text-slate-300">
             {t("settings.resetProgressText")}
           </p>
@@ -763,7 +763,7 @@ function DeletionRequest({ userId }) {
 
   return (
     <div className="mt-6 rounded-2xl border border-rose-200 p-4 dark:border-rose-500/30">
-      <h4 className="font-black text-rose-700 dark:text-rose-200">{t("settings.deletion.title")}</h4>
+      <h3 className="font-black text-rose-700 dark:text-rose-200">{t("settings.deletion.title")}</h3>
       <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("settings.deletion.text")}</p>
       {open && (
         <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm font-bold text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">

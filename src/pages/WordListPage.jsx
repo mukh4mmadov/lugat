@@ -110,8 +110,8 @@ export default function WordListPage() {
                   <div className="flex items-center gap-2">
                     <button type="button" onClick={() => speakKorean(word.korean, progress.settings.speechRate)} className="rounded-lg bg-brand-500/10 px-2 py-1 text-brand-600 dark:text-brand-300">🔊</button>
                     {word.romanization && <span className="font-semibold text-slate-500">[{word.romanization}]</span>}
-                    {word.pos && <span className="text-xs font-bold text-slate-400">{t(`pos.${word.pos}`, { defaultValue: word.pos })}</span>}
-                    {word.hanja && <span className="text-xs font-bold text-slate-400">{word.hanja}</span>}
+                    {word.pos && <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{t(`pos.${word.pos}`, { defaultValue: word.pos })}</span>}
+                    {word.hanja && <span className="text-xs font-bold text-slate-500 dark:text-slate-400">{word.hanja}</span>}
                   </div>
                   {word.example?.ko && (
                     <div>

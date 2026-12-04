@@ -109,9 +109,9 @@ export default function CoursesPage() {
                     />
                   </div>
                 </div>
-                <h3 className="mt-4 text-lg font-black">
+                <h2 className="mt-4 text-lg font-black">
                   {deckName(lesson, t)}
-                </h3>
+                </h2>
                 <p className="mt-1.5 min-h-10 text-xs text-slate-600 dark:text-slate-300">
                   {t("card.lesson", { lesson: lesson.lesson })}
                 </p>
@@ -187,9 +187,9 @@ export default function CoursesPage() {
                         {t("home.wordCount", { count: wordCount })}
                       </WordBadge>
                     </div>
-                    <h3 className="text-xl font-black text-slate-900 dark:text-white">
+                    <h2 className="text-xl font-black text-slate-900 dark:text-white">
                       {courseLabel}
-                    </h3>
+                    </h2>
                     <p className="text-sm text-slate-600 dark:text-slate-300">
                       {t("home.lessonCount", { count: course.lessons.length })}
                     </p>

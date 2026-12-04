@@ -70,7 +70,7 @@ export default function PWAUpdate() {
             >
               {refreshing ? t("pwa.refreshing") : t("pwa.updateNow")}
             </button>
-            <button type="button" onClick={() => setShowUpdate(false)} aria-label={t("common.close")} className="rounded-lg px-2 py-1 text-slate-400">✕</button>
+            <button type="button" onClick={() => setShowUpdate(false)} aria-label={t("common.close")} className="rounded-lg px-2 py-1 text-slate-500 dark:text-slate-400">✕</button>
           </div>
         </motion.div>
       )}

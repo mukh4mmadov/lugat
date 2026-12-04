@@ -104,7 +104,7 @@ export default function LeaderboardPage() {
             ))}
           </ol>
         )}
-        {data && <p className="mt-2 px-3 text-right text-[11px] font-semibold text-slate-400">{t("admin.updated", { time: timeAgo(data.generatedAt, i18n.language) })}</p>}
+        {data && <p className="mt-2 px-3 text-right text-[11px] font-semibold text-slate-500 dark:text-slate-400">{t("admin.updated", { time: timeAgo(data.generatedAt, i18n.language) })}</p>}
       </GlassCard>}
 
       {user ? (

@@ -166,10 +166,10 @@ export default function AchievementsPage() {
             return (
               <li
                 key={badge.id}
-                className={`rounded-2xl border p-3 text-center ${at ? "border-amber-200 bg-amber-50 dark:border-amber-400/20 dark:bg-amber-500/10" : "border-slate-200 bg-slate-50 opacity-70 dark:border-white/10 dark:bg-white/5"}`}
+                className={`rounded-2xl border p-3 text-center ${at ? "border-amber-200 bg-amber-50 dark:border-amber-400/20 dark:bg-amber-500/10" : "border-slate-200 bg-slate-50 dark:border-white/10 dark:bg-white/5"}`}
               >
-                <p className={`text-3xl ${at ? "" : "grayscale"}`} aria-hidden="true">{at ? badge.icon : "🔒"}</p>
-                <p className="mt-1 text-sm font-black leading-tight">{t(`badge.${badge.id}`)}</p>
+                <p className={`text-3xl ${at ? "" : "opacity-60 grayscale"}`} aria-hidden="true">{at ? badge.icon : "🔒"}</p>
+                <p className={`mt-1 text-sm font-black leading-tight ${at ? "" : "text-slate-600 dark:text-slate-300"}`}>{t(`badge.${badge.id}`)}</p>
                 <p className="mt-1 text-[11px] leading-4 text-slate-500">{at ? formatDate(at, i18n.language) : t(`badgeHint.${badge.id}`)}</p>
               </li>
             );

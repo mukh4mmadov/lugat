@@ -240,7 +240,7 @@ function LearnerHome() {
                     ) : current ? (
                       <span className="shrink-0 text-xs font-black text-brand-600 dark:text-brand-400">{t("home.plan.up")}</span>
                     ) : (
-                      <Icon name="chevronRight" className="h-5 w-5 shrink-0 text-slate-400" />
+                      <Icon name="chevronRight" className="h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400" />
                     )}
                   </Link>
                 </li>
@@ -286,7 +286,7 @@ function LearnerHome() {
             <p className="text-sm font-bold">{t("home.goal.title")}</p>
             <p className="mt-2 text-3xl font-black tabular-nums">
               {doneToday}
-              <span className="text-lg text-slate-400">/{goal}</span>
+              <span className="text-lg text-slate-500 dark:text-slate-400">/{goal}</span>
             </p>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
               <div className={`h-full rounded-full transition-all ${doneToday >= goal ? "bg-emerald-500" : "bg-brand-500"}`} style={{ width: `${Math.min(100, (doneToday / goal) * 100)}%` }} />

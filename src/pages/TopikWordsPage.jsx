@@ -96,7 +96,7 @@ export default function TopikWordsPage() {
               </button>
               <span className="min-w-0 flex-1">
                 <span className="text-lg font-black">{word.korean}</span>
-                <span className="ml-2 text-xs font-semibold text-slate-400">{word.romanization}</span>
+                <span className="ml-2 text-xs font-semibold text-slate-500 dark:text-slate-400">{word.romanization}</span>
                 <span className="block truncate text-sm text-slate-600 dark:text-slate-300">{word[language] || word.uz}</span>
               </span>
             </li>
@@ -135,7 +135,7 @@ export default function TopikWordsPage() {
                 <span className="min-w-0 flex-1">
                   <span className="font-black">{word.korean}</span>
                   <span className="ml-2 text-sm text-slate-600 dark:text-slate-300">{meaning(word)}</span>
-                  {word.example && <span className="block truncate text-xs text-slate-400" title={exampleTranslation(word.example)}>{word.example.ko}</span>}
+                  {word.example && <span className="block truncate text-xs text-slate-500 dark:text-slate-400" title={exampleTranslation(word.example)}>{word.example.ko}</span>}
                 </span>
                 <span className="shrink-0 rounded-full bg-blue-100 px-2 py-0.5 text-xs font-black text-blue-700 dark:bg-blue-500/20 dark:text-blue-200">×{count}</span>
                 <Link to={`/topic/${word.lesson}/study`} className="hidden shrink-0 text-xs font-bold text-brand-600 dark:text-brand-300 sm:inline">

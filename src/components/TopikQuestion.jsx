@@ -111,7 +111,7 @@ export function PaperCrop({ url, box, label, className = "", zoomable = false })
         )}
       </div>
       {zoomable && status === "ready" && (
-        <button type="button" onClick={openZoom} className="mx-auto mt-1 block text-[11px] font-bold text-slate-400 md:hidden">
+        <button type="button" onClick={openZoom} className="mx-auto mt-1 block text-[11px] font-bold text-slate-500 dark:text-slate-400 md:hidden">
           🔍 {t("topik.tapToZoom")}
         </button>
       )}

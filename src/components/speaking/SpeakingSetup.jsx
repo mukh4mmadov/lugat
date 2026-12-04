@@ -35,7 +35,7 @@ export default function SpeakingSetup({ userId, initial = {}, suggestedLevel, on
   return (
     <form onSubmit={save} className="space-y-5">
       <div>
-        <h2 className="text-xl font-black">{t("speaking.setup.title")}</h2>
+        <h1 className="text-xl font-black">{t("speaking.setup.title")}</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("speaking.setup.text")}</p>
       </div>
       <fieldset>

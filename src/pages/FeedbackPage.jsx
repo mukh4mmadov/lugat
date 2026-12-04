@@ -133,7 +133,7 @@ function NewReportForm({ onCreated }) {
 
       <div className="space-y-2">
         <label htmlFor="feedback-subject" className="block text-sm font-black">
-          2. {t("feedback.subject")} <span className="font-semibold text-slate-400">({t("feedback.optional")})</span>
+          2. {t("feedback.subject")} <span className="font-semibold text-slate-500 dark:text-slate-400">({t("feedback.optional")})</span>
         </label>
         <input
           id="feedback-subject"
@@ -342,7 +342,7 @@ function StatusTracker({ status }) {
           >
             {index < current || (index === 2 && current === 2) ? "✓" : index + 1}
           </span>
-          <span className={index <= current ? "" : "text-slate-400"}>
+          <span className={index <= current ? "" : "text-slate-500 dark:text-slate-400"}>
             {index === 2 && status === "closed" ? t("feedback.status.closed") : t(`feedback.track.${step}`)}
           </span>
           {index < 2 && <span className={`mx-1 h-0.5 flex-1 rounded ${index < current ? "bg-brand-600" : "bg-slate-200 dark:bg-white/10"}`} />}
@@ -589,7 +589,7 @@ function TicketView({ ticketId }) {
                 ✓ {t("feedback.markSolved")}
               </button>
             )}
-            <span className="ml-auto hidden text-[11px] font-semibold text-slate-400 sm:inline">Ctrl + Enter</span>
+            <span className="ml-auto hidden text-[11px] font-semibold text-slate-500 dark:text-slate-400 sm:inline">Ctrl + Enter</span>
           </div>
         </form>
       </GlassCard>

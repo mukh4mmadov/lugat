@@ -127,7 +127,7 @@ export default function UserBell() {
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-black">{title}</span>
                       {text && <span className="mt-0.5 block text-sm text-slate-600 dark:text-slate-300">{text}</span>}
-                      <span className="mt-1 block text-[11px] font-bold text-slate-400">
+                      <span className="mt-1 block text-[11px] font-bold text-slate-500 dark:text-slate-400">
                         {item.created_at ? timeAgo(item.created_at, i18n.language) : t("notif.now")}
                         {item.link && ` · ${t("notif.open")} →`}
                       </span>

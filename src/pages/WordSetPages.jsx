@@ -135,7 +135,7 @@ function Stage({ stage, open }) {
         </span>
         <span className="flex shrink-0 items-center gap-2">
           <DueBadge count={due} />
-          <span aria-hidden="true" className="text-slate-400 transition group-open/stage:rotate-180">▾</span>
+          <span aria-hidden="true" className="text-slate-500 dark:text-slate-400 transition group-open/stage:rotate-180">▾</span>
         </span>
       </summary>
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -164,7 +164,7 @@ function Level({ level, rows, open, onToggle }) {
         </span>
         <span className="flex shrink-0 flex-col items-end gap-1">
           <DueBadge count={due} />
-          <span aria-hidden="true" className="text-slate-400 transition group-open/level:rotate-180">▾</span>
+          <span aria-hidden="true" className="text-slate-500 dark:text-slate-400 transition group-open/level:rotate-180">▾</span>
         </span>
       </summary>
       {open && (
@@ -235,7 +235,7 @@ export function ReviewHub() {
   return (
     <div className="space-y-4">
       <GlassCard className="p-5 md:p-7">
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-rose-500 dark:text-rose-300">복습 · {t("nav.review")}</p>
+        <p className="text-xs font-black uppercase tracking-[0.2em] text-rose-600 dark:text-rose-300">복습 · {t("nav.review")}</p>
         <h1 className="mt-1 text-2xl font-black md:text-4xl">{total ? t("sets.reviewTitle", { count: total }) : t("sets.allCaughtUp")}</h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-300">{total ? t("sets.reviewText") : t("sets.allCaughtUpText")}</p>
         <TodayStrip />
@@ -320,7 +320,7 @@ function SetHome({ set }) {
           <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/15"><Icon name="bookOpen" className="h-6 w-6" /></span>
           <span className="min-w-0 flex-1">
             <span className="block text-lg font-black">{t("sets.study")}</span>
-            <span className="block text-sm opacity-90">{t("sets.studyText", { count: stats.fresh })}</span>
+            <span className="block text-sm">{t("sets.studyText", { count: stats.fresh })}</span>
           </span>
           <Icon name="chevronRight" className="h-5 w-5 shrink-0 opacity-80" />
         </Link>

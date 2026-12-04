@@ -136,7 +136,7 @@ export default function PremiumPage() {
         )}
       </section>
 
-      <section aria-label={t("premium.plansLabel")} role="radiogroup" className="grid gap-2.5 md:grid-cols-3 md:gap-3">
+      <div aria-label={t("premium.plansLabel")} role="radiogroup" className="grid gap-2.5 md:grid-cols-3 md:gap-3">
         {PREMIUM_PLANS.map((item) => {
           const monthly = Math.round(item.price / item.months / 100) * 100;
           const saving = Math.round((1 - monthly / PREMIUM_PLANS[0].price) * 100);
@@ -164,7 +164,7 @@ export default function PremiumPage() {
                 <span className="block text-sm font-bold text-slate-700 dark:text-slate-200">{t(`premium.plan.${item.id}`)}</span>
                 <span className="block text-xs text-slate-500 dark:text-slate-400">
                   {item.months > 1 ? t("premium.perMonth", { price: formatPrice(monthly) }) : t("premium.billedMonthly")}
-                  {saving > 0 && <span className="ml-1.5 font-black text-emerald-600 dark:text-emerald-400">−{saving}%</span>}
+                  {saving > 0 && <span className="ml-1.5 font-black text-emerald-700 dark:text-emerald-400">−{saving}%</span>}
                 </span>
               </span>
               <span className="shrink-0 text-lg font-black tabular-nums md:mt-3 md:block md:text-3xl">
@@ -173,7 +173,7 @@ export default function PremiumPage() {
             </button>
           );
         })}
-      </section>
+      </div>
 
       {user ? (
         <div className="space-y-3">
