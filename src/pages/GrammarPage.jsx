@@ -15,6 +15,9 @@ import { getDeviceId } from "../lib/deviceId";
 import { speakKorean } from "../lib/speech";
 import { supabase } from "../lib/supabase";
 import { completeGrammar } from "../store";
+import GrammarVideo from "../components/GrammarVideo";
+import Icon from "../components/Icon";
+import { grammarVideo } from "../data/grammarVideos";
 
 const PASS_PERCENT = 70;
 
@@ -23,20 +26,22 @@ function usePointDone(id) {
 }
 
 function PointCard({ point }) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const done = usePointDone(point.id);
+  const video = Boolean(grammarVideo(point.id));
   return (
     <Link
       to={`/grammar/${point.id}`}
       className={`flex min-w-0 items-center gap-3 rounded-2xl border p-3 transition hover:-translate-y-0.5 ${done ? "border-emerald-200 bg-emerald-50 dark:border-emerald-400/20 dark:bg-emerald-500/10" : "border-slate-200 bg-white/80 dark:border-white/10 dark:bg-white/5"}`}
     >
-      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-black ${done ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300"}`}>
-        {done ? "✓" : "📐"}
+      <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-black ${done ? "bg-emerald-500 text-white" : video ? "bg-brand-500 text-white" : "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300"}`}>
+        {done ? <Icon name="check" strokeWidth={3} className="h-5 w-5" /> : video ? <Icon name="play" filled className="h-4 w-4" /> : <Icon name="grammar" className="h-5 w-5" />}
       </span>
-      <span className="min-w-0">
+      <span className="min-w-0 flex-1">
         <span className="block truncate font-black" lang="ko">{point.pattern}</span>
         <span className="block truncate text-xs text-slate-500">{tr(point.title, i18n.language)}</span>
       </span>
+      {video && <span className="shrink-0 rounded-md bg-brand-50 px-2 py-0.5 text-[11px] font-black text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">{t("grammarVideo.badge")}</span>}
     </Link>
   );
 }
@@ -311,7 +316,7 @@ function GrammarPoint({ pointId }) {
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <div className="flex flex-wrap items-center gap-2 px-1 text-sm font-bold">
-        <Link to="/grammar" className="text-brand-600 dark:text-brand-300">📐 {t("grammar.title")}</Link>
+        <Link to="/grammar" className="text-brand-600 dark:text-brand-300">{t("grammar.title")}</Link>
         <span className="text-slate-400">/</span>
         {topik ? (
           <Link to={`/grammar#${point.level}`} className="text-brand-600 dark:text-brand-300">{point.level === "topik2" ? "TOPIK II" : "TOPIK I"}</Link>
@@ -335,6 +340,8 @@ function GrammarPoint({ pointId }) {
           ))}
         </div>
       </GlassCard>
+
+      <GrammarVideo pointId={point.id} />
 
       <GlassCard className="!p-5">
         <h2 className="text-lg font-black">{t("grammar.examples")}</h2>
