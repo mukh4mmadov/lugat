@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
@@ -45,11 +45,14 @@ function useNextContent(progress) {
 export default function HomePage() {
   const { user, loading } = useAuth();
   const season = useSeason();
+  const seasonOnTop = useRef(null);
   if (loading) return null;
+  if (seasonOnTop.current === null) seasonOnTop.current = season;
   return (
     <>
-      {season && <div className="mb-6"><NewYearCard /></div>}
+      {season && seasonOnTop.current && <div className="mb-6"><NewYearCard /></div>}
       {user ? <LearnerHome /> : <GuestHome />}
+      {season && !seasonOnTop.current && <div className="mt-8"><NewYearCard /></div>}
     </>
   );
 }
