@@ -59,3 +59,47 @@
 .k-view-as header.sticky {
   top: 2.25rem;
 }
+
+html[data-season="newyear"] {
+  --slate-50: 244 248 253;
+  --slate-100: 234 240 249;
+  --slate-200: 221 229 242;
+  --slate-300: 201 212 232;
+  --slate-400: 159 176 206;
+  --slate-500: 110 127 163;
+  --slate-600: 63 82 128;
+  --slate-700: 36 54 95;
+  --slate-800: 23 39 74;
+  --slate-900: 15 26 51;
+  --slate-950: 10 18 38;
+}
+
+html[data-season="newyear"] button:focus-visible,
+html[data-season="newyear"] input:focus-visible,
+html[data-season="newyear"] a:focus-visible {
+  outline-color: rgb(230 187 98 / 0.85);
+}
+
+@keyframes ny-bulb {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.ny-bulb {
+  animation: ny-bulb 2.6s ease-in-out infinite;
+}
+
+@keyframes ny-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.ny-float {
+  animation: ny-float 4s ease-in-out infinite;
+}

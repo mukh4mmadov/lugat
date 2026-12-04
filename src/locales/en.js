@@ -1781,6 +1781,7 @@ export default {
   "admin.settings.ai_chat_enabled": "AI tutor chat",
   "admin.settings.speaking_enabled": "Speaking practice",
   "admin.settings.feedback_ai_enabled": "AI replies to feedback",
+  "admin.settings.new_year_enabled": "New Year theme",
   "admin.settings.ai_free_daily": "AI tutor questions, free",
   "admin.settings.ai_premium_daily": "AI tutor questions, premium",
   "admin.settings.grammar_free_daily": "Grammar sentence checks, free",

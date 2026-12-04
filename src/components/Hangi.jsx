@@ -1,9 +1,12 @@
+import { useSeason } from "../lib/season";
+
 const BODY = "#FF6B6E";
 const DEEP = "#C22E34";
 const FACE = "#FFF1F1";
 const INK = "#2A0A0C";
 
 export default function Hangi({ size = 96, mood = "happy", className = "", label }) {
+  const hat = useSeason();
   const eyes =
     mood === "cheer" ? (
       <path d="M80 120c4-6 10-6 14 0M106 120c4-6 10-6 14 0" stroke={INK} strokeWidth="5" fill="none" strokeLinecap="round" />
@@ -52,6 +55,13 @@ export default function Hangi({ size = 96, mood = "happy", className = "", label
       {mouth}
       <circle cx="74" cy="132" r="6" fill="#F472B6" opacity=".55" />
       <circle cx="126" cy="132" r="6" fill="#F472B6" opacity=".55" />
+      {hat && (
+        <g transform="rotate(-7 100 76) translate(0 9)">
+          <path d="M52 50C52 26 76 8 108 6c16 0 30 8 38 22 4 8 6 16 6 22z" fill="#D12F3A" />
+          <rect x="40" y="44" width="120" height="20" rx="10" fill="#FFFFFF" />
+          <circle cx="146" cy="26" r="10" fill="#FFFFFF" />
+        </g>
+      )}
     </svg>
   );
 }

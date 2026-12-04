@@ -12,6 +12,9 @@ import { Suspense, useEffect, useLayoutEffect, useState, useRef } from "react";
 import PageLoader from "./PageLoader";
 import VoiceNotice from "./VoiceNotice";
 import AnnouncementBanner from "./AnnouncementBanner";
+import Garland from "./Garland";
+import SnowFall from "./SnowFall";
+import { useSeason } from "../lib/season";
 import UserMessages from "./UserMessages";
 import PremiumExpiryBanner from "./PremiumExpiryBanner";
 import BottomNav from "./BottomNav";
@@ -35,6 +38,7 @@ import { LAST_ROUTE_KEY, UNREAD_EVENT } from "../lib/feedback";
 
 
 export default function Layout() {
+  const season = useSeason();
   const { t, i18n } = useTranslation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -297,11 +301,13 @@ export default function Layout() {
             </button>
           </div>
         )}
+        {season && <SnowFall />}
         <AnnouncementBanner />
         <UserMessages />
         <PremiumExpiryBanner />
 
         <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-950/90">
+          {season && <Garland />}
           <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2.5 sm:px-4">
             <NavLink to="/" className="group flex shrink-0 items-center gap-2">
               <motion.div

@@ -4,12 +4,14 @@ import { useTranslation } from "react-i18next";
 import { adminRequest } from "../lib/adminApi";
 import { formatDate, timeAgo } from "../lib/dates";
 import { formatPrice, PREMIUM_PLANS } from "../lib/premium";
+import { setSeason } from "../lib/season";
 import { Panel, ServerNotice, StatTile } from "./AdminPage";
 import { DEFAULT_PROMO_CODES, normalizePromoCode, validPromoCodes } from "../data/promo";
 
 const input = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
 
-const TOGGLES = ["ai_chat_enabled", "speaking_enabled", "live_speaking_enabled", "feedback_ai_enabled"];
+const TOGGLES = ["ai_chat_enabled", "speaking_enabled", "live_speaking_enabled", "feedback_ai_enabled", "new_year_enabled"];
+const OFF_BY_DEFAULT = new Set(["new_year_enabled"]);
 const LIMITS = [
   ["ai_free_daily", 10, 1],
   ["ai_premium_daily", 200, 1],
@@ -98,6 +100,7 @@ export function AdminSettings() {
     try {
       await adminRequest({}, { action: "setting", key, value });
       setSettings((current) => ({ ...current, [key]: value }));
+      if (key === "new_year_enabled") setSeason(value);
       setMessage({ ok: true, text: t("admin.powers.saved") });
     } catch (requestError) {
       setMessage({ ok: false, text: requestError.message });
@@ -119,7 +122,7 @@ export function AdminSettings() {
             <Panel title={t("admin.settings.features")}>
               <ul className="space-y-2">
                 {TOGGLES.map((key) => {
-                  const on = settings[key] !== false;
+                  const on = OFF_BY_DEFAULT.has(key) ? settings[key] === true : settings[key] !== false;
                   return (
                     <li key={key} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 p-3 dark:border-white/5">
                       <span>

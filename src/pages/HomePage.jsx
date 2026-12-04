@@ -9,6 +9,8 @@ import { dailyKey } from "../lib/study";
 import Icon from "../components/Icon";
 import Hangi from "../components/Hangi";
 import WelcomeIntro from "../components/WelcomeIntro";
+import NewYearCard from "../components/NewYearCard";
+import { useSeason } from "../lib/season";
 
 const SECTIONS = [
   { to: "/study", ko: "어휘", key: "vocab" },
@@ -42,8 +44,14 @@ function useNextContent(progress) {
 
 export default function HomePage() {
   const { user, loading } = useAuth();
+  const season = useSeason();
   if (loading) return null;
-  return user ? <LearnerHome /> : <GuestHome />;
+  return (
+    <>
+      {season && <div className="mb-6"><NewYearCard /></div>}
+      {user ? <LearnerHome /> : <GuestHome />}
+    </>
+  );
 }
 
 function GuestHome() {

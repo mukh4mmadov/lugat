@@ -7,7 +7,7 @@
       (function () {
         var NEW_SITE = "https://www.ktalim.uz";
         var MARK = "#ktalim-handoff=";
-        var CACHES = /^(sb-|k-talim:(word-overrides|voice-map|text-overrides|content-overrides|custom-words|custom-topik|premium-prices|new-version-reload|last-route|show-drafts))/;
+        var CACHES = /^(sb-|k-talim:(word-overrides|voice-map|text-overrides|content-overrides|custom-words|custom-topik|premium-prices|season|new-version-reload|last-route|show-drafts))/;
         var ON_SERVER = /^(ktalim-progress-v2|ktalim-1a-progress-v1|ktalim-progress-updated-at|k-talim:topik-attempts:v1)$/;
         function encode(text) {
           var bytes = new TextEncoder().encode(text);
@@ -97,12 +97,16 @@
       html.k-dark { background: #0D0F14; color: #fff; }
       #splash { position: fixed; inset: 0; z-index: 50; background: #F6F7F9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; padding: 24px; }
       html.k-dark #splash { background: #0D0F14; }
+      html[data-season="newyear"].k-dark, html[data-season="newyear"].k-dark #splash { background: #0A1226; }
       #splash b { font-size: 40px; font-weight: 900; letter-spacing: -0.02em; }
       #splash span { font-size: 16px; opacity: 0.7; }
       #splash i { width: 120px; height: 4px; border-radius: 4px; background: #DA3A3E; animation: splash 1.2s ease-in-out infinite; }
       @keyframes splash { 50% { opacity: 0.35; transform: scaleX(0.6); } }
     </style>
     <script>
+      try {
+        if (localStorage.getItem("k-talim:season") === "newyear") document.documentElement.dataset.season = "newyear";
+      } catch (error) {}
       try {
         var saved = JSON.parse(localStorage.getItem("ktalim-progress-v2") || localStorage.getItem("ktalim-1a-progress-v1") || "{}");
         if ((saved.theme || "dark") === "dark") document.documentElement.classList.add("k-dark");

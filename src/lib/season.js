@@ -1,0 +1,60 @@
+import { useSyncExternalStore } from "react";
+
+const KEY = "k-talim:season";
+const NEW_YEAR = "newyear";
+const listeners = new Set();
+let active = false;
+
+function cached() {
+  try {
+    return localStorage.getItem(KEY) === NEW_YEAR;
+  } catch {
+    return false;
+  }
+}
+
+export function setSeason(next) {
+  const on = Boolean(next);
+  try {
+    if (on) localStorage.setItem(KEY, NEW_YEAR);
+    else localStorage.removeItem(KEY);
+  } catch {
+  }
+  if (typeof document !== "undefined") {
+    if (on) document.documentElement.dataset.season = NEW_YEAR;
+    else delete document.documentElement.dataset.season;
+  }
+  if (on === active) return;
+  active = on;
+  listeners.forEach((listener) => listener());
+}
+
+active = cached();
+if (typeof document !== "undefined" && active) document.documentElement.dataset.season = NEW_YEAR;
+
+const subscribe = (listener) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+
+export const useSeason = () => useSyncExternalStore(subscribe, () => active, () => false);
+
+export const seasonActive = () => active;
+
+export async function loadSeason(supabase) {
+  try {
+    const { data, error } = await supabase.rpc("get_season");
+    if (error || typeof data?.newyear !== "boolean") return;
+    setSeason(data.newyear);
+  } catch {
+  }
+}
+
+export function watchSeason(supabase) {
+  const refresh = () => {
+    if (document.visibilityState === "visible") loadSeason(supabase);
+  };
+  document.addEventListener("visibilitychange", refresh);
+  loadSeason(supabase);
+  return () => document.removeEventListener("visibilitychange", refresh);
+}

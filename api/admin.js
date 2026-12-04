@@ -546,6 +546,7 @@ const SETTINGS = {
   ai_prefer_backup: (value) => typeof value === "boolean",
   premium_prices: (value) => Boolean(value) && typeof value === "object" && ["month", "quarter", "year"].every((key) => Number.isInteger(value[key]) && value[key] >= 1000 && value[key] <= 100000000),
   ai_chat_enabled: (value) => typeof value === "boolean",
+  new_year_enabled: (value) => typeof value === "boolean",
   speaking_enabled: (value) => typeof value === "boolean",
   live_speaking_enabled: (value) => typeof value === "boolean",
   feedback_ai_enabled: (value) => typeof value === "boolean",

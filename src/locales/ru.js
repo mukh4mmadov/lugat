@@ -1902,6 +1902,7 @@ export default {
   "admin.settings.ai_chat_enabled": "Чат с ИИ-репетитором",
   "admin.settings.speaking_enabled": "Разговорная практика",
   "admin.settings.feedback_ai_enabled": "Ответы ИИ на обращения",
+  "admin.settings.new_year_enabled": "Новогоднее оформление",
   "admin.settings.ai_free_daily": "Вопросы ИИ-репетитору, бесплатно",
   "admin.settings.ai_premium_daily": "Вопросы ИИ-репетитору, Premium",
   "admin.settings.grammar_free_daily": "Проверки предложений, бесплатно",

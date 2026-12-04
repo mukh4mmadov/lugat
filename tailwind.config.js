@@ -1,3 +1,5 @@
+const tone = (name, rgb) => `rgb(var(--${name}, ${rgb}) / <alpha-value>)`;
+
 export default {
   darkMode: "class",
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
@@ -5,17 +7,17 @@ export default {
     extend: {
       colors: {
         slate: {
-          50: "#F6F7F9",
-          100: "#EDEFF3",
-          200: "#DCE0E7",
-          300: "#C5CBD6",
-          400: "#9AA3B2",
-          500: "#687083",
-          600: "#4B5263",
-          700: "#343B4A",
-          800: "#232936",
-          900: "#161A22",
-          950: "#0D0F14",
+          50: tone("slate-50", "246 247 249"),
+          100: tone("slate-100", "237 239 243"),
+          200: tone("slate-200", "220 224 231"),
+          300: tone("slate-300", "197 203 214"),
+          400: tone("slate-400", "154 163 178"),
+          500: tone("slate-500", "104 112 131"),
+          600: tone("slate-600", "75 82 99"),
+          700: tone("slate-700", "52 59 74"),
+          800: tone("slate-800", "35 41 54"),
+          900: tone("slate-900", "22 26 34"),
+          950: tone("slate-950", "13 15 20"),
         },
         brand: {
           50: "#FFF1F1",
@@ -29,6 +31,13 @@ export default {
           800: "#84232A",
           900: "#6E2127",
           950: "#3D0D11",
+        },
+        gold: {
+          200: "#F6E3B0",
+          300: "#EFD08A",
+          400: "#E6BB62",
+          500: "#D9A441",
+          600: "#B88426",
         },
       },
       fontFamily: {

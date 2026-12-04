@@ -20,8 +20,10 @@ import { loadVoiceMap } from "./lib/voiceMap";
 import { applyCachedTextOverrides, loadTextOverrides } from "./lib/textOverrides";
 import { loadPremiumPrices } from "./lib/premium";
 import { supabase } from "./lib/supabase";
+import { watchSeason } from "./lib/season";
 
 watchErrors();
+watchSeason(supabase);
 onTopikVocab(() => store.dispatch(vocabLoaded()));
 applyCachedTextOverrides();
 captureReferral();

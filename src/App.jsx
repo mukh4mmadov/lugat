@@ -29,6 +29,7 @@ const admin = () => import("./pages/AdminPage");
 const topik = () => import("./pages/TopikPages");
 
 const HomePage = page(() => import("./pages/HomePage"));
+const NewYearPage = page(() => import("./pages/NewYearPage"));
 const wordSets = () => import("./pages/WordSetPages");
 const StudyHub = page(wordSets, "StudyHub");
 const ReviewHub = page(wordSets, "ReviewHub");
@@ -222,6 +223,7 @@ export default function App() {
             <Route path="korea" element={<KoreaHub />} />
             <Route path="korea/u/:id" element={<UniversityPage />} />
             <Route path="achievements" element={<AchievementsPage />} />
+            <Route path="newyear" element={<NewYearPage />} />
             <Route path="grammar" element={<GrammarCatalogPage />} />
             <Route path="grammar/:pointId" element={<GrammarPointPage />} />
             <Route path="stories" element={<StoriesLibraryPage />} />
