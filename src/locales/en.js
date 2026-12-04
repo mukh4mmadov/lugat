@@ -26,7 +26,7 @@ export default {
   "pwa.unsupportedInstructions": "This browser does not support installing the app right now. You can keep using the web version or open it in a supported browser.",
   "pwa.installDismissed": "Install dismissed. You can try again later from the menu.",
   "home.title": "Korean and TOPIK — all in one place",
-  "home.subtitle": "Everything you need to learn Korean and prepare for TOPIK, in one place: vocabulary, grammar, listening, reading, speaking and real TOPIK papers.",
+  "home.subtitle": "Vocabulary, grammar, listening, reading, speaking practice and real TOPIK papers.",
   "home.officialSource": "Official source only",
   "home.continueLesson": "Continue topic 1",
   "home.reviewMode": "Review Mode",

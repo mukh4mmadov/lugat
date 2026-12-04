@@ -26,7 +26,7 @@ export default {
   "pwa.unsupportedInstructions": "Hozirda bu brauzer ilovani o'rnatishni qo'llab-quvvatlamaydi. Veb-versiyadan foydalanishda davom eting yoki qo'llab-quvvatlanadigan brauzerda oching.",
   "pwa.installDismissed": "O'rnatish bekor qilindi. Keyinroq menyudan yana urinib ko'ring.",
   "home.title": "Koreys tili va TOPIK — hammasi bir joyda",
-  "home.subtitle": "Koreys tilini o'rganish va TOPIK'ga tayyorlanish uchun kerak bo'lgan hamma narsa — bir joyda: so'zlar, grammatika, tinglash, o'qish, gaplashish va haqiqiy TOPIK imtihonlari.",
+  "home.subtitle": "So'zlar, grammatika, tinglash, o'qish, gaplashish mashqlari va haqiqiy TOPIK imtihonlari.",
   "home.officialSource": "Faqat rasmiy manba",
   "home.continueLesson": "1-mavzuni davom etish",
   "home.reviewMode": "Takrorlash rejimi",
