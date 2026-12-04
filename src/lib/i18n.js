@@ -23,6 +23,15 @@ i18n.use(initReactI18next).init({
   contextSeparator: "_",
 });
 
+const ORDINAL_SUFFIX = { one: "st", two: "nd", few: "rd", other: "th" };
+const englishOrdinal = typeof Intl !== "undefined" && Intl.PluralRules ? new Intl.PluralRules("en", { type: "ordinal" }) : null;
+
+i18n.services.formatter?.add("ordinal", (value, language) => {
+  const number = Number(value);
+  if (value === "" || value == null || !Number.isFinite(number) || !String(language).startsWith("en")) return value;
+  return `${number}${ORDINAL_SUFFIX[englishOrdinal?.select(number)] || "th"}`;
+});
+
 let textOverrides = {};
 const builtIn = {};
 

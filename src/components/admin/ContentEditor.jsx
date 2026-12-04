@@ -1,4 +1,4 @@
-import "../../data/grammarLive";
+import { loadAllGrammarLanguages } from "../../data/grammarLive";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { adminRequest } from "../../lib/adminApi";
@@ -106,8 +106,14 @@ export default function ContentEditor() {
   const original = useMemo(() => originalContent(kind, itemId), [kind, itemId]);
   const override = useMemo(() => contentOverride(kind, itemId), [kind, itemId, version]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const [packsReady, setPacksReady] = useState(false);
+
   useEffect(() => {
     refreshContentOverrides().then(() => setVersion((value) => value + 1));
+    loadAllGrammarLanguages().finally(() => {
+      setPacksReady(true);
+      setVersion((value) => value + 1);
+    });
   }, []);
 
   useEffect(() => {
@@ -117,7 +123,7 @@ export default function ContentEditor() {
     setDraft(Object.fromEntries(EDITABLE_FIELDS[kind].filter((field) => item[field] !== undefined && !serverOnly(field)).map((field) => [field, structuredClone(item[field])])));
     setHidden(Boolean(override?.hidden));
     setInvalid(false);
-  }, [kind, itemId, items, override]);
+  }, [kind, itemId, items, override, packsReady]);
 
   function pickKind(next) {
     setKind(next);
@@ -175,7 +181,7 @@ export default function ContentEditor() {
             {t("admin.edit.hide")}
           </label>
           <div className="flex flex-wrap gap-2">
-            <button type="button" disabled={busy || invalid} onClick={() => save(false)} className="rounded-xl bg-slate-950 px-4 py-2 text-sm font-black text-white disabled:opacity-40 dark:bg-white dark:text-slate-950">{t("common.save")}</button>
+            <button type="button" disabled={busy || invalid || (kind === "grammar" && !packsReady)} onClick={() => save(false)} className="rounded-xl bg-slate-950 px-4 py-2 text-sm font-black text-white disabled:opacity-40 dark:bg-white dark:text-slate-950">{t("common.save")}</button>
             {override && (
               <button type="button" disabled={busy} onClick={() => save(true)} className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-bold disabled:opacity-40 dark:border-white/15">{t("admin.edit.revert")}</button>
             )}

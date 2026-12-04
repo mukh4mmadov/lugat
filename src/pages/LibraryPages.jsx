@@ -255,9 +255,9 @@ export function StatsPage() {
         <div className="mb-4 flex items-center justify-between">
           <div>
             <WordBadge>{t("library.analytics")}</WordBadge>
-            <h2 className="mt-3 text-2xl font-black tracking-tight md:text-4xl">
+            <h1 className="mt-3 text-2xl font-black tracking-tight md:text-4xl">
               {t("library.stats")}
-            </h2>
+            </h1>
           </div>
           <button
             type="button"
@@ -316,7 +316,7 @@ export function StatsPage() {
       </GlassCard>
 
       <GlassCard>
-        <Header title={t("mastery.wordLevels")} badge={t("mastery.overview")} />
+        <Header as="h2" title={t("mastery.wordLevels")} badge={t("mastery.overview")} />
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Metric
             label={t("home.mastered")}
@@ -821,13 +821,13 @@ function DeletionRequest({ userId }) {
   );
 }
 
-function Header({ title, badge }) {
+function Header({ title, badge, as: Heading = "h1" }) {
   return (
     <div className="mb-4">
       <WordBadge>{badge}</WordBadge>
-      <h2 className="mt-3 text-2xl font-black tracking-tight md:text-4xl">
+      <Heading className="mt-3 text-2xl font-black tracking-tight md:text-4xl">
         {title}
-      </h2>
+      </Heading>
     </div>
   );
 }

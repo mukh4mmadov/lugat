@@ -57,9 +57,9 @@ export default function CoursesPage() {
             ← {t("courses.backToCourses", { defaultValue: "Back to Courses" })}
           </button>
           <div>
-            <h2 className="text-2xl font-black text-slate-900 dark:text-white md:text-3xl">
+            <h1 className="text-2xl font-black text-slate-900 dark:text-white md:text-3xl">
               {courseName(course.id, t)}
-            </h2>
+            </h1>
             <p className="text-xs text-slate-600 dark:text-slate-300 md:text-sm">
               {t("home.lessonCount", { count: course.lessons.length })} ·{" "}
               {t("home.wordCount", {
@@ -152,12 +152,9 @@ export default function CoursesPage() {
   return (
     <div className="space-y-8">
       <GlassCard className="relative overflow-hidden p-6 md:p-10">
-        <WordBadge tone="green">
-          {t("courses.selectCourse", { defaultValue: "Select Course" })}
-        </WordBadge>
-        <h2 className="mt-4 max-w-3xl text-3xl font-black tracking-tight md:text-6xl">
+        <h1 className="max-w-3xl text-3xl font-black tracking-tight md:text-6xl">
           {t("courses.title", { defaultValue: "Choose your course" })}
-        </h2>
+        </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300 md:text-lg md:leading-8">
           {t("courses.subtitle", {
             defaultValue: "Words grouped by topic",

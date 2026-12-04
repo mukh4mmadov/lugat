@@ -191,12 +191,12 @@ function Reviewer({ scope, onSettings }) {
   const title = scope.set ? setTitle(scope.set, t, i18n.language) : t(scope.title);
   const header = (
     <GlassCard className="p-2.5 md:p-4">
-      <div className="flex items-center gap-2">
-        <Link to={scope.backTo} aria-label={t("common.back")} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-lg font-black text-brand-600 dark:border-white/10 dark:text-brand-300">←</Link>
-        <h1 className="min-w-0 flex-1 truncate text-base font-black md:text-xl">{title}</h1>
+      <div className="flex items-center gap-1.5 sm:gap-2">
+        <Link to={scope.backTo} aria-label={t("common.back")} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 text-lg font-black text-brand-600 dark:border-white/10 dark:text-brand-300 sm:h-10 sm:w-10">←</Link>
+        <h1 className="line-clamp-2 min-w-0 flex-1 break-words text-sm font-black leading-tight sm:text-base md:text-xl" title={title}>{title}</h1>
         <Counts counts={counts} current={current && card} />
-        <button type="button" onClick={undoLast} disabled={!undo} title={`${t("anki.undo")} (Z)`} aria-label={t("anki.undo")} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-lg disabled:opacity-30 dark:border-white/10">↶</button>
-        <button type="button" onClick={onSettings} title={t("anki.settings.title")} aria-label={t("anki.settings.title")} className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-200 text-lg dark:border-white/10">⚙</button>
+        <button type="button" onClick={undoLast} disabled={!undo} title={`${t("anki.undo")} (Z)`} aria-label={t("anki.undo")} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 text-lg disabled:opacity-30 dark:border-white/10 sm:h-10 sm:w-10">↶</button>
+        <button type="button" onClick={onSettings} title={t("anki.settings.title")} aria-label={t("anki.settings.title")} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-slate-200 text-lg dark:border-white/10 sm:h-10 sm:w-10">⚙</button>
       </div>
     </GlassCard>
   );

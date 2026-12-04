@@ -131,7 +131,13 @@ function withoutFx(progress) {
 const savedState = loadState();
 const initialState = seedGamification(
   savedState
-    ? { ...defaultState, ...withoutFx(savedState), studied: savedState.studied || {} }
+    ? {
+        ...defaultState,
+        ...withoutFx(savedState),
+        studied: savedState.studied || {},
+        stats: { ...defaultState.stats, ...(savedState.stats || {}) },
+        settings: { ...defaultState.settings, ...(savedState.settings || {}) },
+      }
     : { ...defaultState, xpSeeded: true },
 );
 

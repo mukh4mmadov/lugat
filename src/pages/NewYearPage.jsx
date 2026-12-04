@@ -8,77 +8,7 @@ import { useNewYear } from "../lib/newYear";
 import { useSeason, useSeasonReady } from "../lib/season";
 import { speakKorean } from "../lib/speech";
 
-const COPY = {
-  uz: {
-    title: "Yangi yil so'zlari",
-    lead: "20 ta so'z, kuniga 5 tadan. Hammasini o'rgansangiz, yangi yil nishonini olasiz.",
-    today: "Bugungi so'zlar",
-    hint: "Tarjimani ko'rish uchun kartani bosing",
-    start: "Testni boshlash",
-    learned: "O'rganildi",
-    dayDone: "Bugungi vazifa bajarildi. Qolganlari ertaga!",
-    allDone: "Siz hammasini o'rgandingiz! Yangi yil nishoni sizniki.",
-    badge: "Yangi yil nishoni",
-    question: "Bu so'z nimani anglatadi?",
-    right: "To'g'ri!",
-    wrong: "Noto'g'ri. To'g'ri javob:",
-    next: "Keyingi",
-    finish: "Tugatish",
-    again: "Qolgan so'zlarni takrorlash",
-    phrase: "Tabrik",
-    all: "Barcha so'zlar",
-    listen: "Eshitish",
-    note: "Natija shu qurilmada saqlanadi.",
-    back: "Bosh sahifa",
-    close: "Yopish",
-  },
-  en: {
-    title: "New Year words",
-    lead: "20 words, 5 a day. Learn them all to earn the New Year badge.",
-    today: "Today's words",
-    hint: "Tap a card to see the translation",
-    start: "Start the test",
-    learned: "Learned",
-    dayDone: "Today's task is done. The rest is for tomorrow!",
-    allDone: "You learned them all! The New Year badge is yours.",
-    badge: "New Year badge",
-    question: "What does this word mean?",
-    right: "Correct!",
-    wrong: "Not quite. The answer is:",
-    next: "Next",
-    finish: "Finish",
-    again: "Repeat the remaining words",
-    phrase: "Greeting",
-    all: "All words",
-    listen: "Listen",
-    note: "Your progress is saved on this device.",
-    back: "Home",
-    close: "Close",
-  },
-  ru: {
-    title: "Слова к Новому году",
-    lead: "20 слов, по 5 в день. Выучите все, и получите новогодний значок.",
-    today: "Слова на сегодня",
-    hint: "Нажмите на карточку, чтобы увидеть перевод",
-    start: "Начать тест",
-    learned: "Выучено",
-    dayDone: "Задание на сегодня выполнено. Остальное завтра!",
-    allDone: "Вы выучили все слова! Новогодний значок ваш.",
-    badge: "Новогодний значок",
-    question: "Что означает это слово?",
-    right: "Верно!",
-    wrong: "Неверно. Правильный ответ:",
-    next: "Дальше",
-    finish: "Завершить",
-    again: "Повторить оставшиеся слова",
-    phrase: "Поздравление",
-    all: "Все слова",
-    listen: "Слушать",
-    note: "Прогресс сохраняется на этом устройстве.",
-    back: "Главная",
-    close: "Закрыть",
-  },
-};
+const COPY_KEYS = ["title","lead","today","hint","start","learned","dayDone","allDone","badge","question","right","wrong","next","finish","again","phrase","all","listen","note","back","close"];
 
 const WORDS = Object.fromEntries(NEW_YEAR_WORDS.map((word) => [word.id, word]));
 const card = "rounded-3xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900";
@@ -122,9 +52,9 @@ function Speaker({ text, label }) {
 }
 
 export default function NewYearPage() {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const lang = ["uz", "en", "ru"].includes(String(i18n.language).slice(0, 2)) ? String(i18n.language).slice(0, 2) : "uz";
-  const c = COPY[lang];
+  const c = Object.fromEntries(COPY_KEYS.map((key) => [key, t(`newYear.${key}`)]));
   const season = useSeason();
   const ready = useSeasonReady();
   const ny = useNewYear();
@@ -317,7 +247,7 @@ export default function NewYearPage() {
           ))}
         </ul>
         <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
-          {c.note} · {DAILY_COUNT}/{lang === "ru" ? "день" : lang === "en" ? "day" : "kun"}
+          {c.note} · {DAILY_COUNT}/{t("newYear.perDay")}
         </p>
         <Link to="/" className="mt-4 inline-block text-sm font-bold underline">
           {c.back}

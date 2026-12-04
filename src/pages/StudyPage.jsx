@@ -305,7 +305,7 @@ function LearningCard({ word, position, batchSize, settings, reduxMastery, onCon
         <button type="button" onClick={action} className={`mt-6 w-full rounded-2xl px-6 py-4 text-lg font-black text-white transition hover:-translate-y-0.5 sm:w-auto sm:min-w-56 ${revealed ? "bg-emerald-500" : "bg-slate-950 dark:bg-white dark:text-slate-950"}`}>
           {revealed ? `${t("study.gotIt")} →` : t("study.showMeaning")}
         </button>
-        <p className="mt-2 text-xs text-slate-400">{t("study.enterHint")}</p>
+        <p className="mt-2 hidden text-xs text-slate-400 md:block">{t("study.enterHint")}</p>
       </div>
     </CardShell>
   );

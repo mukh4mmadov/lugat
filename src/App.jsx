@@ -11,6 +11,7 @@ import PageLoader from "./components/PageLoader";
 import PageTitle from "./components/PageTitle";
 import { isChunkError, reloadForNewVersion } from "./lib/errorReport";
 import RequireAccount from "./components/RequireAccount";
+import i18n from "./lib/i18n";
 
 const page = (load, name = "default") =>
   lazy(() =>
@@ -69,7 +70,8 @@ const koreaPages = () => import("./pages/KoreaStudyPages");
 const KoreaHub = page(koreaPages, "KoreaHub");
 const UniversityPage = page(koreaPages, "UniversityPage");
 const AchievementsPage = page(() => import("./pages/AchievementsPage"));
-const grammar = () => import("./pages/GrammarPage");
+const grammar = () =>
+  Promise.all([import("./pages/GrammarPage"), import("./data/grammarLive")]).then(([module, data]) => data.loadGrammarLanguage(i18n.language).then(() => module));
 const GrammarCatalogPage = page(grammar, "GrammarCatalogPage");
 const GrammarPointPage = page(grammar, "GrammarPointPage");
 const storiesPages = () => import("./pages/StoriesPage");
