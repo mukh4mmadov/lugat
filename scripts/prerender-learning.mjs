@@ -62,7 +62,7 @@ function write(route, html) {
   fs.writeFileSync(file, html);
   if (route) written.push(`${SITE}/${route}`);
 }
-const nav = `<p><a href="/">Bosh sahifa</a> · <a href="/courses">Darslar</a> · <a href="/grammar">Grammatika</a> · <a href="/stories">Hikoyalar</a> · <a href="/speaking">Gaplashish</a> · <a href="/topik">TOPIK I</a> · <a href="/korea">Koreyada o'qish</a> · <a href="/guides">Qo'llanmalar</a></p>`;
+const nav = `<p><a href="/">Bosh sahifa</a> · <a href="/courses">Darslar</a> · <a href="/grammar">Grammatika</a> · <a href="/stories">Hikoyalar</a> · <a href="/speaking">Gaplashish</a> · <a href="/topik">TOPIK</a> · <a href="/korea">Koreyada o'qish</a> · <a href="/guides">Qo'llanmalar</a></p>`;
 
 for (const lesson of lessons) {
   const url = `${SITE}/topic/${lesson.lesson}`;
@@ -100,7 +100,7 @@ for (const point of GRAMMAR) {
     `grammar/${point.id}`,
     page({
       url,
-      title: `${grammarName(point)} | Koreys grammatikasi | K-TALIM`,
+      title: `${grammarName(point)} | ${grammarName(point).length > 38 ? "" : "Koreys grammatikasi | "}K-TALIM`,
       description,
       body: `${nav}<h1>${escape(grammarName(point))}</h1><p>Qolip: <b lang="ko">${escape(point.pattern)}</b></p><p>${escape(point.explain.uz)}</p>${rules ? `<h2>Qoida</h2><ul>${rules}</ul>` : ""}${examples ? `<h2>Misollar</h2><ul>${examples}</ul>` : ""}${mistakes ? `<h2>Ko'p uchraydigan xatolar</h2><ul>${mistakes}</ul>` : ""}<p>${point.lesson ? `${point.lesson}-dars grammatikasi` : "TOPIK I grammatikasi"} · <a href="/grammar">Barcha mavzular</a></p>`,
       data: learningResource(url, grammarName(point), description, { learningResourceType: "Grammar explanation", teaches: point.pattern }),
@@ -147,8 +147,12 @@ write(
 
 const topik1 = TOPIK_EXAMS.filter((exam) => exam.level !== "TOPIK II");
 const topik2 = TOPIK_EXAMS.filter((exam) => exam.level === "TOPIK II");
-const examList = topik1.map((exam) => `${exam.number}-imtihon`).join(" va ");
-const examList2 = topik2.map((exam) => `${exam.number}-imtihon`).join(" va ");
+const numberList = (list) => {
+  const numbers = list.map((exam) => exam.number).sort((a, b) => a - b);
+  return numbers.length > 1 ? `${numbers.slice(0, -1).join(", ")} va ${numbers.at(-1)}-imtihonlar` : `${numbers[0]}-imtihon`;
+};
+const examList = numberList(topik1);
+const examList2 = numberList(topik2);
 const topik2Text = topik2.length
   ? `<h2>TOPIK II mock imtihon</h2><p>${topik2.length} ta haqiqiy TOPIK II varianti (${examList2}): tinglash (50 savol), yozish (51–54) va o'qish (50 savol), jami 300 ball. Yozma javoblarni rasmiy namunaviy javob bilan solishtiring.</p>`
   : "";
@@ -157,8 +161,8 @@ write(
   page({
     url: `${SITE}/topik`,
     title: "TOPIK I va II mock imtihon onlayn — tinglash, o'qish, yozish | K-TALIM",
-    description: `TOPIK I mock imtihoni: ${examList}, har biri ${topik1[0].questions.length} savol${topik2.length ? `; TOPIK II: ${examList2} (tinglash, yozish, o'qish)` : ""}. Haqiqiy vaqt bilan yoki bo'limma-bo'lim, natija, daraja va AI xato tushuntirishi.`,
-    body: `${nav}<h1>TOPIK I mock imtihon</h1><p>${topik1.length} ta haqiqiy TOPIK I varianti (${examList}), har biri ${topik1[0].questions.length} savol: tinglash va o'qish. To'liq imtihonni vaqt bilan yoki har bir bo'limni alohida yeching. Oxirida ball, taxminiy daraja va AI xatolaringizni o'zbekcha tushuntiradi. Har bir imtihonning muhim so'zlari ham alohida sahifada.</p>${topik2Text}<ul>${TOPIK_EXAMS.map((exam) => `<li><a href="/topik/words/${exam.id}">${exam.level === "TOPIK II" ? "TOPIK II " : ""}${exam.number}-imtihon so'zlari</a></li>`).join("")}</ul><p><a href="/guides/topik">TOPIK nima va qanday topshiriladi</a></p>`,
+    description: clip(`TOPIK I mock imtihoni: ${examList}, har biri ${topik1[0].questions.length} savol${topik2.length ? `; TOPIK II: ${examList2} (tinglash, yozish, o'qish)` : ""}. Haqiqiy vaqt bilan yoki bo'limma-bo'lim, natija, daraja va AI xato tushuntirishi.`, 160),
+    body: `${nav}<h1>TOPIK I va II mock imtihonlari</h1><h2>TOPIK I</h2><p>${topik1.length} ta haqiqiy TOPIK I varianti (${examList}), har biri ${topik1[0].questions.length} savol: tinglash va o'qish. To'liq imtihonni vaqt bilan yoki har bir bo'limni alohida yeching. Oxirida ball, taxminiy daraja va AI xatolaringizni o'zbekcha tushuntiradi. Har bir imtihonning muhim so'zlari ham alohida sahifada.</p>${topik2Text}<ul>${TOPIK_EXAMS.map((exam) => `<li><a href="/topik/words/${exam.id}">${exam.level === "TOPIK II" ? "TOPIK II " : ""}${exam.number}-imtihon so'zlari</a></li>`).join("")}</ul><p><a href="/guides/topik">TOPIK nima va qanday topshiriladi</a></p>`,
   }),
 );
 
@@ -186,14 +190,83 @@ for (const guide of GUIDES) {
     page({
       url,
       title: `${guide.title} | K-TALIM`,
-      description: guide.description,
+      description: clip(guide.description, 160),
       body: `${nav}<article lang="uz"><h1>${escape(guide.title)}</h1><p>${escape(guide.intro)}</p>${guide.sections.map((section, index) => `<h2>${index + 1}. ${escape(section.heading)}</h2>${section.blocks.map(guideBlock).join("")}`).join("")}</article>`,
       data: { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, url, inLanguage: "uz", author: { "@type": "Organization", name: "K-TALIM", url: SITE }, publisher: { "@type": "Organization", name: "K-TALIM", url: SITE } },
     }),
   );
 }
 
-const homeDescription = "Koreys tilini o'zbek tilida o'rganing: TOPIK imtihoniga tayyorgarlik, grammatika, so'zlar, AI ustoz va Koreyada o'qish bo'yicha qo'llanma.";
+const COURSES = ["basics", "everyday"];
+const courseLessons = (id) => lessons.filter((lesson) => lesson.course === id);
+const deckList = (list) => `<ul>${list.map((lesson) => `<li><a href="/topic/${lesson.lesson}">${escape(lesson.topic)}</a> — ${lesson.words.length} ta so'z</li>`).join("")}</ul>`;
+const unitWords = (level) => new Set(JSON.parse(fs.readFileSync(`data/${level}/units.json`, "utf8")).flatMap((unit) => unit.ids)).size;
+const unitCount = (level) => JSON.parse(fs.readFileSync(`data/${level}/units.json`, "utf8")).length;
+
+write(
+  "courses",
+  page({
+    url: `${SITE}/courses`,
+    title: `Koreyscha so'zlar mavzular bo'yicha — ${lessons.length} mavzu, ${wordCount} so'z | K-TALIM`,
+    description: `Koreyscha so'zlarni mavzular bo'yicha o'rganing: ${lessons.length} ta mavzu, ${wordCount} ta so'z o'zbekcha tarjima, o'qilishi va misol gap bilan. Aqlli takrorlash va mashqlar.`,
+    body: `${nav}<h1>Koreyscha so'zlar mavzular bo'yicha</h1><p>${lessons.length} ta mavzu, ${wordCount} ta so'z. Har bir so'z o'qilishi, o'zbekcha tarjimasi va misol gap bilan.</p>${COURSES.map((id) => `<h2><a href="/courses/${id}">${escape(courseName(id))}</a></h2><p>${escape(uz[`courses.desc.${id}`] || "")}</p>${deckList(courseLessons(id))}`).join("")}`,
+  }),
+);
+for (const id of COURSES) {
+  const list = courseLessons(id);
+  const words = list.reduce((sum, lesson) => sum + lesson.words.length, 0);
+  write(
+    `courses/${id}`,
+    page({
+      url: `${SITE}/courses/${id}`,
+      title: `${courseName(id)}: koreyscha so'zlar — ${list.length} mavzu | K-TALIM`,
+      description: clip(`${courseName(id)}: ${uz[`courses.desc.${id}`] || ""}. ${list.length} ta mavzu, ${words} ta koreyscha so'z o'zbekcha tarjimasi va o'qilishi bilan.`, 160),
+      body: `${nav}<h1>${escape(courseName(id))}</h1><p>${escape(uz[`courses.desc.${id}`] || "")}. ${list.length} ta mavzu, ${words} ta so'z.</p>${deckList(list)}<p><a href="/courses">Barcha kurslar</a></p>`,
+    }),
+  );
+}
+
+write(
+  "study",
+  page({
+    url: `${SITE}/study`,
+    title: "Koreyscha so'z yodlash: mavzular va TOPIK lug'ati | K-TALIM",
+    description: clip(`Koreyscha so'zlarni mavzular (${wordCount} so'z), TOPIK I (${unitWords("topik1")} so'z) va TOPIK II (${unitWords("topik2")} so'z) lug'ati bo'yicha o'rganing. Aqlli takrorlash va mashqlar.`, 160),
+    body: `${nav}<h1>Koreyscha so'z yodlash</h1><p>${escape(uz["sets.subtitle"] || "")}</p><h2>Mavzular: ${lessons.length} ta, ${wordCount} so'z</h2>${deckList(lessons)}<h2>TOPIK I lug'ati</h2><p>${unitWords("topik1")} ta so'z, ${unitCount("topik1")} ta unitga bo'lingan.</p><h2>TOPIK II lug'ati</h2><p>${unitWords("topik2")} ta so'z, ${unitCount("topik2")} ta unitga bo'lingan.</p>`,
+  }),
+);
+
+const PREMIUM_FEATURES = [["lessons", 1], ["anki", 1], ["grammarCourse", 1], ["topik35", 1], ["topikTypes", 1], ["topikPapers", 0], ["speaking", 0.5], ["ai", 0.5], ["aiReview", 0.5], ["stories", 0.5], ["grammarCheck", 0.5], ["korea", 0.5], ["freeze", 0]];
+const freeMark = (value) => (value === 1 ? "bepul" : value ? "bepul (cheklangan), Premium'da kengroq" : "faqat Premium");
+write(
+  "premium",
+  page({
+    url: `${SITE}/premium`,
+    title: "K-TALIM Premium — bepul va Premium imkoniyatlar | K-TALIM",
+    description: clip(uz["premium.subtitle"] || "", 160),
+    body: `${nav}<h1>${escape(uz["premium.title"])}</h1><p>${escape(uz["premium.subtitle"])}</p><h2>${escape(uz["premium.compareTitle"])}</h2><ul>${PREMIUM_FEATURES.map(([key, free]) => `<li>${escape(uz[`premium.f.${key}`])} — ${freeMark(free)}</li>`).join("")}</ul><p>${escape(uz["premium.billedMonthly"])}</p>`,
+  }),
+);
+
+for (const [route, prefix, count] of [["privacy", "privacy", 13], ["terms", "terms", 14]]) {
+  const sections = Array.from({ length: count }, (_, index) => `s${index + 1}`);
+  const block = (text) => {
+    const lines = String(text || "").split("\n").filter((line) => line.trim());
+    const items = lines.filter((line) => line.startsWith("- ")).map((line) => `<li>${escape(line.slice(2))}</li>`).join("");
+    return lines.filter((line) => !line.startsWith("- ")).map((line) => `<p>${escape(line)}</p>`).join("") + (items ? `<ul>${items}</ul>` : "");
+  };
+  write(
+    route,
+    page({
+      url: `${SITE}/${route}`,
+      title: `${uz[`${prefix}.title`]} | K-TALIM`,
+      description: clip(plain(uz[`${prefix}.intro`]), 160),
+      body: `<h1>${escape(uz[`${prefix}.title`])}</h1><p>${escape(uz[`${prefix}.lastUpdated`] || "")}</p><p>${escape(uz[`${prefix}.intro`])}</p>${sections.map((key) => `<h2>${escape(uz[`${prefix}.${key}.title`])}</h2>${block(uz[`${prefix}.${key}`])}`).join("")}`,
+    }),
+  );
+}
+
+const homeDescription ="Koreys tilini o'zbek tilida o'rganing: TOPIK imtihoniga tayyorgarlik, grammatika, so'zlar, AI ustoz va Koreyada o'qish bo'yicha qo'llanma.";
 const home = page({
   url: `${SITE}/`,
   title: "K-TALIM — Koreys tili va TOPIK, hammasi bir joyda",
@@ -203,7 +276,7 @@ const home = page({
 <h2><a href="/grammar">Grammatika: ${GRAMMAR.length} mavzu</a></h2><p>O'zbekcha tushuntirish, misollar, ko'p uchraydigan xatolar va mashqlar. Gap tuzsangiz, AI uni tekshirib beradi.</p>
 <h2><a href="/stories">Hikoyalar: ${STORIES.length} ta</a></h2><p>Darsdagi so'zlar bilan yozilgan qisqa hikoyalar, so'zni bosib tarjimasini ko'rish va savollar.</p>
 <h2><a href="/speaking">Gaplashish</a></h2><p>AI suhbatdosh Friday bilan ${SPEAKING_TOPICS.length} ta mavzuda koreyscha ovozli suhbat va boshqa o'quvchilar bilan jonli qo'ng'iroq.</p>
-<h2><a href="/topik">TOPIK I mock imtihon</a></h2><p>${examList}: vaqt bilan to'liq imtihon yoki bo'limma-bo'lim, ball, daraja, har bir savolga izoh va savol turlari bo'yicha mashq.</p>
+<h2><a href="/topik">TOPIK I va II mock imtihonlari</a></h2><p>TOPIK I: ${examList}${topik2.length ? `; TOPIK II: ${topik2.length} ta variant` : ""}. Vaqt bilan to'liq imtihon yoki bo'limma-bo'lim, ball, daraja, har bir savolga izoh va savol turlari bo'yicha mashq.</p>
 <h2>AI ustoz</h2><p>Koreys tili bo'yicha savollaringizga o'zbek tilida javob beradi.</p>
 <h2><a href="/guides">Qo'llanmalar</a></h2><p>${GUIDES.map((guide) => `<a href="/guides/${guide.slug}">${escape(guide.title)}</a>`).join(" · ")}</p>
 <h2><a href="/korea">Koreyada o'qish</a></h2><p>Koreya universitetlari, rasmiy kontrakt narxlari, GKS stipendiyasi va viza bo'yicha qo'llanma.</p>
@@ -220,9 +293,8 @@ const home = page({
 write("", home);
 
 const sitemapPath = "dist/sitemap.xml";
-const sections = /\s*<url><loc>[^<]*\/(grammar|stories|speaking|topik|study|lesson|topic|guides)(\/[^<]*)?<\/loc><\/url>/g;
+const sections = /\s*<url><loc>[^<]*\/(grammar|stories|speaking|topik|study|lesson|topic|guides|courses|premium|privacy|terms|search|future-updates)(\/[^<]*)?<\/loc><\/url>/g;
 const sitemap = fs.readFileSync(sitemapPath, "utf8").replace(sections, "");
-written.push(`${SITE}/study`);
 const urls = written.map((loc) => `  <url><loc>${loc}</loc></url>`).join("\n");
 fs.writeFileSync(sitemapPath, sitemap.replace("</urlset>", `${urls}\n</urlset>`));
 console.log(`Prerendered ${written.length + 1} learning pages and the home page`);

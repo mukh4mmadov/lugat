@@ -38,7 +38,7 @@ export default function FutureUpdatesPage() {
       title: t("roadmap.feature4.title"),
       description: t("roadmap.feature4.description"),
       benefit: t("roadmap.feature4.benefit"),
-      status: t("roadmap.future")
+      status: t("roadmap.completed")
     },
     {
       id: 5,
@@ -62,7 +62,7 @@ export default function FutureUpdatesPage() {
       title: t("roadmap.feature7.title"),
       description: t("roadmap.feature7.description"),
       benefit: t("roadmap.feature7.benefit"),
-      status: t("roadmap.future")
+      status: t("roadmap.completed")
     },
     {
       id: 8,
@@ -86,7 +86,7 @@ export default function FutureUpdatesPage() {
       title: t("roadmap.feature10.title"),
       description: t("roadmap.feature10.description"),
       benefit: t("roadmap.feature10.benefit"),
-      status: t("roadmap.comingSoon")
+      status: t("roadmap.completed")
     },
     {
       id: 11,
@@ -212,79 +212,19 @@ export default function FutureUpdatesPage() {
           {renderFeatureCards(completedFeatures)}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
-          className="mb-16"
-        >
-          <h2 className="mb-6 text-2xl font-black text-center text-slate-900 dark:text-white">
-            {t("roadmap.title")}
-          </h2>
-          {renderFeatureCards(upcomingFeatures)}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="mt-16"
-        >
-          <h2 className="mb-8 text-2xl font-black text-center text-slate-900 dark:text-white">
-            {t("roadmap.timeline.now")}
-          </h2>
-          
-          <div className="space-y-8">
-            <div className="flex items-start gap-4">
-              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-emerald-500 px-4 py-2 text-sm font-bold text-white">
-                {t("roadmap.timeline.now")}
-              </div>
-              <div className="flex-1 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50">
-                <p className="font-medium text-slate-900 dark:text-white">
-                  {t("roadmap.timeline.current")}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-brand-500 px-4 py-2 text-sm font-bold text-white">
-                {t("roadmap.timeline.next")}
-              </div>
-              <div className="flex-1 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50">
-                <ul className="space-y-1 text-sm text-slate-700 dark:text-slate-300">
-                  <li>• {t("roadmap.feature1.title")}</li>
-                  <li>• {t("roadmap.feature2.title")}</li>
-                  <li>• {t("roadmap.feature3.title")}</li>
-                  <li>• {t("roadmap.feature10.title")}</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-blue-500 px-4 py-2 text-sm font-bold text-white">
-                {t("roadmap.timeline.later")}
-              </div>
-              <div className="flex-1 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50">
-                <ul className="space-y-1 text-sm text-slate-700 dark:text-slate-300">
-                  <li>• {t("roadmap.feature4.title")}</li>
-                  <li>• {t("roadmap.feature7.title")}</li>
-                  <li>• {t("roadmap.feature11.title")}</li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4">
-              <div className="flex shrink-0 items-center justify-center w-24 rounded-xl bg-blue-500 px-4 py-2 text-sm font-bold text-white">
-                {t("roadmap.timeline.future")}
-              </div>
-              <div className="flex-1 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/50">
-                <p className="text-sm text-slate-600 dark:text-slate-400 italic">
-                   {t("roadmap.timeline.future")} {t("roadmap.moreFeatures")}
-                </p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
+        {upcomingFeatures.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="mb-16"
+          >
+            <h2 className="mb-6 text-2xl font-black text-center text-slate-900 dark:text-white">
+              {t("roadmap.title")}
+            </h2>
+            {renderFeatureCards(upcomingFeatures)}
+          </motion.div>
+          )}
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}
