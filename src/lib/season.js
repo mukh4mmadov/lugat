@@ -4,6 +4,7 @@ const KEY = "k-talim:season";
 const NEW_YEAR = "newyear";
 const listeners = new Set();
 let active = false;
+let ready = false;
 
 function cached() {
   try {
@@ -39,14 +40,20 @@ const subscribe = (listener) => {
 
 export const useSeason = () => useSyncExternalStore(subscribe, () => active, () => false);
 
+export const useSeasonReady = () => useSyncExternalStore(subscribe, () => ready, () => false);
+
 export const seasonActive = () => active;
 
 export async function loadSeason(supabase) {
   try {
     const { data, error } = await supabase.rpc("get_season");
-    if (error || typeof data?.newyear !== "boolean") return;
-    setSeason(data.newyear);
+    if (!error && typeof data?.newyear === "boolean") setSeason(data.newyear);
   } catch {
+  } finally {
+    if (!ready) {
+      ready = true;
+      listeners.forEach((listener) => listener());
+    }
   }
 }
 

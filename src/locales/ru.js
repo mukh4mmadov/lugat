@@ -1903,6 +1903,7 @@ export default {
   "admin.settings.speaking_enabled": "Разговорная практика",
   "admin.settings.feedback_ai_enabled": "Ответы ИИ на обращения",
   "admin.settings.new_year_enabled": "Новогоднее оформление",
+  "newYear.title": "Слова к Новому году",
   "admin.settings.ai_free_daily": "Вопросы ИИ-репетитору, бесплатно",
   "admin.settings.ai_premium_daily": "Вопросы ИИ-репетитору, Premium",
   "admin.settings.grammar_free_daily": "Проверки предложений, бесплатно",

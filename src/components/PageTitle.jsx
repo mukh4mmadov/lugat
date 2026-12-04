@@ -29,6 +29,7 @@ const SECTIONS = {
   stories: "stories.title",
   guides: "guides.title",
   achievements: "nav.achievements",
+  newyear: "newYear.title",
   "forgot-password": "forgotPassword.title",
   "reset-password": "resetPassword.title",
   "complete-profile": "completeProfile.title",

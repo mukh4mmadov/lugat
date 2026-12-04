@@ -2,9 +2,10 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Hangi from "../components/Hangi";
+import PageLoader from "../components/PageLoader";
 import { DAILY_COUNT, NEW_YEAR_PHRASE, NEW_YEAR_WORDS } from "../data/newYear";
 import { useNewYear } from "../lib/newYear";
-import { useSeason } from "../lib/season";
+import { useSeason, useSeasonReady } from "../lib/season";
 import { speakKorean } from "../lib/speech";
 
 const COPY = {
@@ -29,6 +30,7 @@ const COPY = {
     listen: "Eshitish",
     note: "Natija shu qurilmada saqlanadi.",
     back: "Bosh sahifa",
+    close: "Yopish",
   },
   en: {
     title: "New Year words",
@@ -51,6 +53,7 @@ const COPY = {
     listen: "Listen",
     note: "Your progress is saved on this device.",
     back: "Home",
+    close: "Close",
   },
   ru: {
     title: "Слова к Новому году",
@@ -73,6 +76,7 @@ const COPY = {
     listen: "Слушать",
     note: "Прогресс сохраняется на этом устройстве.",
     back: "Главная",
+    close: "Закрыть",
   },
 };
 
@@ -122,6 +126,7 @@ export default function NewYearPage() {
   const lang = ["uz", "en", "ru"].includes(String(i18n.language).slice(0, 2)) ? String(i18n.language).slice(0, 2) : "uz";
   const c = COPY[lang];
   const season = useSeason();
+  const ready = useSeasonReady();
   const ny = useNewYear();
   const [flipped, setFlipped] = useState({});
   const [quiz, setQuiz] = useState(null);
@@ -133,7 +138,7 @@ export default function NewYearPage() {
 
   const batch = useMemo(() => ny.batch.map((id) => WORDS[id]).filter(Boolean), [ny.batch]);
 
-  if (!season) return <Navigate to="/" replace />;
+  if (!season) return ready ? <Navigate to="/" replace /> : <PageLoader />;
 
   const current = quiz && quiz.index < quiz.queue.length ? quiz.queue[quiz.index] : null;
   const answered = quiz?.picked != null;
@@ -205,22 +210,26 @@ export default function NewYearPage() {
                 {batch.map((word) => {
                   const open = flipped[word.id];
                   return (
-                    <li key={word.id}>
+                    <li key={word.id} className="relative">
                       <button
                         type="button"
                         aria-pressed={Boolean(open)}
                         onClick={() => setFlipped((state) => ({ ...state, [word.id]: !state[word.id] }))}
-                        className="flex min-h-[7.5rem] w-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left transition hover:border-gold-500 dark:border-white/10 dark:bg-white/5"
+                        className="flex min-h-[7.5rem] w-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-4 pr-14 text-left transition hover:border-gold-500 dark:border-white/10 dark:bg-white/5"
                       >
-                        <span className="flex items-start justify-between gap-2">
-                          <span className="text-2xl font-black">{word.ko}</span>
-                          <Speaker text={word.ko} label={c.listen} />
-                        </span>
+                        <span className="text-2xl font-black">{word.ko}</span>
                         <span className="mt-2 block">
                           <span className="block text-sm text-slate-500 dark:text-slate-400">{word.rom}</span>
-                          <span className={`block text-lg font-bold ${open ? "text-gold-600 dark:text-gold-400" : "text-transparent"}`}>{word[lang]}</span>
+                          {open ? (
+                            <span className="block text-lg font-bold text-gold-600 dark:text-gold-400">{word[lang]}</span>
+                          ) : (
+                            <span aria-hidden="true" className="block text-lg font-bold text-slate-400 dark:text-slate-500">· · ·</span>
+                          )}
                         </span>
                       </button>
+                      <span className="absolute right-3 top-3">
+                        <Speaker text={word.ko} label={c.listen} />
+                      </span>
                     </li>
                   );
                 })}
@@ -286,7 +295,7 @@ export default function NewYearPage() {
               </button>
             )}
             <button type="button" onClick={() => setQuiz(null)} className="action-btn bg-slate-100 text-slate-900 dark:bg-white/10 dark:text-white">
-              {c.all}
+              {c.close}
             </button>
           </div>
         </section>

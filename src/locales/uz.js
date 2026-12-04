@@ -1779,6 +1779,7 @@ export default {
   "admin.settings.speaking_enabled": "Gaplashish mashqi",
   "admin.settings.feedback_ai_enabled": "Fikr-mulohazalarga AI javobi",
   "admin.settings.new_year_enabled": "Yangi yil dizayni",
+  "newYear.title": "Yangi yil so'zlari",
   "admin.settings.ai_free_daily": "AI ustozga savollar, bepul",
   "admin.settings.ai_premium_daily": "AI ustozga savollar, Premium",
   "admin.settings.grammar_free_daily": "Grammatika gap tekshiruvi, bepul",
