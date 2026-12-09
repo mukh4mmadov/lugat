@@ -11,7 +11,7 @@ const urls = paths.length
   ? paths.map((path) => new URL(path, SITE).href)
   : [...(await (await fetch(`${SITE}/sitemap.xml`)).text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 
-for (const endpoint of ["https://api.indexnow.org/indexnow", "https://yandex.com/indexnow"]) {
+for (const endpoint of ["https://www.bing.com/indexnow", "https://yandex.com/indexnow"]) {
   const response = await fetch(endpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json; charset=utf-8" },
