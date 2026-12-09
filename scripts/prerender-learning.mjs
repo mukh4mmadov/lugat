@@ -6,6 +6,13 @@ import { SPEAKING_TOPICS } from "../src/data/speakingTopics.js";
 import { TOPIK_EXAMS } from "../src/data/topik/exams.js";
 import { GUIDES } from "../src/data/guides.js";
 import uz from "../src/locales/uz.js";
+import { PAPER_35_CONTENT } from "../src/data/topik/paper35Content.js";
+import { PAPER_35_TRANSCRIPT } from "../src/data/topik/paper35Transcript.js";
+import { PAPER_35_KEY_WORDS } from "../src/data/topik/paper35Vocab.js";
+import { PAPER_64_CONTENT } from "../src/data/topik/paper64Content.js";
+import { PAPER_64_TRANSCRIPT } from "../src/data/topik/paper64Transcript.js";
+import { PAPER_II_64_CONTENT } from "../src/data/topik/paperII64Content.js";
+import { PAPER_II_64_TRANSCRIPT } from "../src/data/topik/paperII64Transcript.js";
 
 const SITE = "https://www.ktalim.uz";
 const shell = fs.readFileSync("dist/index.html", "utf8");
@@ -146,6 +153,13 @@ write(
 );
 
 const topik1 = TOPIK_EXAMS.filter((exam) => exam.level !== "TOPIK II");
+const FREE_PAPERS = [
+  ["35th", PAPER_35_CONTENT, PAPER_35_TRANSCRIPT],
+  ["64th", PAPER_64_CONTENT, PAPER_64_TRANSCRIPT],
+  ["t2-64", PAPER_II_64_CONTENT, PAPER_II_64_TRANSCRIPT],
+]
+  .map(([id, content, transcript]) => ({ exam: TOPIK_EXAMS.find((exam) => exam.id === id), content, transcript }))
+  .filter(({ exam }) => exam);
 const topik2 = TOPIK_EXAMS.filter((exam) => exam.level === "TOPIK II");
 const numberList = (list) => {
   const numbers = list.map((exam) => exam.number).sort((a, b) => a - b);
@@ -162,9 +176,61 @@ write(
     url: `${SITE}/topik`,
     title: "TOPIK I va II mock imtihon onlayn — tinglash, o'qish, yozish | K-TALIM",
     description: clip(`TOPIK I mock imtihoni: ${examList}, har biri ${topik1[0].questions.length} savol${topik2.length ? `; TOPIK II: ${examList2} (tinglash, yozish, o'qish)` : ""}. Haqiqiy vaqt bilan yoki bo'limma-bo'lim, natija, daraja va AI xato tushuntirishi.`, 160),
-    body: `${nav}<h1>TOPIK I va II mock imtihonlari</h1><h2>TOPIK I</h2><p>${topik1.length} ta haqiqiy TOPIK I varianti (${examList}), har biri ${topik1[0].questions.length} savol: tinglash va o'qish. To'liq imtihonni vaqt bilan yoki har bir bo'limni alohida yeching. Oxirida ball, taxminiy daraja va AI xatolaringizni o'zbekcha tushuntiradi. Har bir imtihonning muhim so'zlari ham alohida sahifada.</p>${topik2Text}<ul>${TOPIK_EXAMS.map((exam) => `<li><a href="/topik/words/${exam.id}">${exam.level === "TOPIK II" ? "TOPIK II " : ""}${exam.number}-imtihon so'zlari</a></li>`).join("")}</ul><p><a href="/guides/topik">TOPIK nima va qanday topshiriladi</a></p>`,
+    body: `${nav}<h1>TOPIK I va II mock imtihonlari</h1><h2>TOPIK I</h2><p>${topik1.length} ta haqiqiy TOPIK I varianti (${examList}), har biri ${topik1[0].questions.length} savol: tinglash va o'qish. To'liq imtihonni vaqt bilan yoki har bir bo'limni alohida yeching. Oxirida ball, taxminiy daraja va AI xatolaringizni o'zbekcha tushuntiradi. Bepul imtihonlarning so'zlari alohida sahifada.</p>${topik2Text}<ul>${FREE_PAPERS.map(({ exam }) => `<li><a href="/topik/words/${exam.id}">${exam.level === "TOPIK II" ? "TOPIK II " : ""}${exam.number}-imtihon so'zlari</a></li>`).join("")}</ul><p><a href="/guides/topik">TOPIK nima va qanday topshiriladi</a></p>`,
   }),
 );
+
+// Same matching as TopikWordsPage: which lesson words appear in the paper, and how often.
+const ENDINGS = "(?:습니다|ㅂ니다|아요|어요|았|었|고|게|지|는|은|을|으)";
+function paperText({ content, transcript }) {
+  const parts = [...Object.values(transcript || {})];
+  Object.values(content).forEach((question) => {
+    parts.push(question.prompt, question.sharedText, question.stemText, ...(question.options || []).map((option) => option.text));
+  });
+  return parts.filter(Boolean).join("\n").replace(/<보\s?기>/g, "");
+}
+function wordsInPaper(text) {
+  const seen = new Set();
+  return lessons
+    .flatMap((lesson) => lesson.words)
+    .filter((word) => !seen.has(word.korean) && seen.add(word.korean))
+    .map((word) => {
+      const count = word.korean.split("/").map((form) => form.trim()).reduce((sum, form) => {
+        const verb = /다$/.test(form);
+        const stem = verb ? form.slice(0, -1) : form;
+        if ([...stem].length < 2) {
+          if (!verb || !stem) return sum;
+          return sum + (text.match(new RegExp(`(?:^|[^가-힣])${stem}${ENDINGS}`, "g")) || []).length;
+        }
+        return sum + (text.split(stem).length - 1);
+      }, 0);
+      return { word, count };
+    })
+    .filter((entry) => entry.count > 0)
+    .sort((a, b) => b.count - a.count);
+}
+for (const paper of FREE_PAPERS) {
+  const { exam } = paper;
+  const two = exam.level === "TOPIK II";
+  const name = `${exam.number}-TOPIK ${two ? "II" : "I"}`;
+  const url = `${SITE}/topik/words/${exam.id}`;
+  const found = wordsInPaper(paperText(paper));
+  const key = exam.id === "35th" ? PAPER_35_KEY_WORDS : [];
+  const sample = (key.length ? key.map((word) => `${word.korean} (${word.uz})`) : found.map(({ word }) => `${word.korean} (${word.uzbek})`)).slice(0, 5).join(", ");
+  const description = clip(`${name} imtihonida uchraydigan koreyscha so'zlar o'zbekcha tarjimasi bilan: ${sample}. ${found.length} ta so'z, necha marta uchragani bilan.`, 160);
+  const keyRows = key.map((word) => `<tr><td lang="ko">${escape(word.korean)}</td><td>${escape(word.romanization)}</td><td>${escape(word.uz)}</td></tr>`).join("");
+  const rows = found.map(({ word, count }) => `<tr><td lang="ko">${escape(word.korean)}</td><td>${escape(word.uzbek)}</td><td>${count}</td></tr>`).join("");
+  write(
+    `topik/words/${exam.id}`,
+    page({
+      url,
+      title: `${name} imtihoni so'zlari — o'zbekcha tarjima | K-TALIM`,
+      description,
+      body: `${nav}<h1>${escape(uz[two ? "topikWords.title2" : "topikWords.title"].replace("{{number}}", exam.number))}</h1><p>${escape(uz["topikWords.subtitle"])}</p>${keyRows ? `<h2>${escape(uz["topikWords.keyTitle"])}</h2><table><tbody>${keyRows}</tbody></table>` : ""}<h2>Darslardagi so'zlar: ${found.length} ta</h2><table><thead><tr><th>Koreyscha</th><th>O'zbekcha</th><th>Necha marta</th></tr></thead><tbody>${rows}</tbody></table><p><a href="/topik">TOPIK mock imtihonlari</a> · <a href="/guides/topik">TOPIK nima</a></p>`,
+      data: learningResource(url, `${name} imtihoni so'zlari`, description, { learningResourceType: "Vocabulary list", teaches: "TOPIK vocabulary", educationalLevel: two ? "Intermediate" : "Beginner" }),
+    }),
+  );
+}
 
 function guideBlock(block) {
   if (block.p) return `<p>${escape(block.p)}</p>`;
