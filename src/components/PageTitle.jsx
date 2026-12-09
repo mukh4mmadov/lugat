@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { deckName, lessonInfo } from "../data";
+import { setPageTitle } from "../lib/pageTitle";
 
 const SECTIONS = {
   courses: "nav.courses",
@@ -63,7 +64,7 @@ export default function PageTitle() {
     } else if (SECTIONS[section]) title = SECTIONS[section].includes(".") ? t(SECTIONS[section]) : SECTIONS[section];
     else title = t("notFound.title");
     const ownTitle = id && ["korea", "grammar", "stories", "guides"].includes(section);
-    if (!ownTitle) document.title = title ? `${title} — K-TALIM` : "K-TALIM";
+    if (!ownTitle) setPageTitle(title ? `${title} — K-TALIM` : "K-TALIM");
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");

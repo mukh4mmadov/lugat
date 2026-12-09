@@ -9,6 +9,7 @@ import { INTAKES, OFFICIAL_LINKS, TOPIK_GUIDE } from "../data/korea/guide";
 import { SOURCES, UNIVERSITIES } from "../data/korea/universities";
 import { registerContent } from "../lib/contentOverrides";
 import { formatSom, formatWon, ieqasExplain, regionName, tr, uniName, useWonRate } from "../lib/studyKorea";
+import { setPageTitle } from "../lib/pageTitle";
 
 registerContent("university", UNIVERSITIES);
 
@@ -25,7 +26,7 @@ const TABS = [
 function useTitle(title) {
   useEffect(() => {
     const previous = document.title;
-    document.title = title;
+    setPageTitle(title);
     return () => {
       document.title = previous;
     };
