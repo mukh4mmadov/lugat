@@ -82,6 +82,7 @@ const StoriesLibraryPage = page(storiesPages, "StoriesLibraryPage");
 const guides = () => import("./pages/GuidesPage");
 const GuidesIndexPage = page(guides, "GuidesIndexPage");
 const GuidePage = page(guides, "GuidePage");
+const KoreanNamePage = page(() => import("./pages/KoreanNamePage"));
 const StoryReaderPage = page(storiesPages, "StoryReaderPage");
 const LessonStoriesPage = page(storiesPages, "LessonStoriesPage");
 const AdminFeedbackPage = page(() => import("./pages/AdminFeedbackPage"));
@@ -249,6 +250,10 @@ export default function App() {
             <Route path="stories" element={<StoriesLibraryPage />} />
             <Route path="guides" element={<GuidesIndexPage />} />
             <Route path="guides/:slug" element={<GuidePage />} />
+            <Route path="ru/guides" element={<GuidesIndexPage />} />
+            <Route path="ru/guides/:slug" element={<GuidePage />} />
+            <Route path="koreyscha-ism" element={<KoreanNamePage />} />
+            <Route path="ru/koreyskoe-imya" element={<KoreanNamePage />} />
             <Route path="stories/:storyId" element={<StoryReaderPage />} />
             <Route
               path="topic/:lessonId/stories"

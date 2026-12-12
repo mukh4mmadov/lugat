@@ -5,6 +5,8 @@ import { STORIES } from "../src/data/stories/index.js";
 import { SPEAKING_TOPICS } from "../src/data/speakingTopics.js";
 import { TOPIK_EXAMS } from "../src/data/topik/exams.js";
 import { GUIDES } from "../src/data/guides.js";
+import { GUIDES_RU } from "../src/data/guidesRu.js";
+import { POPULAR_NAMES, POPULAR_NAMES_RU, toHangul } from "../src/lib/hangulName.js";
 import uz from "../src/locales/uz.js";
 import { PAPER_35_CONTENT } from "../src/data/topik/paper35Content.js";
 import { PAPER_35_TRANSCRIPT } from "../src/data/topik/paper35Transcript.js";
@@ -49,7 +51,11 @@ const learningResource = (url, name, description, extra = {}) => ({
 
 // A share image per section (public/og), so a link posted in Telegram shows what the page is about.
 const SHARE_IMAGES = [
+  [/^\/ru\/guides\/([\w-]+)/, (match) => `guide-ru-${match[1]}`],
   [/^\/guides\/([\w-]+)/, (match) => `guide-${match[1]}`],
+  [/^\/ru\/guides/, () => "guides-ru"],
+  [/^\/koreyscha-ism/, () => "korean-name"],
+  [/^\/ru\/koreyskoe-imya/, () => "korean-name-ru"],
   [/^\/guides/, () => "guides"],
   [/^\/ru\/topik/, () => "topik-ru"],
   [/^\/topik/, () => "topik"],
@@ -92,7 +98,7 @@ function write(route, html) {
   fs.writeFileSync(file, html);
   if (route) written.push(`${SITE}/${route}`);
 }
-const nav = `<p><a href="/">Bosh sahifa</a> · <a href="/courses">Darslar</a> · <a href="/grammar">Grammatika</a> · <a href="/stories">Hikoyalar</a> · <a href="/speaking">Gaplashish</a> · <a href="/topik">TOPIK</a> · <a href="/korea">Koreyada o'qish</a> · <a href="/guides">Qo'llanmalar</a></p>`;
+const nav = `<p><a href="/">Bosh sahifa</a> · <a href="/courses">Darslar</a> · <a href="/grammar">Grammatika</a> · <a href="/stories">Hikoyalar</a> · <a href="/speaking">Gaplashish</a> · <a href="/topik">TOPIK</a> · <a href="/korea">Koreyada o'qish</a> · <a href="/guides">Qo'llanmalar</a> · <a href="/koreyscha-ism">Ismingiz koreyscha</a></p>`;
 
 for (const lesson of lessons) {
   const url = `${SITE}/topic/${lesson.lesson}`;
@@ -284,17 +290,21 @@ write(
   "guides",
   page({
     url: `${SITE}/guides`,
+    alternates: { uz: `${SITE}/guides`, ru: `${SITE}/ru/guides`, "x-default": `${SITE}/guides` },
     title: "Koreys tili bo'yicha qo'llanmalar: alifbo, iboralar, K-drama so'zlari, TOPIK | K-TALIM",
-    description: "Koreys tilini o'zbek tilida o'rganuvchilar uchun qo'llanmalar: Hangul alifbosi, salomlashish, kerakli iboralar, K-drama so'zlari, hurmat darajalari, raqamlar, TOPIK va o'rganish rejasi.",
+    description: "Koreys tilini o'zbek tilida o'rganuvchilar uchun qo'llanmalar: Hangul alifbosi, salomlashish, iboralar, K-drama so'zlari, oila, taomlar, kun va oylar, raqamlar, TOPIK.",
     body: `${nav}<h1>Koreys tili bo'yicha qo'llanmalar</h1><ul>${GUIDES.map((guide) => `<li><a href="/guides/${guide.slug}">${escape(guide.title)}</a> — ${escape(guide.description)}</li>`).join("")}</ul>`,
   }),
 );
+const ruSlugs = new Set(GUIDES_RU.map((guide) => guide.slug));
+const guideAlternates = (slug) => ({ uz: `${SITE}/guides/${slug}`, ru: `${SITE}/ru/guides/${slug}`, "x-default": `${SITE}/guides/${slug}` });
 for (const guide of GUIDES) {
   const url = `${SITE}/guides/${guide.slug}`;
   write(
     `guides/${guide.slug}`,
     page({
       url,
+      alternates: ruSlugs.has(guide.slug) ? guideAlternates(guide.slug) : undefined,
       title: `${guide.title} | K-TALIM`,
       description: clip(guide.description, 160),
       body: `${nav}<article lang="uz"><h1>${escape(guide.title)}</h1><p>${escape(guide.intro)}</p>${guide.sections.map((section, index) => `<h2>${index + 1}. ${escape(section.heading)}</h2>${section.blocks.map(guideBlock).join("")}`).join("")}</article>`,
@@ -375,9 +385,9 @@ for (const [route, prefix, count] of [["privacy", "privacy", 13], ["terms", "ter
 const homeDescription ="Koreys tilini o'zbek tilida o'rganing: TOPIK imtihoniga tayyorgarlik, grammatika, so'zlar, AI ustoz va Koreyada o'qish bo'yicha qo'llanma.";
 const home = page({
   url: `${SITE}/`,
-  title: "K-TALIM — Koreys tili va TOPIK, hammasi bir joyda",
+  title: "Koreys tilini o'zbek tilida o'rganish — TOPIK, darslar, grammatika | K-TALIM",
   description: homeDescription,
-  body: `<h1>K-TALIM — Koreys tili va TOPIK, hammasi bir joyda</h1><p>${escape(homeDescription)}</p>
+  body: `<h1>K-TALIM — koreys tilini o'zbek tilida o'rganing</h1><p>${escape(homeDescription)}</p>
 <h2><a href="/courses">So'z yodlash: ${lessons.length} mavzu, ${wordCount} so'z</a></h2><p>Har bir so'z o'qilishi, o'zbekcha, inglizcha va ruscha tarjimasi hamda misol gap bilan. So'zlar aqlli takrorlash bilan yodlanadi: har bir so'z unuta boshlaganingizda qaytadi. Mashqlar: test, eshitish, yozish va diktant.</p>
 <h2><a href="/grammar">Grammatika: ${GRAMMAR.length} mavzu</a></h2><p>O'zbekcha tushuntirish, misollar, ko'p uchraydigan xatolar va mashqlar. Gap tuzsangiz, AI uni tekshirib beradi.</p>
 <h2><a href="/stories">Hikoyalar: ${STORIES.length} ta</a></h2><p>Darsdagi so'zlar bilan yozilgan qisqa hikoyalar, so'zni bosib tarjimasini ko'rish va savollar.</p>
@@ -398,8 +408,63 @@ const home = page({
 });
 write("", home);
 
+const navRu = `<p><a href="/">K-TALIM</a> · <a href="/ru/guides">Руководства</a> · <a href="/ru/koreyskoe-imya">Имя по-корейски</a> · <a href="/ru/topik">TOPIK</a> · <a href="/ru/korea">Учёба в Корее</a></p>`;
+write(
+  "ru/guides",
+  page({
+    lang: "ru",
+    url: `${SITE}/ru/guides`,
+    alternates: { uz: `${SITE}/guides`, ru: `${SITE}/ru/guides`, "x-default": `${SITE}/guides` },
+    title: "Корейский язык для начинающих: алфавит, фразы, слова из дорам, числа | K-TALIM",
+    description: "Бесплатные руководства по корейскому языку на русском: алфавит хангыль, приветствия, нужные фразы, слова из дорам и K-pop, корейские числа. С произношением.",
+    body: `${navRu}<h1>Руководства по корейскому языку</h1><ul>${GUIDES_RU.map((guide) => `<li><a href="/ru/guides/${guide.slug}">${escape(guide.title)}</a> — ${escape(guide.description)}</li>`).join("")}</ul>`,
+  }),
+);
+for (const guide of GUIDES_RU) {
+  const url = `${SITE}/ru/guides/${guide.slug}`;
+  write(
+    `ru/guides/${guide.slug}`,
+    page({
+      lang: "ru",
+      url,
+      alternates: guideAlternates(guide.slug),
+      title: `${guide.title} | K-TALIM`,
+      description: clip(guide.description, 160),
+      body: `${navRu}<article lang="ru"><h1>${escape(guide.title)}</h1><p>${escape(guide.intro)}</p>${guide.sections.map((section, index) => `<h2>${index + 1}. ${escape(section.heading)}</h2>${section.blocks.map(guideBlock).join("")}`).join("")}</article>`,
+      data: { "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, url, inLanguage: "ru", author: { "@type": "Organization", name: "K-TALIM", url: SITE }, publisher: { "@type": "Organization", name: "K-TALIM", url: SITE } },
+    }),
+  );
+}
+
+const nameAlternates = { uz: `${SITE}/koreyscha-ism`, ru: `${SITE}/ru/koreyskoe-imya`, "x-default": `${SITE}/koreyscha-ism` };
+const nameRows = (names) => `<table><tbody>${names.map((name) => `<tr><td>${escape(name)}</td><td lang="ko">${toHangul(name)}</td></tr>`).join("")}</tbody></table>`;
+const nameTool = (url, name, description, lang) => ({ "@context": "https://schema.org", "@type": "WebApplication", name, description, url, inLanguage: lang, applicationCategory: "EducationalApplication", operatingSystem: "Any", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "UZS" } });
+write(
+  "koreyscha-ism",
+  page({
+    url: `${SITE}/koreyscha-ism`,
+    alternates: nameAlternates,
+    title: "Ismingiz koreyscha qanday yoziladi? Ismni koreys tilida yozish | K-TALIM",
+    description: "Ismingizni yozing va u koreys harflarida (hangul) qanday yozilishini, o'qilishini va qaysi harflardan tuzilganini bilib oling. Mashhur o'zbek ismlari koreyscha.",
+    body: `${nav}<h1>Ismingiz koreys tilida qanday yoziladi?</h1><p>Ismingizni yozing: u koreys harflarida (hangul) chiqadi, talaffuzini eshitasiz va qaysi harflardan tuzilganini ko'rasiz. Ism qanday o'qilsa, shunday yoziladi: koreyslar chet el ismlarini shu tartibda yozadi. Koreys tilida f, v, z va x tovushlari yo'q, ular eng yaqin harf bilan yoziladi.</p><h2>Mashhur o'zbek ismlari koreyscha</h2>${nameRows(POPULAR_NAMES)}<p><a href="/guides/hangul">Koreys alifbosini o'rganish</a> · <a href="/guides">Qo'llanmalar</a></p>`,
+    data: nameTool(`${SITE}/koreyscha-ism`, "Ismingiz koreyscha", "Ismni koreys harflarida yozish va talaffuzini eshitish", "uz"),
+  }),
+);
+write(
+  "ru/koreyskoe-imya",
+  page({
+    lang: "ru",
+    url: `${SITE}/ru/koreyskoe-imya`,
+    alternates: nameAlternates,
+    title: "Ваше имя на корейском: как написать имя хангылем | K-TALIM",
+    description: "Напишите своё имя и узнайте, как оно пишется корейскими буквами (хангыль), как звучит и из каких букв состоит. Популярные русские и казахские имена по-корейски.",
+    body: `${navRu}<h1>Как пишется ваше имя по-корейски?</h1><p>Напишите имя: оно появится корейскими буквами (хангыль), вы услышите произношение и увидите, из каких букв оно состоит. Имя пишется так, как звучит: так корейцы записывают иностранные имена. Звуков ф, в, з и х в корейском нет, поэтому они пишутся ближайшей буквой.</p><h2>Популярные имена по-корейски</h2>${nameRows(POPULAR_NAMES_RU)}<h2>Узбекские имена по-корейски</h2>${nameRows(POPULAR_NAMES.slice(0, 24))}<p><a href="/ru/guides/hangul">Корейский алфавит</a> · <a href="/ru/guides">Руководства</a></p>`,
+    data: nameTool(`${SITE}/ru/koreyskoe-imya`, "Имя по-корейски", "Написать имя корейскими буквами и услышать произношение", "ru"),
+  }),
+);
+
 const sitemapPath = "dist/sitemap.xml";
-const sections = /\s*<url><loc>[^<]*\/(grammar|stories|speaking|topik|study|lesson|topic|guides|courses|premium|privacy|terms|search|future-updates)(\/[^<]*)?<\/loc><\/url>/g;
+const sections = /\s*<url><loc>[^<]*\/(grammar|stories|speaking|topik|study|lesson|topic|guides|courses|premium|privacy|terms|search|future-updates|koreyscha-ism|koreyskoe-imya)(\/[^<]*)?<\/loc><\/url>/g;
 const sitemap = fs.readFileSync(sitemapPath, "utf8").replace(sections, "");
 const urls = written.map((loc) => `  <url><loc>${loc}</loc></url>`).join("\n");
 fs.writeFileSync(sitemapPath, sitemap.replace("</urlset>", `${urls}\n</urlset>`));

@@ -1,9 +1,12 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import GlassCard from "../components/GlassCard";
+import ShareLink from "../components/ShareLink";
 import { GUIDES, getGuide } from "../data/guides";
+import { GUIDES_RU, getGuideRu } from "../data/guidesRu";
+import { RU_PREFIX } from "../hooks/useLocalePath";
 import { speakKorean } from "../lib/speech";
 
 const HANGUL = /[ᄀ-ᇿ㄰-㆏가-힣]/;
@@ -59,17 +62,28 @@ function Block({ block, rate }) {
   );
 }
 
+// /ru/guides shows the Russian guides, every other address the Uzbek ones.
+function useGuides() {
+  const ru = RU_PREFIX.test(useLocation().pathname);
+  return { ru, base: ru ? "/ru/guides" : "/guides", list: ru ? GUIDES_RU : GUIDES, find: ru ? getGuideRu : getGuide };
+}
+
 export function GuidesIndexPage() {
   const { t } = useTranslation();
+  const { ru, base, list } = useGuides();
   return (
     <div className="mx-auto max-w-3xl space-y-5">
       <header className="px-1">
         <h1 className="text-3xl font-black">{t("guides.title")}</h1>
         <p className="mt-1 text-slate-600 dark:text-slate-300">{t("guides.text")}</p>
       </header>
+      <Link to={ru ? "/ru/koreyskoe-imya" : "/koreyscha-ism"} className="block rounded-3xl bg-gradient-to-r from-sky-500 via-indigo-500 to-fuchsia-500 p-5 text-white shadow-lg transition hover:-translate-y-0.5">
+        <span lang="ko" className="block text-3xl font-black">{ru ? "알렉산드르" : "무함마드"}</span>
+        <span className="mt-1 block text-base font-black">{t("guides.nameTool")}</span>
+      </Link>
       <div className="grid gap-3">
-        {GUIDES.map((guide) => (
-          <Link key={guide.slug} to={`/guides/${guide.slug}`} className="block">
+        {list.map((guide) => (
+          <Link key={guide.slug} to={`${base}/${guide.slug}`} className="block">
             <GlassCard className="flex items-start gap-4 transition hover:-translate-y-0.5">
               <span aria-hidden="true" className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-brand-100 text-2xl font-black text-brand-700 dark:bg-brand-500/20 dark:text-brand-200">{guide.emoji}</span>
               <span className="min-w-0">
@@ -88,15 +102,17 @@ export function GuidePage() {
   const { t } = useTranslation();
   const { slug } = useParams();
   const rate = useSelector((state) => state.progress.settings.speechRate);
-  const guide = getGuide(slug);
+  const { ru, base, find } = useGuides();
+  const guide = find(slug);
   useDocumentTitle(guide?.title);
-  if (!guide) return <Navigate to="/guides" replace />;
+  if (!guide) return <Navigate to={base} replace />;
   return (
-    <article className="mx-auto max-w-3xl space-y-5" lang="uz">
-      <Link to="/guides" className="px-1 text-sm font-bold text-brand-600 dark:text-brand-300">← {t("guides.title")}</Link>
+    <article className="mx-auto max-w-3xl space-y-5" lang={ru ? "ru" : "uz"}>
+      <Link to={base} className="px-1 text-sm font-bold text-brand-600 dark:text-brand-300">← {t("guides.title")}</Link>
       <GlassCard>
         <h1 className="text-2xl font-black leading-tight md:text-3xl">{guide.title}</h1>
         <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-200">{guide.intro}</p>
+        <ShareLink title={guide.title} className="mt-4" />
         <nav aria-label={guide.title} className="mt-5 rounded-2xl bg-slate-100 p-4 dark:bg-white/5">
           <ol className="grid gap-1 text-sm font-bold sm:grid-cols-2">
             {guide.sections.map((section, index) => (
@@ -113,6 +129,9 @@ export function GuidePage() {
           </section>
         </GlassCard>
       ))}
+      <div className="flex justify-center pb-2">
+        <ShareLink title={guide.title} />
+      </div>
     </article>
   );
 }

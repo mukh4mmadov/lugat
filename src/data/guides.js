@@ -871,6 +871,272 @@ export const GUIDES = [
       },
     ],
   },
+  {
+    slug: "family",
+    emoji: "👨‍👩‍👧",
+    title: "Koreys tilida oila a'zolari: ota, ona, aka, opa va boshqalar",
+    description: "Koreys tilida oila a'zolari o'zbek tilida: ota-ona, aka-uka, opa-singil, bobo-buvi. Aka va opa so'zlari kim gapirayotganiga qarab o'zgaradi. Talaffuzi bilan.",
+    intro: "Koreys tilida oila so'zlari o'zbek tiliga juda o'xshaydi: aka, uka, opa va singil alohida so'zlar bilan aytiladi. Bitta farq bor: «aka» va «opa» so'zlari gapirayotgan odam qiz yoki o'g'il bolaligiga qarab o'zgaradi. Koreyscha so'z ustiga bossangiz, talaffuzini eshitasiz.",
+    sections: [
+      {
+        heading: "Ota-ona, bobo-buvi",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["아버지", "abeoji", "ota"],
+                ["아빠", "appa", "dada (yaqin, erkalab)"],
+                ["어머니", "eomeoni", "ona"],
+                ["엄마", "eomma", "oyi (yaqin, erkalab)"],
+                ["부모님", "bumonim", "ota-ona (hurmat bilan)"],
+                ["할아버지", "harabeoji", "bobo"],
+                ["할머니", "halmeoni", "buvi"],
+                ["가족", "gajok", "oila"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: "Aka-uka, opa-singil: kim gapiryapti, shunga qarab",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi", "Kim aytadi"],
+              ko: 0,
+              rows: [
+                ["오빠", "oppa", "aka", "qiz bola"],
+                ["형", "hyeong", "aka", "o'g'il bola"],
+                ["언니", "eonni", "opa", "qiz bola"],
+                ["누나", "nuna", "opa", "o'g'il bola"],
+                ["남동생", "namdongsaeng", "uka", "hamma"],
+                ["여동생", "yeodongsaeng", "singil", "hamma"],
+                ["동생", "dongsaeng", "uka yoki singil", "hamma"],
+              ],
+            },
+          },
+          { p: "Masalan, Aziz akasini 형 (hyeong) deb chaqiradi, Madina esa o'z akasini 오빠 (oppa) deydi. Bu so'zlar faqat qarindoshga emas, yoshi kattaroq do'stga ham aytiladi." },
+        ],
+      },
+      {
+        heading: "Er-xotin, farzandlar va boshqa qarindoshlar",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["남편", "nampyeon", "er"],
+                ["아내", "anae", "xotin, rafiqa"],
+                ["아들", "adeul", "o'g'il"],
+                ["딸", "ttal", "qiz (farzand)"],
+                ["아이", "ai", "bola"],
+                ["삼촌", "samchon", "amaki (otaning aka-ukasi)"],
+                ["이모", "imo", "xola (onaning opa-singlisi)"],
+                ["고모", "gomo", "amma (otaning opa-singlisi)"],
+                ["사촌", "sachon", "amakivachcha, xolavachcha"],
+              ],
+            },
+          },
+          { p: "Koreyslar kafedagi ayol xodimni ham ko'pincha 이모 (imo, «xola») deb chaqiradi: bu iliq va hurmatli murojaat." },
+        ],
+      },
+      {
+        heading: "Oila haqida gaplar",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["가족이 몇 명이에요?", "gajogi myeot myeongieyo?", "Oilangiz necha kishi?"],
+                ["우리 가족은 다섯 명이에요", "uri gajogeun daseot myeongieyo", "Oilamiz besh kishi"],
+                ["형제가 있어요?", "hyeongjega isseoyo?", "Aka-ukangiz bormi?"],
+                ["저는 막내예요", "jeoneun mangnaeyeyo", "Men kenjaman"],
+              ],
+            },
+          },
+          { links: [{ to: "/guides/korean-numbers", label: "Koreyscha raqamlar" }, { to: "/guides/politeness", label: "Hurmat darajalari" }, { to: "/koreyscha-ism", label: "Ismingiz koreyscha" }] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "korean-food",
+    emoji: "🍜",
+    title: "Koreys taomlari va ovqat so'zlari: kimchi, bibimbap, ramyon",
+    description: "Mashhur koreys taomlari o'zbek tilida: kimchi, bibimbap, ramyon, tteokbokki. Ta'm so'zlari va kafeda buyurtma berish iboralari. Talaffuzi bilan.",
+    intro: "Koreys taomlari K-drama va K-pop bilan birga butun dunyoga tarqaldi. Bu qo'llanmada eng mashhur taomlar nomi, ta'm so'zlari va kafeda kerak bo'ladigan iboralar bor. Koreyscha so'z ustiga bossangiz, talaffuzini eshitasiz.",
+    sections: [
+      {
+        heading: "Mashhur koreys taomlari",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Bu nima"],
+              ko: 0,
+              rows: [
+                ["김치", "gimchi", "achchiq tuzlangan karam, deyarli har ovqatda"],
+                ["비빔밥", "bibimbap", "guruch ustida sabzavot, tuxum va qalampir pastasi, aralashtirib yeyiladi"],
+                ["라면", "ramyeon", "tez tayyorlanadigan achchiq lag'mon"],
+                ["떡볶이", "tteokbokki", "achchiq sousdagi guruch xamiri bo'laklari"],
+                ["김밥", "gimbap", "dengiz o'tiga o'ralgan guruch va ichlik"],
+                ["불고기", "bulgogi", "shirin sousda qovurilgan go'sht"],
+                ["삼겹살", "samgyeopsal", "stol ustida pishiriladigan cho'chqa go'shti"],
+                ["냉면", "naengmyeon", "sovuq lag'mon"],
+                ["치킨", "chikin", "qovurilgan tovuq"],
+                ["밥", "bap", "guruch, ovqat"],
+              ],
+            },
+          },
+          { p: "Diqqat: Koreyada cho'chqa go'shti juda ko'p ishlatiladi. Halol ovqat qidirsangiz, «돼지고기 있어요?» (dwaejigogi isseoyo? — cho'chqa go'shti bormi?) deb so'rang. 돼지고기 — cho'chqa go'shti, 소고기 — mol go'shti, 닭고기 — tovuq go'shti." },
+        ],
+      },
+      {
+        heading: "Ta'm so'zlari",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["맛있어요", "masisseoyo", "mazali"],
+                ["맛없어요", "madeopseoyo", "mazasiz"],
+                ["매워요", "maewoyo", "achchiq"],
+                ["달아요", "darayo", "shirin"],
+                ["짜요", "jjayo", "sho'r"],
+                ["셔요", "syeoyo", "nordon"],
+                ["배불러요", "baebulleoyo", "to'ydim"],
+                ["배고파요", "baegopayo", "qornim och"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: "Kafeda",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["메뉴 주세요", "menyu juseyo", "Menyu bering"],
+                ["이거 하나 주세요", "igeo hana juseyo", "Shundan bitta bering"],
+                ["안 맵게 해 주세요", "an maepge hae juseyo", "Achchiq qilmang"],
+                ["물 좀 주세요", "mul jom juseyo", "Suv bering"],
+                ["포장해 주세요", "pojanghae juseyo", "Olib ketaman (o'rab bering)"],
+                ["잘 먹겠습니다", "jal meokgetseumnida", "Yoqimli ishtaha (ovqat oldidan)"],
+                ["잘 먹었습니다", "jal meogeotseumnida", "Rahmat, mazali edi (ovqatdan keyin)"],
+              ],
+            },
+          },
+          { links: [{ to: "/guides/basic-phrases", label: "Kerakli iboralar" }, { to: "/korea", label: "Koreyada o'qish" }] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "days-months-time",
+    emoji: "📅",
+    title: "Koreys tilida hafta kunlari, oylar, soat va sana",
+    description: "Koreys tilida hafta kunlari, oylar, soat va sana o'zbek tilida: 월요일, 일월, 세 시 삼십 분. Qaysi raqam tizimi qachon ishlatiladi. Talaffuzi bilan.",
+    intro: "Kunlar, oylar va vaqtni aytish uchun koreyscha raqamlarni bilish kerak. Oylar va daqiqalar xitoycha raqamlar bilan, soat esa koreyscha raqamlar bilan aytiladi. Koreyscha so'z ustiga bossangiz, talaffuzini eshitasiz.",
+    sections: [
+      {
+        heading: "Hafta kunlari",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["월요일", "woryoil", "dushanba"],
+                ["화요일", "hwayoil", "seshanba"],
+                ["수요일", "suyoil", "chorshanba"],
+                ["목요일", "mogyoil", "payshanba"],
+                ["금요일", "geumyoil", "juma"],
+                ["토요일", "toyoil", "shanba"],
+                ["일요일", "iryoil", "yakshanba"],
+              ],
+            },
+          },
+          { p: "Kun nomlari tabiat bilan bog'liq: 월 — oy, 화 — olov, 수 — suv, 목 — daraxt, 금 — oltin, 토 — tuproq, 일 — quyosh. 요일 «hafta kuni» degani." },
+        ],
+      },
+      {
+        heading: "Oylar",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["일월", "irwol", "yanvar"],
+                ["이월", "iwol", "fevral"],
+                ["삼월", "samwol", "mart"],
+                ["사월", "sawol", "aprel"],
+                ["오월", "owol", "may"],
+                ["유월", "yuwol", "iyun (육월 emas)"],
+                ["칠월", "chirwol", "iyul"],
+                ["팔월", "parwol", "avgust"],
+                ["구월", "guwol", "sentyabr"],
+                ["시월", "siwol", "oktyabr (십월 emas)"],
+                ["십일월", "sibirwol", "noyabr"],
+                ["십이월", "sibiwol", "dekabr"],
+              ],
+            },
+          },
+          { p: "Oylar oddiy: raqam + 월. Faqat ikkita istisno bor: iyun 유월, oktyabr 시월 deb yoziladi." },
+        ],
+      },
+      {
+        heading: "Soat va daqiqa",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["한 시", "han si", "soat bir"],
+                ["세 시 삼십 분", "se si samsip bun", "uch o'ttiz"],
+                ["세 시 반", "se si ban", "uch yarim"],
+                ["열두 시", "yeoldu si", "soat o'n ikki"],
+                ["오전", "ojeon", "tushdan oldin"],
+                ["오후", "ohu", "tushdan keyin"],
+                ["지금 몇 시예요?", "jigeum myeot siyeyo?", "Hozir soat necha?"],
+              ],
+            },
+          },
+          { p: "Soat koreyscha raqam bilan (한, 두, 세 시), daqiqa esa xitoycha raqam bilan (십, 삼십 분) aytiladi. Bu boshlovchilarning eng ko'p xatosi." },
+        ],
+      },
+      {
+        heading: "Sana va vaqt so'zlari",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["오늘", "oneul", "bugun"],
+                ["어제", "eoje", "kecha"],
+                ["내일", "naeil", "ertaga"],
+                ["이번 주", "ibeon ju", "shu hafta"],
+                ["주말", "jumal", "dam olish kunlari"],
+                ["오월 칠일", "owol chiril", "7-may"],
+                ["생일이 언제예요?", "saengiri eonjeyeyo?", "Tug'ilgan kuningiz qachon?"],
+              ],
+            },
+          },
+          { p: "Koreyada sana o'zbekchadan teskari tartibda yoziladi: yil, oy, kun. Masalan, 2026년 5월 7일 — 2026-yil 7-may." },
+          { links: [{ to: "/guides/korean-numbers", label: "Koreyscha raqamlar" }, { to: "/topik", label: "TOPIK mock imtihon" }] },
+        ],
+      },
+    ],
+  },
 ];
 
 export const getGuide = (slug) => GUIDES.find((guide) => guide.slug === slug) || null;

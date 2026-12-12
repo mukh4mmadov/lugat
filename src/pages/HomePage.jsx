@@ -100,6 +100,7 @@ function GuestHome() {
           <Link to="/courses" className="inline-flex min-h-[2.75rem] items-center rounded-xl border border-slate-200 px-4 dark:border-slate-700">{t("home.browseLessons")}</Link>
           <Link to="/grammar" className="inline-flex min-h-[2.75rem] items-center rounded-xl border border-slate-200 px-4 dark:border-slate-700">{t("nav.grammar")}</Link>
           <Link to="/guides" className="inline-flex min-h-[2.75rem] items-center rounded-xl border border-slate-200 px-4 dark:border-slate-700">{t("guides.title")}</Link>
+          <Link to="/koreyscha-ism" className="inline-flex min-h-[2.75rem] items-center rounded-xl border border-slate-200 px-4 dark:border-slate-700">{t("koreanName.short")}</Link>
         </div>
       </section>
 
@@ -328,6 +329,14 @@ function LearnerHome() {
           {t("guides.title")}
         </p>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t("home.guidesText")}</p>
+      </Link>
+
+      <Link to="/koreyscha-ism" className={`${card} flex items-center gap-4 p-5 transition hover:border-slate-300 dark:hover:border-slate-700`}>
+        <span lang="ko" aria-hidden="true" className="text-2xl font-black text-blue-600 dark:text-blue-400">이름</span>
+        <span>
+          <span className="block font-black">{t("koreanName.title")}</span>
+          <span className="mt-1 block text-sm text-slate-600 dark:text-slate-300">{t("koreanName.teaser")}</span>
+        </span>
       </Link>
 
       <KoreaBanner />

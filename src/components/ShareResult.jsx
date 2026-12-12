@@ -5,14 +5,15 @@ import { drawResultCard, SITE_URL } from "../lib/resultCard";
 
 const toBlob = (canvas) => new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 
-export default function ShareResult({ card, text, fileName = "k-talim-result" }) {
+// card: a result card (score, percent). draw: any other picture, as a function that returns a canvas.
+export default function ShareResult({ card, draw, text, url = SITE_URL, label, fileName = "k-talim-result" }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [preview, setPreview] = useState(null);
-  const message = `${text}\n${SITE_URL}`;
+  const message = `${text}\n${url}`;
 
   async function share() {
-    const canvas = drawResultCard({ ...card, footer: t("shareResult.footer") });
+    const canvas = draw ? draw() : drawResultCard({ ...card, footer: t("shareResult.footer") });
     const blob = await toBlob(canvas);
     const file = blob && new File([blob], `${fileName}.png`, { type: "image/png" });
     if (file && navigator.canShare?.({ files: [file] })) {
@@ -30,7 +31,7 @@ export default function ShareResult({ card, text, fileName = "k-talim-result" })
   return (
     <>
       <button type="button" onClick={share} className="action-btn inline-flex items-center gap-2 bg-brand-500 text-white">
-        <span aria-hidden="true">📤</span> {t("shareResult.button")}
+        <span aria-hidden="true">📤</span> {label || t("shareResult.button")}
       </button>
       {open &&
         createPortal(
@@ -52,7 +53,7 @@ export default function ShareResult({ card, text, fileName = "k-talim-result" })
                   ⬇ {t("shareResult.download")}
                 </a>
                 <a
-                  href={`https://t.me/share/url?url=${encodeURIComponent(SITE_URL)}&text=${encodeURIComponent(text)}`}
+                  href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`}
                   target="_blank"
                   rel="noreferrer"
                   className="rounded-2xl bg-brand-500 px-4 py-3 text-center text-sm font-black text-white"
