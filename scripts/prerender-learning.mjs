@@ -47,6 +47,25 @@ const learningResource = (url, name, description, extra = {}) => ({
   ...extra,
 });
 
+// A share image per section (public/og), so a link posted in Telegram shows what the page is about.
+const SHARE_IMAGES = [
+  [/^\/guides\/([\w-]+)/, (match) => `guide-${match[1]}`],
+  [/^\/guides/, () => "guides"],
+  [/^\/ru\/topik/, () => "topik-ru"],
+  [/^\/topik/, () => "topik"],
+  [/^\/grammar/, () => "grammar"],
+  [/^\/stories/, () => "stories"],
+  [/^\/(courses|topic|units|study)/, () => "courses"],
+];
+function shareImage(url) {
+  const path = url.slice(SITE.length);
+  for (const [pattern, name] of SHARE_IMAGES) {
+    const match = path.match(pattern);
+    if (match && fs.existsSync(`public/og/${name(match)}.jpg`)) return `${SITE}/og/${name(match)}.jpg`;
+  }
+  return `${SITE}/og-image.jpg`;
+}
+
 function page({ url, title, description, body, data, lang = "uz", alternates }) {
   let html = shell
     .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
@@ -58,7 +77,8 @@ function page({ url, title, description, body, data, lang = "uz", alternates }) 
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escape(title)}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escape(description)}$2`)
-    .replace(/<link rel="canonical"[^>]*>/, "");
+    .replace(/<link rel="canonical"[^>]*>/, "")
+    .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g, `$1${shareImage(url)}$2`);
   const json = data ? `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n` : "";
   const links = alternates ? Object.entries(alternates).map(([code, href]) => `  <link rel="alternate" hreflang="${code}" href="${href}" />\n`).join("") : "";
   html = html.replace("</head>", `  <link rel="canonical" href="${url}" />\n${links}${json}  </head>`);
@@ -264,8 +284,8 @@ write(
   "guides",
   page({
     url: `${SITE}/guides`,
-    title: "Koreys tili bo'yicha qo'llanmalar: alifbo, raqamlar, TOPIK | K-TALIM",
-    description: "Koreys tilini o'zbek tilida o'rganuvchilar uchun qo'llanmalar: Hangul alifbosi, koreyscha raqamlar va TOPIK imtihoni haqida to'liq ma'lumot.",
+    title: "Koreys tili bo'yicha qo'llanmalar: alifbo, iboralar, K-drama so'zlari, TOPIK | K-TALIM",
+    description: "Koreys tilini o'zbek tilida o'rganuvchilar uchun qo'llanmalar: Hangul alifbosi, salomlashish, kerakli iboralar, K-drama so'zlari, hurmat darajalari, raqamlar, TOPIK va o'rganish rejasi.",
     body: `${nav}<h1>Koreys tili bo'yicha qo'llanmalar</h1><ul>${GUIDES.map((guide) => `<li><a href="/guides/${guide.slug}">${escape(guide.title)}</a> — ${escape(guide.description)}</li>`).join("")}</ul>`,
   }),
 );

@@ -95,7 +95,8 @@ function page({ lang, route, title, description, body, data }) {
     .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
     .replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1${L.locale}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escape(title)}$2`)
-    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escape(description)}$2`);
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escape(description)}$2`)
+    .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*(")/g, `$1${SITE}/og/${lang === "ru" ? "korea-ru" : "korea"}.jpg$2`);
   html = html.replace(/<link rel="canonical"[^>]*>/, "");
   html = html.replace("</head>", `  <link rel="canonical" href="${url}" />\n${alternates}${data ? json(data) : ""}  </head>`);
   html = html.replace(/<div id="root">([\s\S]*?)<!--\/splash--><\/div>/, (match, splash) => `<div id="root">${splash}<main style="max-width:720px;margin:0 auto;padding:24px;font-family:sans-serif;line-height:1.6">${body}</main></div>`);

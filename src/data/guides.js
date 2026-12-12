@@ -182,7 +182,7 @@ export const GUIDES = [
         heading: "Keyingi qadam",
         blocks: [
           { p: "Harflarni o'rgangach, ularni so'zlarda mashq qiling: K-TALIM darslarida har bir so'zni eshitib, kartochka va testlar bilan yodlaysiz." },
-          { links: [{ to: "/topic/1/study", label: "Birinchi mavzuni boshlash" }, { to: "/guides/korean-numbers", label: "Koreyscha raqamlar" }] },
+          { links: [{ to: "/topic/1/study", label: "Birinchi mavzuni boshlash" }, { to: "/guides/korean-numbers", label: "Koreyscha raqamlar" }, { to: "/guides/greetings", label: "Salomlashish" }, { to: "/guides/learn-korean", label: "O'rganish rejasi" }] },
         ],
       },
     ],
@@ -419,6 +419,454 @@ export const GUIDES = [
         heading: "Rasmiy manbalar",
         blocks: [
           { p: "Imtihon sanasi, narxi va qoidalari bo'yicha yakuniy ma'lumot faqat rasmiy saytlarda: topik.go.kr (TOPIK rasmiy sayti) va topiktashkec.uz (Toshkentdagi Koreya ta'lim markazi)." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "greetings",
+    emoji: "👋",
+    title: "Koreys tilida salomlashish, xayrlashish va tanishuv",
+    description: "Koreys tilida salom, xayr va tanishuv o'zbek tilida: annyeonghaseyo, annyeonghi gaseyo va gyeseyo farqi, o'zingizni tanishtirish. Talaffuzi bilan.",
+    intro: "Koreys tilida salomlashish suhbatdoshning yoshi va mavqeiga qarab o'zgaradi. Eng ko'p ishlatiladigani 안녕하세요 (annyeonghaseyo): u istalgan odamga, kunning istalgan vaqtida mos keladi. Quyida eng kerakli salomlashish, xayrlashish va tanishuv iboralari. Koreyscha so'z ustiga bossangiz, talaffuzini eshitasiz.",
+    sections: [
+      {
+        heading: "Salomlashish",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi", "Qachon ishlatiladi"],
+              ko: 0,
+              rows: [
+                ["안녕하세요", "annyeonghaseyo", "Assalomu alaykum, salom", "istalgan odamga, kun bo'yi"],
+                ["안녕하십니까", "annyeonghasimnikka", "Assalomu alaykum (rasmiy)", "ish joyida, rasmiy chiqishda"],
+                ["안녕", "annyeong", "Salom (yoki xayr)", "do'stga, yoshi kichikka"],
+                ["여보세요", "yeoboseyo", "Allo", "faqat telefonda"],
+                ["좋은 아침이에요", "joeun achimieyo", "Xayrli tong", "kamroq ishlatiladi, 안녕하세요 ham bo'ladi"],
+              ],
+            },
+          },
+          { p: "Koreyslar kundalik hayotda «xayrli tong», «xayrli kech» kabi alohida salomlarni kam ishlatadi: 안녕하세요 ertalab ham, kechqurun ham to'g'ri. Tanish odamga ko'pincha «ovqatlandingizmi?» deb ham salom beriladi: 식사하셨어요? (siksahasyeosseoyo?)." },
+        ],
+      },
+      {
+        heading: "Xayrlashish: 가세요 va 계세요 farqi",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi", "Qachon ishlatiladi"],
+              ko: 0,
+              rows: [
+                ["안녕히 가세요", "annyeonghi gaseyo", "Yaxshi boring", "u ketyapti, siz qolyapsiz"],
+                ["안녕히 계세요", "annyeonghi gyeseyo", "Yaxshi qoling", "siz ketyapsiz, u qolyapti"],
+                ["잘 가", "jal ga", "Yaxshi bor", "do'stga"],
+                ["또 만나요", "tto mannayo", "Yana ko'rishguncha", "muloyim"],
+                ["내일 봐요", "naeil bwayo", "Ertaga ko'rishamiz", "muloyim"],
+                ["안녕히 주무세요", "annyeonghi jumuseyo", "Xayrli tun (yaxshi uxlang)", "kattalarga"],
+                ["잘 자", "jal ja", "Xayrli tun", "do'stga, yoshi kichikka"],
+              ],
+            },
+          },
+          { p: "Eng ko'p uchraydigan xato: 가세요 bilan 계세요 ni chalkashtirish. 가다 — «ketmoq», 계시다 — «bo'lmoq, qolmoq» (hurmat shakli). Ketayotgan odamga «yaxshi boring», qolayotgan odamga «yaxshi qoling» deysiz. Ikkalangiz ham ketayotgan bo'lsangiz, 안녕히 가세요 deyiladi." },
+        ],
+      },
+      {
+        heading: "Tanishuv: o'zingizni tanishtirish",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["처음 뵙겠습니다", "cheoeum boepgetseumnida", "Birinchi marta ko'rishib turibmiz (rasmiy tanishuv)"],
+                ["만나서 반가워요", "mannaseo bangawoyo", "Tanishganimdan xursandman"],
+                ["반갑습니다", "bangapseumnida", "Tanishganimdan xursandman (rasmiy)"],
+                ["이름이 뭐예요?", "ireumi mwoyeyo?", "Ismingiz nima?"],
+                ["저는 알리입니다", "jeoneun alliimnida", "Men Aliman"],
+                ["저는 우즈베키스탄 사람이에요", "jeoneun ujeubekiseutan saramieyo", "Men o'zbekistonlikman"],
+                ["저는 학생이에요", "jeoneun haksaengieyo", "Men talabaman"],
+                ["잘 부탁드립니다", "jal butakdeurimnida", "Yaxshi munosabatda bo'laylik (tanishuv oxirida)"],
+              ],
+            },
+          },
+          { p: "O'zingizni tanishtirish uchun 저는 + ism + 입니다 yetarli: 저는 디요라입니다 — «Men Diyoraman». 잘 부탁드립니다 o'zbek tilida aniq tarjimasi yo'q ibora: yangi jamoa, sinf yoki ish joyida tanishuv oxirida aytiladi." },
+        ],
+      },
+      {
+        heading: "Ta'zim va odob",
+        blocks: [
+          {
+            list: [
+              "Koreyada salomlashganda bosh egib ta'zim qilinadi. Kattalarga va rasmiy vaziyatda chuqurroq egiladi, do'stlar orasida bosh qimirlatish yetarli.",
+              "Kattaga biror narsa berganda yoki qo'l berib ko'rishganda ikkinchi qo'l bilan bilak yoki tirsakni ushlab turish hurmat belgisi.",
+              "Yoshi katta yoki notanish odamga 안녕 yoki 잘 가 demang: bu norasmiy shakl. Shubha bo'lsa, 요 bilan tugaydigan shaklni tanlang.",
+            ],
+          },
+          { links: [{ to: "/guides/basic-phrases", label: "Eng kerakli iboralar" }, { to: "/guides/politeness", label: "Hurmat darajalari" }, { to: "/courses", label: "Darslarni boshlash" }] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "basic-phrases",
+    emoji: "💬",
+    title: "Koreys tilida eng kerakli iboralar: rahmat, kechirasiz, ha, yo'q",
+    description: "Koreys tilida rahmat, kechirasiz, ha, yo'q, qancha turadi, sevaman va boshqa kerakli iboralar o'zbek tilida: o'qilishi, ma'nosi va talaffuzi.",
+    intro: "Koreys tilini endi boshlayotgan bo'lsangiz yoki Koreyaga ketayotgan bo'lsangiz, avval shu iboralarni o'rganing: ular kundalik hayotda har kuni kerak bo'ladi. Ko'p iboralarning rasmiy va muloyim shakli bor, jadvalda qaysi biri qachon ishlatilishi yozilgan. Koreyscha so'z ustiga bossangiz, talaffuzini eshitasiz.",
+    sections: [
+      {
+        heading: "Rahmat va kechirasiz",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["감사합니다", "gamsahamnida", "Rahmat (eng ko'p ishlatiladi, rasmiy)"],
+                ["고맙습니다", "gomapseumnida", "Rahmat (rasmiy)"],
+                ["고마워요", "gomawoyo", "Rahmat (muloyim)"],
+                ["고마워", "gomawo", "Rahmat (do'stga)"],
+                ["천만에요", "cheonmaneyo", "Arzimaydi"],
+                ["죄송합니다", "joesonghamnida", "Kechirasiz, uzr so'rayman (rasmiy)"],
+                ["미안해요", "mianhaeyo", "Kechirasiz (muloyim)"],
+                ["미안해", "mianhae", "Kechir (do'stga)"],
+                ["저기요", "jeogiyo", "Kechirasiz! (e'tiborni tortish, ofitsiantni chaqirish)"],
+                ["괜찮아요", "gwaenchanayo", "Hechqisi yo'q / Yaxshiman"],
+              ],
+            },
+          },
+          { p: "죄송합니다 haqiqatan uzr so'raganda ishlatiladi. Ko'chada yo'l so'rash yoki kafeda ofitsiantni chaqirish uchun 저기요 deyiladi." },
+        ],
+      },
+      {
+        heading: "Ha, yo'q va suhbatdagi javoblar",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["네", "ne", "Ha"],
+                ["예", "ye", "Ha (rasmiyroq)"],
+                ["아니요", "aniyo", "Yo'q"],
+                ["맞아요", "majayo", "To'g'ri"],
+                ["알겠습니다", "algetseumnida", "Tushundim, xo'p"],
+                ["몰라요", "mollayo", "Bilmayman"],
+                ["잘 모르겠어요", "jal moreugesseoyo", "Unchalik tushunmadim / bilmadim"],
+                ["다시 한 번 말해 주세요", "dasi han beon malhae juseyo", "Yana bir marta ayting"],
+                ["천천히 말해 주세요", "cheoncheonhi malhae juseyo", "Sekinroq gapiring"],
+                ["한국어를 조금 해요", "hangugeoreul jogeum haeyo", "Koreyschani ozgina bilaman"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: "Do'kon, kafe va ko'chada",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["얼마예요?", "eolmayeyo?", "Qancha turadi?"],
+                ["이거 주세요", "igeo juseyo", "Buni bering"],
+                ["물 주세요", "mul juseyo", "Suv bering"],
+                ["계산해 주세요", "gyesanhae juseyo", "Hisobni keltiring"],
+                ["카드 돼요?", "kadeu dwaeyo?", "Karta bilan to'lasa bo'ladimi?"],
+                ["화장실이 어디예요?", "hwajangsiri eodiyeyo?", "Hojatxona qayerda?"],
+                ["역이 어디예요?", "yeogi eodiyeyo?", "Bekat qayerda?"],
+                ["맛있어요", "masisseoyo", "Mazali"],
+                ["잘 먹겠습니다", "jal meokgetseumnida", "Ovqat oldidan aytiladi (yoqimli ishtaha)"],
+                ["잘 먹었습니다", "jal meogeotseumnida", "Ovqatdan keyin aytiladi (rahmat, mazali edi)"],
+              ],
+            },
+          },
+          { p: "주세요 (juseyo) — eng foydali so'zlardan biri: ot bilan «...ni bering» (커피 주세요 — kofe bering), fe'l bilan «iltimos, ...ib bering» (도와주세요 — yordam bering) ma'nosini beradi." },
+        ],
+      },
+      {
+        heading: "His-tuyg'u va tabriklar",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["사랑해요", "saranghaeyo", "Sizni sevaman"],
+                ["보고 싶어요", "bogo sipeoyo", "Sog'indim"],
+                ["좋아요", "joayo", "Yaxshi / Yoqadi"],
+                ["축하해요", "chukahaeyo", "Tabriklayman"],
+                ["생일 축하해요", "saengil chukahaeyo", "Tug'ilgan kuningiz bilan"],
+                ["새해 복 많이 받으세요", "saehae bok mani badeuseyo", "Yangi yilingiz bilan"],
+                ["화이팅", "hwaiting", "Omad! Olg'a!"],
+                ["수고하셨습니다", "sugohasyeotseumnida", "Rahmat, charchamang (ishdan keyin)"],
+              ],
+            },
+          },
+          { links: [{ to: "/guides/greetings", label: "Salomlashish va tanishuv" }, { to: "/guides/kdrama-words", label: "K-drama va K-pop so'zlari" }, { to: "/guides/korean-numbers", label: "Koreyscha raqamlar" }] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "kdrama-words",
+    emoji: "🎬",
+    title: "K-drama va K-pop so'zlari: oppa, saranghae, daebak nima degani",
+    description: "K-drama va K-pop so'zlari o'zbek tilida: oppa, unnie, hyung, noona, saranghae, daebak, aigoo, jinjja, maknae — ma'nosi, kimga aytiladi, talaffuzi.",
+    intro: "Koreys seriallari va K-pop qo'shiqlarida bir xil so'zlar qayta-qayta eshitiladi: oppa, saranghae, daebak, aigoo. Ularning ko'pchiligi kundalik so'zlashuv tilidan, ba'zilari esa faqat muxlislar orasida ishlatiladi. Quyida eng mashhurlari, ma'nosi va kimga aytilishi bilan. Koreyscha so'z ustiga bossangiz, talaffuzini eshitasiz.",
+    sections: [
+      {
+        heading: "Murojaat so'zlari: oppa, hyung, unnie, noona",
+        blocks: [
+          { p: "Koreyada yoshi kattaroq odamni ismi bilan chaqirish odobsizlik hisoblanadi. Shuning uchun aka-opa ma'nosidagi so'zlar juda ko'p ishlatiladi, va ular gapirayotgan odamning jinsiga qarab o'zgaradi." },
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi", "Kim kimga aytadi"],
+              ko: 0,
+              rows: [
+                ["오빠", "oppa", "aka", "qiz o'zidan katta yigitga"],
+                ["형", "hyeong (hyung)", "aka", "yigit o'zidan katta yigitga"],
+                ["언니", "eonni (unnie)", "opa", "qiz o'zidan katta qizga"],
+                ["누나", "nuna (noona)", "opa", "yigit o'zidan katta qizga"],
+                ["동생", "dongsaeng", "uka, singil", "yoshi kichikni nazarda tutib"],
+                ["친구", "chingu", "do'st, tengdosh", "bir yoshdagilar"],
+                ["선배", "seonbae (sunbae)", "katta kursdosh, tajribali hamkasb", "maktab, universitet, ishda"],
+                ["후배", "hubae (hoobae)", "kichik kursdosh, yangi hamkasb", "maktab, universitet, ishda"],
+                ["막내", "maknae", "eng kichigi", "guruh yoki oiladagi eng yoshi kichik"],
+                ["아저씨", "ajeossi (ahjussi)", "amaki", "o'rta yoshli erkakka"],
+                ["아줌마", "ajumma", "xola", "o'rta yoshli ayolga (ba'zan qo'pol eshitiladi)"],
+              ],
+            },
+          },
+          { p: "Qavs ichida muxlislar orasida tarqalgan yozilishi berilgan. Serialda qiz sevgan yigitiga ham 오빠 deydi, shuning uchun bu so'z ba'zan «aka» emas, «azizim» ma'nosiga yaqin eshitiladi." },
+        ],
+      },
+      {
+        heading: "Seriallarda eng ko'p eshitiladigan so'zlar",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["사랑해", "saranghae", "Seni sevaman"],
+                ["보고 싶어", "bogo sipeo", "Seni sog'indim"],
+                ["대박", "daebak", "Zo'r! Ajoyib!"],
+                ["진짜?", "jinjja?", "Rostdanmi?"],
+                ["아이고", "aigo", "Voy! (charchoq, afsus, hayrat)"],
+                ["헐", "heol", "Voy! (kutilmagan hayrat)"],
+                ["괜찮아", "gwaenchana", "Hechqisi yo'q / Yaxshiman"],
+                ["미안해", "mianhae", "Kechir"],
+                ["고마워", "gomawo", "Rahmat"],
+                ["잠깐만", "jamkkanman", "Bir daqiqa! To'xta!"],
+                ["어떡해", "eotteokae", "Endi nima qilaman?"],
+                ["가자", "gaja", "Ketdik!"],
+                ["배고파", "baegopa", "Qornim och"],
+                ["예쁘다", "yeppeuda", "Chiroyli"],
+                ["귀여워", "gwiyeowo", "Yoqimtoy"],
+                ["화이팅", "hwaiting (fighting)", "Olg'a! Omad!"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: "K-pop muxlislari so'zlari",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["최애", "choeae", "Eng sevimli a'zo (bias)"],
+                ["애교", "aegyo", "Erkalanish, yoqimtoylik ko'rsatish"],
+                ["컴백", "keombaek", "Guruhning yangi qo'shiq yoki albom bilan qaytishi"],
+                ["팬덤", "paendeom", "Muxlislar jamoasi"],
+                ["비주얼", "bijueol", "Guruhning eng chiroyli deb hisoblangan a'zosi"],
+                ["데뷔", "debwi", "Debyut, birinchi chiqish"],
+                ["연습생", "yeonseupsaeng", "Debyutgacha tayyorlanayotgan stajyor (trainee)"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: "Diqqat: bu so'zlarni kimga aytish mumkin",
+        blocks: [
+          { p: "Seriallardagi ko'p so'zlar norasmiy shaklda (반말). Ularni yaqin do'stga aytish mumkin, lekin notanish yoki yoshi katta odamga oxiriga 요 qo'shib gapiring: 사랑해요, 고마워요, 괜찮아요, 미안해요. Batafsil hurmat darajalari qo'llanmasida." },
+          { links: [{ to: "/guides/politeness", label: "Hurmat darajalari" }, { to: "/guides/basic-phrases", label: "Eng kerakli iboralar" }, { to: "/guides/hangul", label: "Hangul alifbosi" }] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "politeness",
+    emoji: "🙇",
+    title: "Koreys tilida hurmat darajalari: 합니다, 해요 va 반말",
+    description: "Koreys tilida rasmiy (합니다), muloyim (해요) va norasmiy (반말) gapirish: qachon qaysi biri, fe'l qanday o'zgaradi, hurmat so'zlari. Misollar bilan.",
+    intro: "Koreys tilida bir gapni bir necha xil aytish mumkin: fe'l oxiri suhbatdoshga munosabatingizni bildiradi. O'zbek tilidagi «sen» va «siz» farqiga o'xshaydi, lekin koreys tilida u har bir gapning oxirida seziladi. Kundalik hayotda uchta daraja yetarli: rasmiy, muloyim va norasmiy.",
+    sections: [
+      {
+        heading: "Uchta asosiy daraja",
+        blocks: [
+          {
+            table: {
+              head: ["Daraja", "Misol", "Qachon ishlatiladi"],
+              ko: 1,
+              rows: [
+                ["Rasmiy (합쇼체)", "감사합니다", "rasmiy chiqish, yangiliklar, ish, harbiy xizmat, mijozga murojaat"],
+                ["Muloyim (해요체)", "고마워요", "kundalik muloqot: do'kon, notanishlar, hamkasblar. Eng xavfsiz tanlov"],
+                ["Norasmiy (반말)", "고마워", "yaqin do'stlar, tengdoshlar, yoshi kichiklar, oila"],
+              ],
+            },
+          },
+          { p: "Koreys tilini o'rganayotgan bo'lsangiz, avval muloyim darajani (해요체) o'rganing: u deyarli hamma vaziyatda to'g'ri keladi va hech kimni xafa qilmaydi." },
+        ],
+      },
+      {
+        heading: "Bitta fe'l uch darajada",
+        blocks: [
+          {
+            table: {
+              head: ["Ma'nosi", "Muloyim", "Rasmiy", "Norasmiy"],
+              ko: 1,
+              rows: [
+                ["bormoq (가다)", "가요", "갑니다", "가"],
+                ["yemoq (먹다)", "먹어요", "먹습니다", "먹어"],
+                ["qilmoq (하다)", "해요", "합니다", "해"],
+                ["bor (있다)", "있어요", "있습니다", "있어"],
+                ["talaba (학생이다)", "학생이에요", "학생입니다", "학생이야"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: "Qanday yasaladi",
+        blocks: [
+          {
+            list: [
+              "Rasmiy: unli bilan tugagan o'zakka -ㅂ니다 qo'shiladi (가다 → 갑니다), undosh bilan tugaganga -습니다 (먹다 → 먹습니다). So'roq shakli: -ㅂ니까? / -습니까? (갑니까?).",
+              "Muloyim: o'zakning oxirgi unlisi ㅏ yoki ㅗ bo'lsa -아요 (가다 → 가요, 보다 → 봐요), boshqa hollarda -어요 (먹다 → 먹어요). 하다 → 해요. So'roq ham shu shaklda, faqat ohang ko'tariladi: 가요? — borasizmi?",
+              "Norasmiy: muloyim shakldan 요 olib tashlanadi (가요 → 가, 먹어요 → 먹어). Istisno: 이에요 / 예요 → 이야 / 야.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Hurmat qo'shimchasi -시- va hurmat so'zlari",
+        blocks: [
+          { p: "Yoshi katta odam haqida yoki unga gapirganda fe'lga -(으)시- qo'shiladi: 가세요 (boring), 하세요 (qiling), 읽으세요 (o'qing). Ba'zi so'zlarning alohida hurmat shakli bor:" },
+          {
+            table: {
+              head: ["Oddiy", "Hurmat shakli", "Ma'nosi"],
+              ko: 1,
+              rows: [
+                ["먹다", "드시다", "yemoq"],
+                ["자다", "주무시다", "uxlamoq"],
+                ["있다", "계시다", "bo'lmoq (biror joyda)"],
+                ["말하다", "말씀하시다", "gapirmoq"],
+                ["이름", "성함", "ism"],
+                ["나이", "연세", "yosh"],
+                ["집", "댁", "uy"],
+              ],
+            },
+          },
+          { p: "Masalan: 할머니께서 주무세요 — «Buvim uxlayaptilar». O'zingiz haqingizda hech qachon hurmat shaklini ishlatmang: 제가 주무세요 emas, 제가 자요." },
+        ],
+      },
+      {
+        heading: "Qachon 반말 ga o'tish mumkin",
+        blocks: [
+          {
+            list: [
+              "Koreyada yosh juda muhim, shuning uchun tanishganda yoshni so'rash odatiy hol: 몇 살이에요? (necha yoshdasiz?).",
+              "Norasmiyga odatda yoshi katta odam taklif qilgandan keyin o'tiladi: 말 놓을까요? — «Senlashsak bo'ladimi?».",
+              "Hech kim taklif qilmagan bo'lsa, muloyim darajada qoling: bu xato bo'lmaydi.",
+            ],
+          },
+          { links: [{ to: "/grammar", label: "Grammatika" }, { to: "/guides/greetings", label: "Salomlashish" }, { to: "/guides/kdrama-words", label: "K-drama so'zlari" }] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "learn-korean",
+    emoji: "🗺️",
+    title: "Koreys tilini noldan o'rganish: bosqichma-bosqich reja",
+    description: "Koreys tilini noldan o'rganish rejasi o'zbek tilida: Hangul, birinchi so'zlar, grammatika, tinglash va gapirish, TOPIK. Muddatlar va ko'p xatolar.",
+    intro: "Koreys tili o'zbek tilida so'zlashuvchilar uchun kutilganidan osonroq: gap tartibi bir xil, qo'shimchalar ham so'z oxiriga qo'shiladi. Quyida koreys tilini noldan o'rganish uchun bosqichma-bosqich reja. Muddatlar taxminiy: hammasi kuniga qancha vaqt ajratishingizga bog'liq.",
+    sections: [
+      {
+        heading: "Koreys tilining o'zbeklar uchun oson va qiyin tomonlari",
+        blocks: [
+          {
+            list: [
+              "Gap tartibi bir xil: ega — to'ldiruvchi — kesim. 저는 사과를 먹어요 so'zma-so'z «men olma-ni yeyman».",
+              "Qo'shimchalar so'z oxiriga qo'shiladi, o'zbek tilidagi kabi: -를 ≈ -ni, -에 ≈ -ga, -에서 ≈ -da (harakat joyi), -도 ≈ ham.",
+              "Hangul alifbosi mantiqiy tuzilgan, uni bir necha kunda o'qishni o'rganish mumkin.",
+              "Qiyin tomonlari: ㄱ / ㅋ / ㄲ kabi o'xshash tovushlar farqi, hurmat darajalari va xitoy tilidan kirgan ko'p so'zlar.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "1-bosqich: Hangul alifbosi (1–7 kun)",
+        blocks: [
+          { p: "Romanizatsiya (lotincha yozuv) bilan o'rganmang: u talaffuzni noto'g'ri o'rgatadi. Avval 24 ta harfni har birini eshitib o'rganing, keyin bo'g'in va batchim qoidalarini." },
+          { links: [{ to: "/guides/hangul", label: "Hangul alifbosi qo'llanmasi" }] },
+        ],
+      },
+      {
+        heading: "2-bosqich: Birinchi so'zlar va iboralar (1–2 oy)",
+        blocks: [
+          { p: "Salomlashish, raqamlar, oila, ovqat, vaqt kabi kundalik mavzulardan boshlang. Har kuni 10–20 ta yangi so'z oling va eskilarini takrorlang: unutish oldidan takrorlash (spaced repetition) so'zni uzoq xotirada saqlaydi." },
+          { p: "K-TALIM'da so'zlar mavzular bo'yicha: kartochkalar, tinglash, test, yozish va diktant mashqlari, takrorlash vaqti kelgan so'zlar alohida eslatiladi." },
+          { links: [{ to: "/courses", label: "Darslar" }, { to: "/guides/greetings", label: "Salomlashish" }, { to: "/guides/basic-phrases", label: "Kerakli iboralar" }, { to: "/guides/korean-numbers", label: "Raqamlar" }] },
+        ],
+      },
+      {
+        heading: "3-bosqich: Asosiy grammatika (2–6 oy)",
+        blocks: [
+          {
+            list: [
+              "Ega va mavzu qo'shimchalari: 은/는, 이/가.",
+              "Tushum kelishigi: 을/를. Joy va yo'nalish: 에, 에서.",
+              "«...dir»: 이에요 / 예요 va inkor 아니에요.",
+              "Hozirgi zamon -아요/어요, o'tgan zamon -았어요/었어요, kelasi zamon -(으)ㄹ 거예요.",
+              "Inkor: 안 va -지 않다. Istak: -고 싶어요. Imkoniyat: -(으)ㄹ 수 있어요.",
+            ],
+          },
+          { links: [{ to: "/grammar", label: "Grammatika darslari" }, { to: "/guides/politeness", label: "Hurmat darajalari" }] },
+        ],
+      },
+      {
+        heading: "4-bosqich: Tinglash, o'qish va gapirish",
+        blocks: [
+          { p: "So'z va grammatikani matn ichida ko'rish kerak. Oddiy hikoyalarni o'qing, audio tinglang va ovoz chiqarib takrorlang. Serial ko'rsangiz, o'zbekcha emas, koreyscha subtitr bilan ko'ring." },
+          { links: [{ to: "/stories", label: "Hikoyalar" }, { to: "/speaking", label: "Gaplashish mashqi" }, { to: "/guides/kdrama-words", label: "K-drama so'zlari" }] },
+        ],
+      },
+      {
+        heading: "5-bosqich: TOPIK imtihoni",
+        blocks: [
+          { p: "Koreyada o'qish yoki ishlash uchun TOPIK sertifikati kerak bo'ladi. TOPIK I (1–2 daraja) boshlang'ich bilimni tekshiradi. Imtihondan oldin haqiqiy varaqlarni vaqt bilan yechib ko'ring." },
+          { links: [{ to: "/topik", label: "TOPIK mock imtihon" }, { to: "/guides/topik", label: "TOPIK haqida qo'llanma" }, { to: "/korea", label: "Koreyada o'qish" }] },
+        ],
+      },
+      {
+        heading: "Ko'p uchraydigan xatolar",
+        blocks: [
+          {
+            list: [
+              "Romanizatsiyaga tayanish va Hangulni kechiktirish.",
+              "So'zlarni yodlab, takrorlamaslik: bir haftadan keyin ko'pi unutiladi.",
+              "Faqat so'z yodlab, grammatikani o'rganmaslik yoki aksincha.",
+              "Gapirishdan qo'rqish: xato qilib gapirish, umuman gapirmaslikdan yaxshi.",
+              "Uzoq tanaffus qilish: haftada bir marta 3 soatdan ko'ra har kuni 20–30 daqiqa samaraliroq.",
+            ],
+          },
         ],
       },
     ],

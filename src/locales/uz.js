@@ -2586,7 +2586,7 @@ export default {
   "terms.s14.title": "14. Bog'lanish",
   "terms.s14": "Savollar uchun Telegram'da @mukh4mmadov ga yoki saytdagi «Fikr-mulohaza» sahifasi orqali yozing.",
   "guides.title": "Qo'llanmalar",
-  "guides.text": "Koreys tili bo'yicha foydali qo'llanmalar: alifbo, raqamlar va TOPIK imtihoni. Matnlar o'zbek tilida.",
+  "guides.text": "Koreys tili bo'yicha foydali qo'llanmalar: alifbo, salomlashish, kerakli iboralar, K-drama so'zlari, hurmat darajalari, raqamlar va TOPIK. Matnlar o'zbek tilida.",
   "guides.listen": "Eshitish",
   "anki.eyebrow": "Aqlli takrorlash",
   "anki.title": "So'zlar",
