@@ -9,6 +9,7 @@ import { useAuth } from "../../hooks/useAuth";
 import { speakKorean } from "../../lib/speech";
 import { studyRequest, uniName, useWonRate } from "../../lib/studyKorea";
 import { microphoneSupported, startRecording } from "../../lib/wavRecorder";
+import useLocalePath from "../../hooks/useLocalePath";
 
 const input = "w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-blue-400 dark:border-white/10 dark:bg-slate-900";
 const MAX_ANSWER_SECONDS = 90;
@@ -66,6 +67,7 @@ function UniversityPicker({ value, onChange }) {
 
 export function ConsultantPanel() {
   const { t, i18n } = useTranslation();
+  const lp = useLocalePath();
   const { user } = useAuth();
   const [status, reload] = useStudyStatus();
   const rate = useWonRate();
@@ -117,7 +119,7 @@ export function ConsultantPanel() {
             <div className="mt-2 flex flex-wrap gap-1.5">
               {message.universityIds.map((id) => {
                 const uni = UNIVERSITIES.find((item) => item.id === id);
-                return uni ? <Link key={id} to={`/korea/u/${id}`} className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-200">🏛 {uniName(uni, i18n.language)}</Link> : null;
+                return uni ? <Link key={id} to={lp(`/korea/u/${id}`)} className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-bold text-brand-700 dark:bg-brand-500/10 dark:text-brand-200">🏛 {uniName(uni, i18n.language)}</Link> : null;
               })}
             </div>
           )}

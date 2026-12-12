@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { REGIONS } from "../../data/korea/guide";
 import { UNIVERSITIES } from "../../data/korea/universities";
 import { formatSom, formatWon, regionName, uniName, useWonRate } from "../../lib/studyKorea";
+import useLocalePath from "../../hooks/useLocalePath";
 
 const PAGE = 24;
 const input = "rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold outline-none focus:border-brand-400 dark:border-white/10 dark:bg-slate-900";
@@ -40,10 +41,11 @@ export function IeqasBadge({ uni, compact = false }) {
 
 function UniversityCard({ uni, selected, onToggle, rate }) {
   const { t, i18n } = useTranslation();
+  const lp = useLocalePath();
   const som = formatSom(uni.tuition, rate, t);
   return (
     <li className="flex flex-col rounded-2xl border border-slate-200 bg-white/80 p-4 dark:border-white/10 dark:bg-white/5">
-      <Link to={`/korea/u/${uni.id}`} className="min-w-0">
+      <Link to={lp(`/korea/u/${uni.id}`)} className="min-w-0">
         <p className="truncate text-base font-black">{uniName(uni, i18n.language)}</p>
         <p className="truncate text-xs text-slate-500" lang="ko">{uni.ko} · {regionName(uni.region, i18n.language)}</p>
       </Link>
@@ -58,7 +60,7 @@ function UniversityCard({ uni, selected, onToggle, rate }) {
         {som && <span className="block text-xs font-bold text-slate-500">≈ {som}</span>}
       </p>
       <div className="mt-auto flex gap-2 pt-3">
-        <Link to={`/korea/u/${uni.id}`} className="flex-1 rounded-xl bg-slate-950 px-3 py-2 text-center text-xs font-black text-white dark:bg-white dark:text-slate-950">{t("korea.details")}</Link>
+        <Link to={lp(`/korea/u/${uni.id}`)} className="flex-1 rounded-xl bg-slate-950 px-3 py-2 text-center text-xs font-black text-white dark:bg-white dark:text-slate-950">{t("korea.details")}</Link>
         <button type="button" onClick={() => onToggle(uni.id)} aria-pressed={selected} className={`rounded-xl px-3 py-2 text-xs font-black ${selected ? "bg-brand-600 text-white" : "border border-slate-300 dark:border-white/15"}`}>
           {selected ? "✓ " : "+ "}{t("korea.compare")}
         </button>
@@ -69,6 +71,7 @@ function UniversityCard({ uni, selected, onToggle, rate }) {
 
 export function CompareTable({ ids, onClose }) {
   const { t, i18n } = useTranslation();
+  const lp = useLocalePath();
   const rate = useWonRate();
   const list = ids.map((id) => UNIVERSITIES.find((uni) => uni.id === id)).filter(Boolean);
   const rows = [
@@ -92,7 +95,7 @@ export function CompareTable({ ids, onClose }) {
               <th className="w-36" />
               {list.map((uni) => (
                 <th key={uni.id} className="p-2 align-top">
-                  <Link to={`/korea/u/${uni.id}`} className="font-black underline-offset-2 hover:underline">{uniName(uni, i18n.language)}</Link>
+                  <Link to={lp(`/korea/u/${uni.id}`)} className="font-black underline-offset-2 hover:underline">{uniName(uni, i18n.language)}</Link>
                   <span className="block text-xs font-normal text-slate-500" lang="ko">{uni.ko}</span>
                 </th>
               ))}

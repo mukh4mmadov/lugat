@@ -47,7 +47,7 @@ export default function PageTitle() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const [section, id, mode, part] = pathname.split("/").filter(Boolean);
+    const [section, id, mode, part] = pathname.replace(/^\/ru(?=\/|$)/, "").split("/").filter(Boolean);
     let title = "";
     if (!section) title = t("header.brand");
     else if (section === "topic" && id) {

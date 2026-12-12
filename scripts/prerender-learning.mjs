@@ -47,8 +47,10 @@ const learningResource = (url, name, description, extra = {}) => ({
   ...extra,
 });
 
-function page({ url, title, description, body, data }) {
+function page({ url, title, description, body, data, lang = "uz", alternates }) {
   let html = shell
+    .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
+    .replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1${lang === "ru" ? "ru_RU" : "uz_UZ"}$2`)
     .replace(/<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*(")/, `$1${escape(description)}$2`)
     .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escape(title)}$2`)
@@ -58,7 +60,8 @@ function page({ url, title, description, body, data }) {
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escape(description)}$2`)
     .replace(/<link rel="canonical"[^>]*>/, "");
   const json = data ? `  <script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>\n` : "";
-  html = html.replace("</head>", `  <link rel="canonical" href="${url}" />\n${json}  </head>`);
+  const links = alternates ? Object.entries(alternates).map(([code, href]) => `  <link rel="alternate" hreflang="${code}" href="${href}" />\n`).join("") : "";
+  html = html.replace("</head>", `  <link rel="canonical" href="${url}" />\n${links}${json}  </head>`);
   return html.replace(/<div id="root">([\s\S]*?)<!--\/splash--><\/div>/, (match, splash) => `<div id="root">${splash}<main style="max-width:760px;margin:0 auto;padding:24px;font-family:sans-serif;line-height:1.6">${body}</main></div>`);
 }
 
@@ -170,13 +173,30 @@ const examList2 = numberList(topik2);
 const topik2Text = topik2.length
   ? `<h2>TOPIK II mock imtihon</h2><p>${topik2.length} ta haqiqiy TOPIK II varianti (${examList2}): tinglash (50 savol), yozish (51–54) va o'qish (50 savol), jami 300 ball. Yozma javoblarni rasmiy namunaviy javob bilan solishtiring.</p>`
   : "";
+const topikAlternates = { uz: `${SITE}/topik`, ru: `${SITE}/ru/topik`, "x-default": `${SITE}/topik` };
 write(
   "topik",
   page({
+    alternates: topikAlternates,
     url: `${SITE}/topik`,
     title: "TOPIK I va II mock imtihon onlayn — tinglash, o'qish, yozish | K-TALIM",
     description: clip(`TOPIK I mock imtihoni: ${examList}, har biri ${topik1[0].questions.length} savol${topik2.length ? `; TOPIK II: ${examList2} (tinglash, yozish, o'qish)` : ""}. Haqiqiy vaqt bilan yoki bo'limma-bo'lim, natija, daraja va AI xato tushuntirishi.`, 160),
     body: `${nav}<h1>TOPIK I va II mock imtihonlari</h1><h2>TOPIK I</h2><p>${topik1.length} ta haqiqiy TOPIK I varianti (${examList}), har biri ${topik1[0].questions.length} savol: tinglash va o'qish. To'liq imtihonni vaqt bilan yoki har bir bo'limni alohida yeching. Oxirida ball, taxminiy daraja va AI xatolaringizni o'zbekcha tushuntiradi. Bepul imtihonlarning so'zlari alohida sahifada.</p>${topik2Text}<ul>${FREE_PAPERS.map(({ exam }) => `<li><a href="/topik/words/${exam.id}">${exam.level === "TOPIK II" ? "TOPIK II " : ""}${exam.number}-imtihon so'zlari</a></li>`).join("")}</ul><p><a href="/guides/topik">TOPIK nima va qanday topshiriladi</a></p>`,
+  }),
+);
+
+const numbersRu = (list) => list.map((exam) => exam.number).sort((a, b) => a - b).join(", ");
+write(
+  "ru/topik",
+  page({
+    lang: "ru",
+    alternates: topikAlternates,
+    url: `${SITE}/ru/topik`,
+    title: "Пробный TOPIK I и II онлайн — аудирование, чтение, письмо | K-TALIM",
+    description: clip(`Пробные экзамены TOPIK I: ${topik1.length} настоящих вариантов по ${topik1[0].questions.length} вопросов${topik2.length ? `; TOPIK II: ${topik2.length} вариантов (аудирование, письмо, чтение)` : ""}. С таймером или по разделам, баллы, уровень и разбор ошибок с помощью ИИ.`, 160),
+    body: `<p><a href="/">K-TALIM</a> · <a href="/ru/topik">TOPIK</a> · <a href="/ru/korea">Учёба в Корее</a></p><h1>Пробные экзамены TOPIK I и II</h1><h2>TOPIK I</h2><p>${topik1.length} настоящих вариантов TOPIK I (экзамены № ${numbersRu(topik1)}), в каждом ${topik1[0].questions.length} вопросов: аудирование и чтение. Решайте весь экзамен с таймером или каждый раздел отдельно. В конце — баллы, примерный уровень и разбор ошибок с помощью ИИ.</p>${
+      topik2.length ? `<h2>TOPIK II</h2><p>${topik2.length} настоящих вариантов TOPIK II (экзамены № ${numbersRu(topik2)}): аудирование (50 вопросов), письмо (51–54) и чтение (50 вопросов), всего 300 баллов. Письменные ответы можно сравнить с официальными образцами.</p>` : ""
+    }`,
   }),
 );
 

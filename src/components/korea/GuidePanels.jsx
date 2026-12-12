@@ -9,6 +9,7 @@ import { formatSom, formatWon, tr, uniName, useWonRate } from "../../lib/studyKo
 import { listTopikAttempts } from "../../lib/topikAttempts";
 import { supabase } from "../../lib/supabase";
 import { IeqasBadge } from "./Catalog";
+import useLocalePath from "../../hooks/useLocalePath";
 
 function OfficialLink({ link }) {
   const { i18n } = useTranslation();
@@ -124,6 +125,7 @@ function applicationOpens(planIntake) {
 
 export function MyPathPanel({ onOpenTab }) {
   const { t, i18n } = useTranslation();
+  const lp = useLocalePath();
   const { user } = useAuth();
   const rate = useWonRate();
   const [plan, setPlan] = useState(null);
@@ -235,7 +237,7 @@ export function MyPathPanel({ onOpenTab }) {
           {targets.map((uni) => (
             <li key={uni.id} className="rounded-2xl border border-slate-200 p-3 dark:border-white/10">
               <div className="flex flex-wrap items-center gap-2">
-                <Link to={`/korea/u/${uni.id}`} className="min-w-0 flex-1 truncate font-black">{uniName(uni, i18n.language)}</Link>
+                <Link to={lp(`/korea/u/${uni.id}`)} className="min-w-0 flex-1 truncate font-black">{uniName(uni, i18n.language)}</Link>
                 <IeqasBadge uni={uni} compact />
                 <button type="button" onClick={() => save({ ...plan, targets: plan.targets.filter((id) => id !== uni.id) })} className="text-xs font-bold text-rose-600">✕</button>
               </div>

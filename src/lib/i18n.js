@@ -10,7 +10,9 @@ const LOADERS = {
 export const LANGUAGES = Object.keys(LOADERS);
 
 const saved = typeof localStorage !== "undefined" ? localStorage.getItem("language") : null;
-const initial = LANGUAGES.includes(saved) ? saved : "uz";
+// Pages under /ru/ are the Russian versions of public pages, so the address decides the language.
+const fromPath = typeof location !== "undefined" && /^\/ru(\/|$)/.test(location.pathname) ? "ru" : null;
+const initial = fromPath || (LANGUAGES.includes(saved) ? saved : "uz");
 
 i18n.use(initReactI18next).init({
   resources: {},

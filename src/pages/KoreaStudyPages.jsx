@@ -10,6 +10,7 @@ import { SOURCES, UNIVERSITIES } from "../data/korea/universities";
 import { registerContent } from "../lib/contentOverrides";
 import { formatSom, formatWon, ieqasExplain, regionName, tr, uniName, useWonRate } from "../lib/studyKorea";
 import { setPageTitle } from "../lib/pageTitle";
+import useLocalePath from "../hooks/useLocalePath";
 
 registerContent("university", UNIVERSITIES);
 
@@ -108,6 +109,7 @@ function Fact({ label, children, note }) {
 
 export function UniversityPage() {
   const { t, i18n } = useTranslation();
+  const lp = useLocalePath();
   const { id } = useParams();
   const rate = useWonRate();
   const uni = UNIVERSITIES.find((item) => item.id === id);
@@ -117,7 +119,7 @@ export function UniversityPage() {
     return (
       <GlassCard className="mx-auto max-w-xl text-center">
         <p className="font-bold">{t("korea.notFound")}</p>
-        <Link to="/korea" className="mt-4 inline-block rounded-2xl bg-slate-950 px-5 py-2.5 font-black text-white dark:bg-white dark:text-slate-950">{t("korea.backToList")}</Link>
+        <Link to={lp("/korea")} className="mt-4 inline-block rounded-2xl bg-slate-950 px-5 py-2.5 font-black text-white dark:bg-white dark:text-slate-950">{t("korea.backToList")}</Link>
       </GlassCard>
     );
   }
@@ -126,7 +128,7 @@ export function UniversityPage() {
   const scrutiny = uni.ieqas.degree === "scrutiny" || uni.ieqas.language === "scrutiny";
   return (
     <div className="mx-auto max-w-3xl space-y-4">
-      <Link to="/korea" className="text-sm font-bold text-brand-600 dark:text-brand-300">← {t("korea.backToList")}</Link>
+      <Link to={lp("/korea")} className="text-sm font-bold text-brand-600 dark:text-brand-300">← {t("korea.backToList")}</Link>
       <GlassCard className="!p-6">
         <div className="flex flex-wrap items-start gap-3">
           <div className="min-w-0 flex-1">
@@ -176,9 +178,9 @@ export function UniversityPage() {
       </GlassCard>
 
       <div className="grid gap-2 sm:grid-cols-3">
-        <Link to={`/korea?tab=path&add=${uni.id}`} className="rounded-2xl bg-brand-600 p-4 text-center text-sm font-black text-white">🧭 {t("korea.addToPath")}</Link>
-        <Link to="/korea?tab=docs" className="rounded-2xl bg-blue-600 p-4 text-center text-sm font-black text-white">✍️ {t("korea.tab.docs")}</Link>
-        <Link to="/korea?tab=interview" className="rounded-2xl bg-rose-500 p-4 text-center text-sm font-black text-white">🎤 {t("korea.tab.interview")}</Link>
+        <Link to={lp(`/korea?tab=path&add=${uni.id}`)} className="rounded-2xl bg-brand-600 p-4 text-center text-sm font-black text-white">🧭 {t("korea.addToPath")}</Link>
+        <Link to={lp("/korea?tab=docs")} className="rounded-2xl bg-blue-600 p-4 text-center text-sm font-black text-white">✍️ {t("korea.tab.docs")}</Link>
+        <Link to={lp("/korea?tab=interview")} className="rounded-2xl bg-rose-500 p-4 text-center text-sm font-black text-white">🎤 {t("korea.tab.interview")}</Link>
       </div>
       <p className="text-center text-xs text-slate-500">
         <a href={OFFICIAL_LINKS.studyInKorea.url} target="_blank" rel="noreferrer" className="underline">Study in Korea</a> · {t("korea.reportError")}{" "}

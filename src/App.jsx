@@ -1,6 +1,8 @@
 import { addedLessonsKnown, useContentVersion } from "./lib/contentVersion";
-import { Navigate, Route, Routes, useParams } from "react-router-dom";
-import { lazy, Suspense } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { RU_PREFIX } from "./hooks/useLocalePath";
 import { AuthProvider } from "./context/AuthContext";
 import { lessonInfo } from "./data";
 import Layout from "./components/Layout";
@@ -115,16 +117,29 @@ function LessonRouteGuard({ children }) {
   return children;
 }
 
+// A /ru/ page opened in another language (picked in the menu or saved on the account) moves to the normal address.
+function LocaleRedirect() {
+  const { pathname, search } = useLocation();
+  const { i18n } = useTranslation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (RU_PREFIX.test(pathname) && i18n.language !== "ru") navigate(`${pathname.replace(RU_PREFIX, "") || "/"}${search}`, { replace: true });
+  }, [pathname, search, i18n.language, navigate]);
+  return null;
+}
+
 export default function App() {
   useContentVersion();
   return (
     <AuthProvider>
       <PageTitle />
+      <LocaleRedirect />
       <Suspense fallback={<PageLoader fullScreen />}>
         <ErrorBoundary>
         <Routes>
           <Route element={<Layout />}>
             <Route path="topik" element={<TopikHomePage />} />
+            <Route path="ru/topik" element={<TopikHomePage />} />
             <Route path="topik/result/:attemptId" element={<TopikResultPage />} />
             <Route path="topik/words/:examId" element={<TopikWordsPage />} />
             <Route path="topik/practice/:typeKey" element={<RequireAccount><TopikPracticePage /></RequireAccount>} />
@@ -225,6 +240,8 @@ export default function App() {
             <Route path="speaking" element={<SpeakingPage />} />
             <Route path="korea" element={<KoreaHub />} />
             <Route path="korea/u/:id" element={<UniversityPage />} />
+            <Route path="ru/korea" element={<KoreaHub />} />
+            <Route path="ru/korea/u/:id" element={<UniversityPage />} />
             <Route path="achievements" element={<AchievementsPage />} />
             <Route path="newyear" element={<NewYearPage />} />
             <Route path="grammar" element={<GrammarCatalogPage />} />
