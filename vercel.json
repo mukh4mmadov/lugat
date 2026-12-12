@@ -56,7 +56,7 @@
       "destination": "/api/fx?icon=512"
     },
     {
-      "source": "/((?!assets/).*)",
+      "source": "/((?!assets/|[.]well-known/).*)",
       "destination": "/app.html"
     }
   ],

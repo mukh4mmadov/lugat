@@ -1,0 +1,42 @@
+# K-TALIM
+
+> K-TALIM (ktalim.uz) is a website for learning Korean in Uzbek (most content is free; a paid Premium plan adds extras), with Russian versions of key pages. It covers the Korean alphabet (hangul), vocabulary, 241 grammar topics, TOPIK I and II mock exams, short stories, speaking practice, and a guide to studying at Korean universities.
+
+Main language: Uzbek (uz). Russian pages live under /ru/. Some features (AI tutor, progress sync) need a free account; all pages listed here can be read without signing in.
+
+## Start here
+
+- [Learn Korean from zero](https://www.ktalim.uz/guides/learn-korean): step-by-step plan for beginners, in Uzbek
+- [Korean alphabet (hangul)](https://www.ktalim.uz/guides/hangul): every letter with sound, in Uzbek
+- [All guides](https://www.ktalim.uz/guides): greetings, basic phrases, numbers, politeness, family, food, days and months, K-drama words, TOPIK
+- [Your name in Korean](https://www.ktalim.uz/koreyscha-ism): writes Uzbek names in hangul with audio
+
+## Learning
+
+- [Vocabulary by topic](https://www.ktalim.uz/courses): 32 topics, 794 words with Uzbek translation and examples
+- [Word study and TOPIK word lists](https://www.ktalim.uz/study): TOPIK I (1915 words) and TOPIK II (4055 words)
+- [Korean grammar in Uzbek](https://www.ktalim.uz/grammar): 241 topics with examples and common mistakes
+- [Short stories](https://www.ktalim.uz/stories): 56 Korean stories with line-by-line Uzbek translation
+- [Speaking practice](https://www.ktalim.uz/speaking): voice conversation practice on 44 topics
+
+## TOPIK exam
+
+- [TOPIK mock exams](https://www.ktalim.uz/topik): past TOPIK I and II papers online, listening, reading and writing
+- [TOPIK guide](https://www.ktalim.uz/guides/topik): levels, format, scoring and how to register, in Uzbek
+
+## Studying in Korea
+
+- [Korean universities](https://www.ktalim.uz/korea): 367 universities with official tuition (KOSAF data), IEQAS status, GKS scholarship, D-2 and D-4 visas
+
+## Russian
+
+- [Корейский язык: руководства](https://www.ktalim.uz/ru/guides): алфавит, приветствия, фразы, цифры, слова из дорам
+- [Ваше имя по-корейски](https://www.ktalim.uz/ru/koreyskoe-imya)
+- [TOPIK на русском](https://www.ktalim.uz/ru/topik)
+- [Учёба в Корее](https://www.ktalim.uz/ru/korea)
+
+## Optional
+
+- [Sitemap](https://www.ktalim.uz/sitemap.xml): all 1100+ public pages
+- [Privacy](https://www.ktalim.uz/privacy)
+- [Terms](https://www.ktalim.uz/terms)
