@@ -604,7 +604,7 @@ export const GUIDES = [
               ],
             },
           },
-          { links: [{ to: "/guides/greetings", label: "Salomlashish va tanishuv" }, { to: "/guides/kdrama-words", label: "K-drama va K-pop so'zlari" }, { to: "/guides/korean-numbers", label: "Koreyscha raqamlar" }] },
+          { links: [{ to: "/guides/congratulations", label: "Koreyscha tabriklar" }, { to: "/guides/love-phrases", label: "Sevgi so'zlari" }, { to: "/guides/greetings", label: "Salomlashish va tanishuv" }, { to: "/guides/kdrama-words", label: "K-drama va K-pop so'zlari" }, { to: "/guides/korean-numbers", label: "Koreyscha raqamlar" }] },
         ],
       },
     ],
@@ -1301,6 +1301,172 @@ export const GUIDES = [
         heading: "Rasmiy manbalar",
         blocks: [
           { p: "Sanalar, narx va qoidalar bo'yicha yakuniy ma'lumot Bilim va malakalarni baholash agentligining rasmiy sahifalarida (gov.uz/uzbmb). Ro'yxatdan o'tish davlat xizmatlari portali orqali." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "congratulations",
+    emoji: "🎉",
+    title: "Koreyscha tabriklar: Yangi yil, tug'ilgan kun va bayramlar",
+    description: "Koreys tilida tabriklash: Yangi yilingiz bilan, tug'ilgan kuningiz bilan, imtihon, to'y va bayram tabriklari. Do'stga va kattalarga qanday aytiladi, talaffuzi bilan.",
+    intro: "Koreys tilida bitta tabrik do'stga, kattalarga va rasmiy vaziyatda turlicha aytiladi. Bu qo'llanmada eng ko'p ishlatiladigan tabriklar va ularni kimga qanday aytish kerakligi bor. Koreyscha so'z ustiga bossangiz, talaffuzini eshitasiz.",
+    sections: [
+      {
+        heading: "Yangi yil tabriklari",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["새해 복 많이 받으세요", "saehae bok mani badeuseyo", "Yangi yilingiz bilan (hurmat bilan)"],
+                ["새해 복 많이 받아", "saehae bok mani bada", "Yangi yiling bilan (do'stga)"],
+                ["즐거운 연말 보내세요", "jeulgeoun yeonmal bonaeseyo", "Yil oxirini yaxshi o'tkazing"],
+                ["메리 크리스마스", "meri keuriseumaseu", "Rojdestvo bilan"],
+                ["올해도 잘 부탁드립니다", "olhaedo jal butakdeurimnida", "Bu yil ham birga yaxshi ishlaylik (ishda)"],
+              ],
+            },
+          },
+          { p: "새해 복 많이 받으세요 so'zma-so'z «yangi yilda ko'p baxt oling» degani. Koreyada ikki yangi yil bor: 1-yanvar va oy taqvimi bo'yicha 설날 (seollal), u yanvar oxiri yoki fevralga to'g'ri keladi. 설날 eng katta oilaviy bayram: oila yig'iladi, bolalar kattalarga ta'zim qiladi (세배, sebae) va pul sovg'a oladi (세뱃돈, sebaetdon)." },
+        ],
+      },
+      {
+        heading: "Tug'ilgan kun tabriklari",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["생일 축하해", "saengil chukahae", "Tug'ilgan kuning bilan (do'stga)"],
+                ["생일 축하해요", "saengil chukahaeyo", "Tug'ilgan kuningiz bilan"],
+                ["생일 축하드립니다", "saengil chukadeurimnida", "Tug'ilgan kuningiz bilan (kattalarga, rasmiy)"],
+                ["생일 축하합니다", "saengil chukahamnida", "Tug'ilgan kun qo'shig'i shunday boshlanadi"],
+                ["미역국 먹었어요?", "miyeokguk meogeosseoyo?", "Dengiz o'ti sho'rvasini ichdingizmi?"],
+              ],
+            },
+          },
+          { p: "Koreyada tug'ilgan kuni 미역국 (miyeokguk), dengiz o'ti sho'rvasi ichiladi. Shuning uchun «미역국 먹었어요?» savoli ham tabrik o'rnida ishlatiladi." },
+        ],
+      },
+      {
+        heading: "Boshqa tabriklar",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["축하해요", "chukahaeyo", "Tabriklayman"],
+                ["합격 축하해요", "hapgyeok chukahaeyo", "Imtihondan o'tganingiz bilan"],
+                ["졸업 축하해요", "joreop chukahaeyo", "O'qishni tugatganingiz bilan"],
+                ["결혼 축하해요", "gyeolhon chukahaeyo", "To'yingiz muborak"],
+                ["추석 잘 보내세요", "chuseok jal bonaeseyo", "Chuseok bayramini yaxshi o'tkazing"],
+                ["행복한 하루 보내세요", "haengbokan haru bonaeseyo", "Kuningiz baxtli o'tsin"],
+                ["화이팅", "hwaiting", "Omad! Olg'a!"],
+              ],
+            },
+          },
+          { p: "추석 (Chuseok) — kuzgi hosil bayrami, 설날 bilan birga Koreyaning eng katta bayramlaridan biri." },
+        ],
+      },
+      {
+        heading: "Kimga qanday aytiladi",
+        blocks: [
+          {
+            list: [
+              "Do'stga va o'zingizdan kichikka: oxiri -해 (축하해).",
+              "Tanish bo'lmagan odamga, o'qituvchiga, hamkasbga: oxiri -해요 (축하해요).",
+              "Kattalarga, rahbarga va rasmiy xatda: -드립니다 yoki -합니다 (축하드립니다).",
+            ],
+          },
+          { links: [{ to: "/guides/politeness", label: "Hurmat darajalari" }, { to: "/guides/basic-phrases", label: "Kerakli iboralar" }, { to: "/guides/love-phrases", label: "Sevgi so'zlari" }, { to: "/guides/days-months-time", label: "Kunlar va oylar" }] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "love-phrases",
+    emoji: "💕",
+    title: "Koreyscha sevgi so'zlari: «Seni sevaman» va boshqa iboralar",
+    description: "Koreys tilida «seni sevaman», «sog'indim», «azizim» qanday aytiladi. K-dramalardagi sevgi so'zlari, murojaatlar va ularni kimga aytish mumkinligi, talaffuzi bilan.",
+    intro: "K-dramalarda eng ko'p eshitiladigan so'z — 사랑해 (saranghae), «seni sevaman». Bu qo'llanmada sevgi va iliq munosabat haqidagi iboralar, sevgililar bir-biriga qanday murojaat qilishi va bu so'zlarni kimga aytish mumkinligi bor. Koreyscha so'z ustiga bossangiz, talaffuzini eshitasiz.",
+    sections: [
+      {
+        heading: "«Seni sevaman» uch xil",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Qachon"],
+              ko: 0,
+              rows: [
+                ["사랑해", "saranghae", "Sevgan odamga, yaqin do'stga, oilaga"],
+                ["사랑해요", "saranghaeyo", "Yumshoqroq va hurmat bilan, masalan ota-onaga"],
+                ["사랑합니다", "saranghamnida", "Rasmiy: sahnadan, muxlislarga, xatda"],
+              ],
+            },
+          },
+        ],
+      },
+      {
+        heading: "Iliq so'zlar",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["좋아해", "joahae", "Sen menga yoqasan"],
+                ["보고 싶어", "bogo sipeo", "Seni sog'indim"],
+                ["같이 있고 싶어", "gachi itgo sipeo", "Sen bilan birga bo'lgim keladi"],
+                ["너밖에 없어", "neobakke eopseo", "Mening faqat sen borsan"],
+                ["예뻐", "yeppeo", "Chiroylisan"],
+                ["멋있어", "meosisseo", "Zo'rsan, kelishgansan"],
+                ["잘 자", "jal ja", "Yaxshi uxla"],
+              ],
+            },
+          },
+          { p: "Bu iboralarning hammasi 반말 (banmal), ya'ni yaqin odamlar orasidagi shaklda. Notanish odamga yoki kattalarga oxiriga 요 qo'shib aytiladi: 보고 싶어요, 좋아해요." },
+        ],
+      },
+      {
+        heading: "Sevgililar bir-biriga qanday murojaat qiladi",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["자기야", "jagiya", "Azizim, jonim"],
+                ["여보", "yeobo", "Er-xotin bir-biriga aytadi"],
+                ["내 사랑", "nae sarang", "Mening sevgim"],
+                ["오빠", "oppa", "Qiz o'zidan katta yigitga aytadi"],
+              ],
+            },
+          },
+          { links: [{ to: "/guides/kdrama-words", label: "K-drama so'zlari: oppa, unnie va boshqalar" }] },
+        ],
+      },
+      {
+        heading: "Sevgi haqidagi so'zlar",
+        blocks: [
+          {
+            table: {
+              head: ["Koreyscha", "O'qilishi", "Ma'nosi"],
+              ko: 0,
+              rows: [
+                ["첫사랑", "cheotsarang", "Birinchi muhabbat"],
+                ["고백", "gobaek", "Sevgi izhori"],
+                ["썸", "sseom", "Bir-biriga yoqadi, lekin hali juft emas"],
+                ["남자친구", "namjachingu", "Yigiti (sevgilisi)"],
+                ["여자친구", "yeojachingu", "Qiz do'sti (sevgilisi)"],
+                ["데이트", "deiteu", "Uchrashuv"],
+                ["커플", "keopeul", "Juftlik"],
+              ],
+            },
+          },
+          { links: [{ to: "/guides/politeness", label: "Hurmat darajalari" }, { to: "/guides/congratulations", label: "Tabriklar" }, { to: "/courses", label: "So'zlarni mavzular bo'yicha o'rganish" }] },
         ],
       },
     ],
