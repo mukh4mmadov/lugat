@@ -301,7 +301,7 @@ write(
     url: `${SITE}/guides`,
     alternates: { uz: `${SITE}/guides`, ru: `${SITE}/ru/guides`, "x-default": `${SITE}/guides` },
     title: "Koreys tili bo'yicha qo'llanmalar: alifbo, iboralar, K-drama so'zlari, TOPIK | K-TALIM",
-    description: "Koreys tilini o'zbek tilida o'rganuvchilar uchun qo'llanmalar: Hangul alifbosi, iboralar, K-drama so'zlari, raqamlar, TOPIK, EPS-TOPIK va koreys tilidan milliy sertifikat.",
+    description: "Koreys tilini o'zbek tilida o'rganuvchilar uchun qo'llanmalar: Hangul alifbosi, iboralar, tabriklar, sevgi so'zlari, raqamlar, TOPIK, EPS-TOPIK va koreys tilidan milliy sertifikat.",
     body: `${nav}<h1>Koreys tili bo'yicha qo'llanmalar</h1><ul>${GUIDES.map((guide) => `<li><a href="/guides/${guide.slug}">${escape(guide.title)}</a> — ${escape(guide.description)}</li>`).join("")}</ul>`,
   }),
 );
@@ -441,7 +441,7 @@ write(
     url: `${SITE}/ru/guides`,
     alternates: { uz: `${SITE}/guides`, ru: `${SITE}/ru/guides`, "x-default": `${SITE}/guides` },
     title: "Корейский язык для начинающих: алфавит, фразы, слова из дорам, числа | K-TALIM",
-    description: "Бесплатные руководства по корейскому языку на русском: алфавит хангыль, фразы, слова из дорам, корейские числа, экзамены TOPIK и EPS-TOPIK.",
+    description: "Бесплатные руководства по корейскому языку на русском: алфавит, фразы, поздравления, слова о любви, корейская еда, числа, экзамены TOPIK и EPS-TOPIK.",
     body: `${navRu}<h1>Руководства по корейскому языку</h1><ul>${GUIDES_RU.map((guide) => `<li><a href="/ru/guides/${guide.slug}">${escape(guide.title)}</a> — ${escape(guide.description)}</li>`).join("")}</ul>`,
   }),
 );
