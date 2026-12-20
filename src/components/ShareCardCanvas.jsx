@@ -54,7 +54,7 @@ export default function ShareCardCanvas({ template, progress }) {
     ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
 
     const gradient = ctx.createRadialGradient(CARD_WIDTH / 2, CARD_HEIGHT / 2, 100, CARD_WIDTH / 2, CARD_HEIGHT / 2, 700);
-    gradient.addColorStop(0, "rgba(56, 189, 248, 0.15)");
+    gradient.addColorStop(0, "rgba(218, 58, 62, 0.15)");
     gradient.addColorStop(1, "rgba(15, 23, 42, 0)");
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
@@ -118,14 +118,11 @@ export default function ShareCardCanvas({ template, progress }) {
     const iconX = CARD_WIDTH / 2 - iconSize / 2;
     const iconY = CARD_HEIGHT - 210;
     drawRoundedRect(ctx, iconX - 10, iconY - 10, iconSize + 20, iconSize + 20, 20);
-    ctx.fillStyle = PALETTE.bgSecondary;
+    ctx.fillStyle = "#DA3A3E";
     ctx.fill();
-    ctx.strokeStyle = PALETTE.textSecondary;
-    ctx.lineWidth = 2;
-    ctx.stroke();
 
-    ctx.fillStyle = PALETTE.textPrimary;
-    ctx.font = "bold 40px Inter, ui-sans-serif, system-ui, sans-serif";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "900 40px Inter, ui-sans-serif, system-ui, sans-serif";
     ctx.fillText("K", iconX + iconSize / 2, iconY + iconSize / 2 + 14);
     if (festive) drawHat(ctx, iconX + iconSize / 2, iconY - 2, 96);
 

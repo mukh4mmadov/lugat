@@ -34,7 +34,7 @@ export function setSeason(next) {
 function syncIcons(on) {
   document.querySelectorAll('link[rel="icon"]').forEach((link) => {
     if (!link.dataset.base) link.dataset.base = link.getAttribute("href") || "";
-    link.setAttribute("href", on ? "/icons/newyear-192.png" : link.dataset.base);
+    link.setAttribute("href", on ? "/icons/newyear-favicon.png" : link.dataset.base);
   });
 }
 
