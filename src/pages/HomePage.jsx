@@ -50,19 +50,19 @@ export default function HomePage() {
   if (seasonOnTop.current === null) seasonOnTop.current = season;
   return (
     <>
-      {season && seasonOnTop.current && <div className="mb-6"><NewYearCard /></div>}
-      {user ? <LearnerHome /> : <GuestHome />}
-      {season && !seasonOnTop.current && <div className="mt-8"><NewYearCard /></div>}
+      {user && season && seasonOnTop.current && <div className="mb-6"><NewYearCard /></div>}
+      {user ? <LearnerHome /> : <GuestHome seasonCard={season ? <NewYearCard /> : null} />}
+      {user && season && !seasonOnTop.current && <div className="mt-8"><NewYearCard /></div>}
     </>
   );
 }
 
-function GuestHome() {
+function GuestHome({ seasonCard }) {
   const { t } = useTranslation();
   const totalWords = lessonInfo.reduce((sum, lesson) => sum + lesson.count, 0);
   return (
     <div className="space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-slate-950 p-6 text-white ring-1 ring-slate-800 md:p-12">
+      <section className="relative overflow-hidden rounded-3xl bg-slate-950 p-6 text-white ring-1 ring-slate-800 md:p-12 lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-center lg:gap-12">
         <div className="relative max-w-2xl">
           <p className="text-xs font-black uppercase tracking-[0.25em] text-brand-400">K-TALIM · TOPIK 1–6</p>
           <h1 className="mt-3 text-3xl font-black leading-tight md:text-5xl">{t("home.guest.title")}</h1>
@@ -72,9 +72,20 @@ function GuestHome() {
             <Link to="/login" className="inline-flex min-h-[3rem] items-center rounded-2xl border border-slate-700 px-6 font-black transition hover:bg-slate-800">{t("account.logIn")}</Link>
           </div>
           <p className="mt-4 text-xs text-slate-400">{t("home.guestNote")}</p>
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-slate-300">
+            {[1, 2, 3].map((n) => (
+              <li key={n} className="flex items-center gap-1.5">
+                <Icon name="check" className="h-4 w-4 text-emerald-400" />
+                {t(`home.trust${n}`)}
+              </li>
+            ))}
+          </ul>
         </div>
-        <Hangi size={150} mood="cheer" className="pointer-events-none absolute -bottom-4 right-2 hidden opacity-95 sm:block md:right-10 md:h-[220px] md:w-[220px]" />
+        <Hangi size={150} mood="cheer" className="pointer-events-none absolute -bottom-4 right-2 hidden opacity-95 sm:block md:right-10 md:h-[220px] md:w-[220px] lg:hidden" />
+        <ProductPreview />
       </section>
+
+      {seasonCard}
 
       <section>
         <h2 className="text-xl font-black md:text-2xl">{t("home.insideTitle")}</h2>
@@ -340,6 +351,34 @@ function LearnerHome() {
       </Link>
 
       <KoreaBanner />
+    </div>
+  );
+}
+
+function ProductPreview() {
+  const { t } = useTranslation();
+  return (
+    <div className="relative hidden lg:block" aria-hidden="true">
+      <div className="rounded-3xl border border-white/10 bg-slate-900 p-6 shadow-2xl shadow-black/40">
+        <p className="text-[11px] font-black uppercase tracking-[0.2em] text-slate-400">{t("home.preview.label")}</p>
+        <p lang="ko" className="mt-5 text-center text-5xl font-black tracking-tight">감사합니다</p>
+        <p className="mt-2 text-center text-sm text-slate-400">gamsahamnida</p>
+        <p className="mt-4 text-center text-xl font-black text-brand-400">{t("home.preview.meaning")}</p>
+        <div className="mt-6 grid grid-cols-2 gap-2 text-sm font-black">
+          <span className="rounded-xl border border-white/10 py-2.5 text-center text-slate-300">{t("home.preview.again")}</span>
+          <span className="rounded-xl bg-brand-500 py-2.5 text-center text-white">{t("home.preview.know")}</span>
+        </div>
+      </div>
+      <div className="relative -mt-3 ml-8 flex items-center gap-3 rounded-2xl border border-white/10 bg-slate-800 p-4 shadow-xl shadow-black/30">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-brand-400">
+          <Icon name="topik" className="h-5 w-5" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-sm font-black">{t("home.preview.examLabel")}</p>
+          <p className="text-xs text-slate-400">{t("home.preview.examMeta")}</p>
+        </div>
+      </div>
+      <Hangi size={84} mood="cheer" className="pointer-events-none absolute -right-6 -top-12" />
     </div>
   );
 }
