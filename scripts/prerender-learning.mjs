@@ -3,7 +3,8 @@ import path from "node:path";
 import { GRAMMAR } from "../src/data/grammar/index.js";
 import { STORIES } from "../src/data/stories/index.js";
 import { SPEAKING_TOPICS } from "../src/data/speakingTopics.js";
-import { TOPIK_EXAMS } from "../src/data/topik/exams.js";
+import { TOPIK_EXAMS, FREE_TOPIK_EXAMS } from "../src/data/topik/exams.js";
+import { UNIVERSITIES } from "../src/data/korea/universities.js";
 import { GUIDES } from "../src/data/guides.js";
 import { GUIDES_RU } from "../src/data/guidesRu.js";
 import { POPULAR_NAMES, POPULAR_NAMES_RU, toHangul } from "../src/lib/hangulName.js";
@@ -39,7 +40,6 @@ const lessons = JSON.parse(fs.readFileSync("data/vocab/decks.json", "utf8")).map
   words: JSON.parse(fs.readFileSync(`data/vocab/deck-${String(lesson.lesson).padStart(2, "0")}.json`, "utf8")),
 }));
 const courseName = (id) => uz[`courses.name.${id}`] || id;
-const wordCount = lessons.reduce((sum, lesson) => sum + lesson.words.length, 0);
 const isPremiumStory = (story) => story.id.endsWith("-b");
 const storyTopic = (story) => lessons[story.lesson - 1]?.topic || "";
 const grammarName = (point) => (/[가-힣]/.test(point.title.uz) ? plain(point.title.uz) : `${point.pattern} — ${plain(point.title.uz)}`);
@@ -206,7 +206,7 @@ const numberList = (list) => {
 const examList = numberList(topik1);
 const examList2 = numberList(topik2);
 const topik2Text = topik2.length
-  ? `<h2>TOPIK II mock imtihon</h2><p>${topik2.length} ta haqiqiy TOPIK II varianti (${examList2}): tinglash (50 savol), yozish (51–54) va o'qish (50 savol), jami 300 ball. Yozma javoblarni rasmiy namunaviy javob bilan solishtiring.</p>`
+  ? `<h2>TOPIK II mock imtihon</h2><p>${topik2.length} ta haqiqiy TOPIK II varianti (${examList2}): tinglash (50 savol), yozish (51–54) va o'qish (50 savol), jami 300 ball. Yozma javoblaringizni AI baholaydi, rasmiy namunaviy javob bilan ham solishtirasiz.</p>`
   : "";
 const topikAlternates = { uz: `${SITE}/topik`, ru: `${SITE}/ru/topik`, "x-default": `${SITE}/topik` };
 write(
@@ -215,7 +215,7 @@ write(
     alternates: topikAlternates,
     url: `${SITE}/topik`,
     title: "TOPIK I va II mock imtihon onlayn — tinglash, o'qish, yozish | K-TALIM",
-    description: clip(`TOPIK I mock imtihoni: ${examList}, har biri ${topik1[0].questions.length} savol${topik2.length ? `; TOPIK II: ${examList2} (tinglash, yozish, o'qish)` : ""}. Haqiqiy vaqt bilan yoki bo'limma-bo'lim, natija, daraja va AI xato tushuntirishi.`, 160),
+    description: clip(`O'tgan yillardagi ${topik1.length} ta TOPIK I${topik2.length ? ` va ${topik2.length} ta TOPIK II` : ""} imtihoni onlayn: haqiqiy audio va vaqt bilan, ball, daraja va xatolarni AI o'zbekcha tushuntiradi.`, 160),
     body: `${nav}<h1>TOPIK I va II mock imtihonlari</h1><h2>TOPIK I</h2><p>${topik1.length} ta haqiqiy TOPIK I varianti (${examList}), har biri ${topik1[0].questions.length} savol: tinglash va o'qish. To'liq imtihonni vaqt bilan yoki har bir bo'limni alohida yeching. Oxirida ball, taxminiy daraja va AI xatolaringizni o'zbekcha tushuntiradi. Bepul imtihonlarning so'zlari alohida sahifada.</p>${topik2Text}<ul>${FREE_PAPERS.map(({ exam }) => `<li><a href="/topik/words/${exam.id}">${exam.level === "TOPIK II" ? "TOPIK II " : ""}${exam.number}-imtihon so'zlari</a></li>`).join("")}</ul><p><a href="/guides/topik">TOPIK nima va qanday topshiriladi</a></p>`,
   }),
 );
@@ -230,7 +230,7 @@ write(
     title: "Пробный TOPIK I и II онлайн — аудирование, чтение, письмо | K-TALIM",
     description: clip(`Пробные экзамены TOPIK I: ${topik1.length} настоящих вариантов по ${topik1[0].questions.length} вопросов${topik2.length ? `; TOPIK II: ${topik2.length} вариантов (аудирование, письмо, чтение)` : ""}. С таймером или по разделам, баллы, уровень и разбор ошибок с помощью ИИ.`, 160),
     body: `<p><a href="/">K-TALIM</a> · <a href="/ru/topik">TOPIK</a> · <a href="/ru/korea">Учёба в Корее</a></p><h1>Пробные экзамены TOPIK I и II</h1><h2>TOPIK I</h2><p>${topik1.length} настоящих вариантов TOPIK I (экзамены № ${numbersRu(topik1)}), в каждом ${topik1[0].questions.length} вопросов: аудирование и чтение. Решайте весь экзамен с таймером или каждый раздел отдельно. В конце — баллы, примерный уровень и разбор ошибок с помощью ИИ.</p>${
-      topik2.length ? `<h2>TOPIK II</h2><p>${topik2.length} настоящих вариантов TOPIK II (экзамены № ${numbersRu(topik2)}): аудирование (50 вопросов), письмо (51–54) и чтение (50 вопросов), всего 300 баллов. Письменные ответы можно сравнить с официальными образцами.</p>` : ""
+      topik2.length ? `<h2>TOPIK II</h2><p>${topik2.length} настоящих вариантов TOPIK II (экзамены № ${numbersRu(topik2)}): аудирование (50 вопросов), письмо (51–54) и чтение (50 вопросов), всего 300 баллов. Письменные ответы оценивает ИИ, их также можно сравнить с официальными образцами.</p>` : ""
     }`,
   }),
 );
@@ -325,28 +325,34 @@ for (const guide of GUIDES) {
 const COURSES = ["basics", "everyday"];
 const courseLessons = (id) => lessons.filter((lesson) => lesson.course === id);
 const deckList = (list) => `<ul>${list.map((lesson) => `<li><a href="/topic/${lesson.lesson}">${escape(lesson.topic)}</a> — ${lesson.words.length} ta so'z</li>`).join("")}</ul>`;
-const unitWords = (level) => new Set(JSON.parse(fs.readFileSync(`data/${level}/units.json`, "utf8")).flatMap((unit) => unit.ids)).size;
 const unitCount = (level) => JSON.parse(fs.readFileSync(`data/${level}/units.json`, "utf8")).length;
+// Every word card on the site: topic words plus the TOPIK I and TOPIK II lists. A TOPIK entry that points
+// to a topic word (lessonKey) is the same card, so it is counted once, as the app does.
+const topikEntries = (level) =>
+  fs.readdirSync(`data/${level}`).filter((file) => /^vocab-\d+\.json$/.test(file)).flatMap((file) => JSON.parse(fs.readFileSync(`data/${level}/${file}`, "utf8")));
+const wordCards = new Set(lessons.flatMap((lesson) => lesson.words.map((word) => `${word.lesson}-${word.id}`)));
+for (const [level, prefix] of [["topik1", "t1"], ["topik2", "t2"]]) for (const entry of topikEntries(level)) wordCards.add(entry.lessonKey || `${prefix}-${entry.id}`);
+// Rounded down to the thousand, so the text stays true as words are added and never overstates.
+const totalWordsLabel = `${Math.floor(wordCards.size / 1000)} 000 dan ortiq`;
 
 write(
   "courses",
   page({
     url: `${SITE}/courses`,
-    title: `Koreyscha so'zlar mavzular bo'yicha — ${lessons.length} mavzu, ${wordCount} so'z | K-TALIM`,
-    description: `Koreyscha so'zlarni mavzular bo'yicha o'rganing: ${lessons.length} ta mavzu, ${wordCount} ta so'z o'zbekcha tarjima, o'qilishi va misol gap bilan. Aqlli takrorlash va mashqlar.`,
-    body: `${nav}<h1>Koreyscha so'zlar mavzular bo'yicha</h1><p>${lessons.length} ta mavzu, ${wordCount} ta so'z. Har bir so'z o'qilishi, o'zbekcha tarjimasi va misol gap bilan.</p>${COURSES.map((id) => `<h2><a href="/courses/${id}">${escape(courseName(id))}</a></h2><p>${escape(uz[`courses.desc.${id}`] || "")}</p>${deckList(courseLessons(id))}`).join("")}`,
+    title: "Koreyscha so'zlar mavzular bo'yicha: salomlashish, oila, ovqat va boshqalar | K-TALIM",
+    description: "Kundalik koreyscha so'zlarni mavzular bo'yicha o'rganing: o'zbekcha tarjima, o'qilishi va misol gap bilan. Aqlli takrorlash va mashqlar. TOPIK I va II lug'ati So'z yodlash bo'limida.",
+    body: `${nav}<h1>Koreyscha so'zlar mavzular bo'yicha</h1><p>Har bir so'z o'qilishi, o'zbekcha tarjimasi va misol gap bilan. Bu bo'lim K-TALIM'dagi so'zlarning bir qismi: TOPIK I va TOPIK II lug'ati bilan birga saytda ${totalWordsLabel} so'z bor (<a href="/study">So'z yodlash</a>).</p>${COURSES.map((id) => `<h2><a href="/courses/${id}">${escape(courseName(id))}</a></h2><p>${escape(uz[`courses.desc.${id}`] || "")}</p>${deckList(courseLessons(id))}`).join("")}`,
   }),
 );
 for (const id of COURSES) {
   const list = courseLessons(id);
-  const words = list.reduce((sum, lesson) => sum + lesson.words.length, 0);
   write(
     `courses/${id}`,
     page({
       url: `${SITE}/courses/${id}`,
-      title: `${courseName(id)}: koreyscha so'zlar — ${list.length} mavzu | K-TALIM`,
-      description: clip(`${courseName(id)}: ${uz[`courses.desc.${id}`] || ""}. ${list.length} ta mavzu, ${words} ta koreyscha so'z o'zbekcha tarjimasi va o'qilishi bilan.`, 160),
-      body: `${nav}<h1>${escape(courseName(id))}</h1><p>${escape(uz[`courses.desc.${id}`] || "")}. ${list.length} ta mavzu, ${words} ta so'z.</p>${deckList(list)}<p><a href="/courses">Barcha kurslar</a></p>`,
+      title: `${courseName(id)}: koreyscha so'zlar mavzular bo'yicha | K-TALIM`,
+      description: clip(`${courseName(id)}: ${uz[`courses.desc.${id}`] || ""}. Koreyscha so'zlar o'zbekcha tarjimasi, o'qilishi va misol gap bilan.`, 160),
+      body: `${nav}<h1>${escape(courseName(id))}</h1><p>${escape(uz[`courses.desc.${id}`] || "")}.</p>${deckList(list)}<p><a href="/courses">Barcha kurslar</a></p>`,
     }),
   );
 }
@@ -356,8 +362,8 @@ write(
   page({
     url: `${SITE}/study`,
     title: "Koreyscha so'z yodlash: mavzular va TOPIK lug'ati | K-TALIM",
-    description: clip(`Koreyscha so'zlarni mavzular (${wordCount} so'z), TOPIK I (${unitWords("topik1")} so'z) va TOPIK II (${unitWords("topik2")} so'z) lug'ati bo'yicha o'rganing. Aqlli takrorlash va mashqlar.`, 160),
-    body: `${nav}<h1>Koreyscha so'z yodlash</h1><p>${escape(uz["sets.subtitle"] || "")}</p><h2>Mavzular: ${lessons.length} ta, ${wordCount} so'z</h2>${deckList(lessons)}<h2>TOPIK I lug'ati</h2><p>${unitWords("topik1")} ta so'z, ${unitCount("topik1")} ta unitga bo'lingan.</p><h2>TOPIK II lug'ati</h2><p>${unitWords("topik2")} ta so'z, ${unitCount("topik2")} ta unitga bo'lingan.</p>`,
+    description: clip(`Koreyscha so'zlarni mavzular, TOPIK I va TOPIK II lug'ati bo'yicha o'rganing: jami ${totalWordsLabel} so'z o'zbekcha tarjimasi bilan. Aqlli takrorlash va mashqlar.`, 160),
+    body: `${nav}<h1>Koreyscha so'z yodlash</h1><p>${escape(uz["sets.subtitle"] || "")}</p><p>Jami ${totalWordsLabel} so'z: kundalik mavzular, TOPIK I va TOPIK II lug'ati.</p><h2>Mavzular</h2>${deckList(lessons)}<h2>TOPIK I lug'ati</h2><p>Boshlang'ich daraja so'zlari, ${unitCount("topik1")} ta unitga bo'lingan.</p><h2>TOPIK II lug'ati</h2><p>O'rta va yuqori daraja so'zlari, ${unitCount("topik2")} ta unitga bo'lingan.</p>`,
   }),
 );
 
@@ -397,7 +403,7 @@ const home = page({
   title: "Koreys tilini o'zbek tilida o'rganish — TOPIK, darslar, grammatika | K-TALIM",
   description: homeDescription,
   body: `<h1>K-TALIM — koreys tilini o'zbek tilida o'rganing</h1><p>${escape(homeDescription)}</p>
-<h2><a href="/courses">So'z yodlash: ${lessons.length} mavzu, ${wordCount} so'z</a></h2><p>Har bir so'z o'qilishi, o'zbekcha, inglizcha va ruscha tarjimasi hamda misol gap bilan. So'zlar aqlli takrorlash bilan yodlanadi: har bir so'z unuta boshlaganingizda qaytadi. Mashqlar: test, eshitish, yozish va diktant.</p>
+<h2><a href="/study">So'z yodlash: ${totalWordsLabel} so'z</a></h2><p>Kundalik mavzular hamda TOPIK I va TOPIK II lug'ati. Har bir so'z o'qilishi, o'zbekcha, inglizcha va ruscha tarjimasi hamda misol gap bilan. So'zlar aqlli takrorlash bilan yodlanadi: har bir so'z unuta boshlaganingizda qaytadi. Mashqlar: test, eshitish, yozish va diktant.</p>
 <h2><a href="/grammar">Grammatika: ${GRAMMAR.length} mavzu</a></h2><p>O'zbekcha tushuntirish, misollar, ko'p uchraydigan xatolar va mashqlar. Gap tuzsangiz, AI uni tekshirib beradi.</p>
 <h2><a href="/stories">Hikoyalar: ${STORIES.length} ta</a></h2><p>Darsdagi so'zlar bilan yozilgan qisqa hikoyalar, so'zni bosib tarjimasini ko'rish va savollar.</p>
 <h2><a href="/speaking">Gaplashish</a></h2><p>AI suhbatdosh Friday bilan ${SPEAKING_TOPICS.length} ta mavzuda koreyscha ovozli suhbat va boshqa o'quvchilar bilan jonli qo'ng'iroq.</p>
@@ -471,6 +477,59 @@ write(
     data: nameTool(`${SITE}/ru/koreyskoe-imya`, "Имя по-корейски", "Написать имя корейскими буквами и услышать произношение", "ru"),
   }),
 );
+
+// llms.txt is built from the same data as the pages, so AI search tools read current facts, not old counts.
+{
+  const examsOf = (level) => TOPIK_EXAMS.filter((exam) => exam.level === level);
+  const freeExams = TOPIK_EXAMS.filter((exam) => FREE_TOPIK_EXAMS.includes(exam.id)).map((exam) => `${exam.level} ${exam.number}th`).join(", ");
+  const kinds = UNIVERSITIES.reduce((counts, school) => ({ ...counts, [school.kind]: (counts[school.kind] || 0) + 1 }), {});
+  const freeStories = STORIES.filter((story) => !isPremiumStory(story)).length;
+  const wordsLabel = `${Math.floor(wordCards.size / 1000)},000+`;
+  const text = `# K-TALIM
+
+> K-TALIM (ktalim.uz) is a website for learning Korean in Uzbek, with Russian versions of key pages. Most content is free; a paid Premium plan adds more TOPIK papers, stories and higher daily AI limits. It covers the Korean alphabet (hangul), ${wordsLabel} words, ${GRAMMAR.length} grammar topics, ${TOPIK_EXAMS.length} past TOPIK I and II papers as mock exams, short stories, speaking practice with AI and with other learners, and a guide to studying at Korean universities.
+
+Main language: Uzbek (uz). Russian pages live under /ru/. Some features (AI tutor, progress sync) need a free account; all pages listed here can be read without signing in. Counts below are generated from the site's data when the site is built.
+
+## Start here
+
+- [Learn Korean from zero](${SITE}/guides/learn-korean): step-by-step plan for beginners, in Uzbek
+- [Korean alphabet (hangul)](${SITE}/guides/hangul): every letter with sound, in Uzbek
+- [All guides](${SITE}/guides): ${GUIDES.length} guides in Uzbek (alphabet, greetings, phrases, numbers, politeness, family, food, dates, K-drama words, TOPIK, EPS-TOPIK, the national Korean language certificate and more)
+- [Your name in Korean](${SITE}/koreyscha-ism): writes Uzbek names in hangul with audio
+
+## Learning
+
+- [Word study](${SITE}/study): ${wordsLabel} Korean words with Uzbek translation, in three parts: everyday topic words, the TOPIK I word list (beginner) and the TOPIK II word list (intermediate and advanced). Spaced repetition, flashcards, quizzes, listening, typing and dictation.
+- [Vocabulary by topic](${SITE}/courses): everyday words grouped by topic (greetings, family, food, places and more), part of Word study
+- [Korean grammar in Uzbek](${SITE}/grammar): ${GRAMMAR.length} topics from TOPIK I to TOPIK II level, with examples and common mistakes; AI checks your own sentences
+- [Short stories](${SITE}/stories): ${STORIES.length} Korean stories with line-by-line Uzbek translation (${freeStories} free, the rest with Premium)
+- [Speaking practice](${SITE}/speaking): voice conversation with the AI partner Friday on ${SPEAKING_TOPICS.length} topics, and live calls with other learners
+
+## TOPIK exam
+
+- [TOPIK mock exams](${SITE}/topik): ${TOPIK_EXAMS.length} past papers (${examsOf("TOPIK I").length} TOPIK I, ${examsOf("TOPIK II").length} TOPIK II) with original audio, timer, score, estimated level and explanations; AI grades TOPIK II writing. Free: ${freeExams}; the others need Premium.
+- [TOPIK guide](${SITE}/guides/topik): levels, format, scoring and how to register, in Uzbek
+
+## Studying in Korea
+
+- [Korean universities](${SITE}/korea): ${UNIVERSITIES.length} schools (${kinds.university || 0} universities, ${kinds.college || 0} colleges, ${kinds.graduate || 0} graduate schools) with official tuition (KOSAF data), IEQAS status, GKS scholarship, D-2 and D-4 visas
+
+## Russian
+
+- [Корейский язык: руководства](${SITE}/ru/guides): ${GUIDES_RU.length} руководств: алфавит, приветствия, фразы, цифры, слова из дорам, TOPIK, EPS-TOPIK и другие
+- [Ваше имя по-корейски](${SITE}/ru/koreyskoe-imya)
+- [TOPIK на русском](${SITE}/ru/topik)
+- [Учёба в Корее](${SITE}/ru/korea)
+
+## Optional
+
+- [Sitemap](${SITE}/sitemap.xml): all public pages
+- [Privacy](${SITE}/privacy)
+- [Terms](${SITE}/terms)
+`;
+  fs.writeFileSync("dist/llms.txt", text);
+}
 
 const sitemapPath = "dist/sitemap.xml";
 const sections = /\s*<url><loc>[^<]*\/(grammar|stories|speaking|topik|study|lesson|topic|guides|courses|premium|privacy|terms|search|future-updates|koreyscha-ism|koreyskoe-imya)(\/[^<]*)?<\/loc><\/url>/g;

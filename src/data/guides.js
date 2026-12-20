@@ -411,8 +411,8 @@ export const GUIDES = [
               "Imtihon oldidan kamida bir marta to'liq imtihonni vaqt bilan yeching.",
             ],
           },
-          { p: "K-TALIM'da TOPIK I ning haqiqiy varaqlari asosida mock imtihonlar bor: vaqt bilan yoki bo'limma-bo'lim, natija va taxminiy daraja, xatolaringizni AI o'zbek tilida tushuntiradi. Har bir imtihonning muhim so'zlari ham alohida." },
-          { links: [{ to: "/topik", label: "TOPIK I mock imtihonni boshlash" }, { to: "/grammar", label: "Grammatika" }, { to: "/study", label: "So'z yodlash" }, { to: "/guides/eps-topik", label: "EPS-TOPIK" }, { to: "/guides/milliy-sertifikat", label: "Koreys tilidan milliy sertifikat" }] },
+          { p: "K-TALIM'da o'tgan yillardagi haqiqiy TOPIK I va TOPIK II varaqlari asosida mock imtihonlar bor: vaqt bilan yoki bo'limma-bo'lim, natija va taxminiy daraja, xatolaringizni AI o'zbek tilida tushuntiradi. Har bir imtihonning muhim so'zlari ham alohida." },
+          { links: [{ to: "/topik", label: "TOPIK mock imtihonni boshlash" }, { to: "/grammar", label: "Grammatika" }, { to: "/study", label: "So'z yodlash" }, { to: "/guides/eps-topik", label: "EPS-TOPIK" }, { to: "/guides/milliy-sertifikat", label: "Koreys tilidan milliy sertifikat" }] },
         ],
       },
       {
