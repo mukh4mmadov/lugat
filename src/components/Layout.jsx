@@ -704,8 +704,8 @@ export default function Layout() {
         </div>
 
         <footer className="relative z-10 mt-16 border-t pb-24 md:pb-8 border-slate-200/70 bg-white/60 px-4 pt-10 text-sm text-slate-600 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
-          <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-            <div className="sm:col-span-2 lg:col-span-1">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div className="col-span-2 lg:col-span-1">
               <Link to="/" className="inline-flex items-center gap-2">
                 <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-base font-black text-white">K</span>
                 <span className="text-base font-black tracking-tight text-slate-900 dark:text-white">K-TALIM</span>
@@ -731,7 +731,7 @@ export default function Layout() {
                 <li><Link to="/terms" className="hover:text-slate-900 dark:hover:text-white">{t("terms.title")}</Link></li>
               </ul>
             </nav>
-            <div>
+            <div className="col-span-2 lg:col-span-1">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-900 dark:text-white">{t("footer.contactTitle")}</p>
               <p className="mt-3 leading-6">{t("footer.contactHint")}</p>
               <ul className="mt-2 space-y-2">
