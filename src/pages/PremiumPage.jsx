@@ -242,6 +242,21 @@ export default function PremiumPage() {
         <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{t("premium.soonNote")}</p>
       </section>
 
+      <section className="rounded-3xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 md:p-6">
+        <h2 className="text-lg font-black md:text-xl">{t("premium.faqTitle")}</h2>
+        <div className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <details key={n} className="group py-1">
+              <summary className="flex min-h-[3rem] cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold md:text-base">
+                {t(`premium.faq${n}.q`)}
+                <Icon name="chevronDown" className="h-4 w-4 shrink-0 transition group-open:rotate-180" />
+              </summary>
+              <p className="pb-3 text-sm leading-6 text-slate-600 dark:text-slate-300">{t(`premium.faq${n}.a`, { username: TELEGRAM_USERNAME })}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       <PromoBox />
     </div>
   );
