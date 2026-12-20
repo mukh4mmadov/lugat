@@ -375,7 +375,7 @@ write(
     url: `${SITE}/premium`,
     title: "K-TALIM Premium — bepul va Premium imkoniyatlar | K-TALIM",
     description: clip(uz["premium.subtitle"] || "", 160),
-    body: `${nav}<h1>${escape(uz["premium.title"])}</h1><p>${escape(uz["premium.subtitle"])}</p><h2>${escape(uz["premium.compareTitle"])}</h2><ul>${PREMIUM_FEATURES.map(([key, free]) => `<li>${escape(uz[`premium.f.${key}`])} — ${freeMark(free)}</li>`).join("")}</ul><p>${escape(uz["premium.billedMonthly"])}</p>`,
+    body: `${nav}<h1>${escape(uz["premium.title"])}</h1><p>${escape(uz["premium.subtitle"])}</p><h2>${escape(uz["premium.compareTitle"])}</h2><ul>${PREMIUM_FEATURES.map(([key, free]) => `<li>${escape(uz[`premium.f.${key}`])} — ${freeMark(free)}</li>`).join("")}</ul><p>${escape(uz["premium.billedMonthly"])}</p><h2>${escape(uz["premium.faqTitle"])}</h2>${[1, 2, 3, 4, 5].map((n) => `<h3>${escape(uz[`premium.faq${n}.q`])}</h3><p>${escape(String(uz[`premium.faq${n}.a`] || "").replaceAll("{{username}}", "mukh4mmadov"))}</p>`).join("")}`,
   }),
 );
 
@@ -396,6 +396,16 @@ for (const [route, prefix, count] of [["privacy", "privacy", 13], ["terms", "ter
     }),
   );
 }
+
+write(
+  "about",
+  page({
+    url: `${SITE}/about`,
+    title: `${uz["about.metaTitle"]}`,
+    description: clip(uz["about.lead"], 160),
+    body: `${nav}<h1>${escape(uz["about.title"])}</h1><p>${escape(uz["about.lead"])}</p><h2>${escape(uz["about.whatTitle"])}</h2><ul>${[1, 2, 3, 4, 5].map((n) => `<li>${escape(uz[`about.what${n}`])}</li>`).join("")}</ul><h2>${escape(uz["about.whoTitle"])}</h2><p>${escape(uz["about.whoText"])}</p><h2>${escape(uz["about.freeTitle"])}</h2><p>${escape(uz["about.freeText"])}</p><h2>${escape(uz["about.contactTitle"])}</h2><p>${escape(uz["about.contactText"])} <a href="https://t.me/mukh4mmadov">Telegram: @mukh4mmadov</a> · <a href="/feedback">${escape(uz["nav.feedback"])}</a></p>`,
+  }),
+);
 
 const homeDescription ="Koreys tilini o'zbek tilida o'rganing: TOPIK imtihoniga tayyorgarlik, grammatika, so'zlar, AI ustoz va Koreyada o'qish bo'yicha qo'llanma.";
 const home = page({
@@ -532,7 +542,7 @@ Main language: Uzbek (uz). Russian pages live under /ru/. Some features (AI tuto
 }
 
 const sitemapPath = "dist/sitemap.xml";
-const sections = /\s*<url><loc>[^<]*\/(grammar|stories|speaking|topik|study|lesson|topic|guides|courses|premium|privacy|terms|search|future-updates|koreyscha-ism|koreyskoe-imya)(\/[^<]*)?<\/loc><\/url>/g;
+const sections = /\s*<url><loc>[^<]*\/(grammar|stories|speaking|topik|study|lesson|topic|guides|courses|premium|about|privacy|terms|search|future-updates|koreyscha-ism|koreyskoe-imya)(\/[^<]*)?<\/loc><\/url>/g;
 const sitemap = fs.readFileSync(sitemapPath, "utf8").replace(sections, "");
 const urls = written.map((loc) => `  <url><loc>${loc}</loc></url>`).join("\n");
 fs.writeFileSync(sitemapPath, sitemap.replace("</urlset>", `${urls}\n</urlset>`));

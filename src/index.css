@@ -111,3 +111,19 @@ html[data-season="newyear"] a:focus-visible {
 .ny-float {
   animation: ny-float 4s ease-in-out infinite;
 }
+
+/* Thin, quiet scrollbars on rows that scroll sideways (tabs, chips), instead of the browser's wide white bar. */
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.35) transparent;
+}
+.overflow-x-auto::-webkit-scrollbar {
+  height: 6px;
+}
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background: rgb(148 163 184 / 0.35);
+  border-radius: 9999px;
+}

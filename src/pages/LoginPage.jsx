@@ -8,6 +8,7 @@ import { supabase } from "../lib/supabase";
 import PasswordInput from "../components/PasswordInput";
 import { authErrorMessage } from "../lib/authErrors";
 import { rememberReturn, takeReturn } from "../lib/returnTo";
+import GoogleIcon from "../components/GoogleIcon";
 
 export default function LoginPage() {
   const { t } = useTranslation();
@@ -274,8 +275,9 @@ export default function LoginPage() {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={loading}
-              className="action-btn mt-4 w-full bg-white text-slate-900 border border-slate-200 dark:bg-white/5 dark:text-white dark:border-white/10 disabled:opacity-50"
+              className="action-btn flex items-center justify-center gap-2.5 mt-4 w-full bg-white text-slate-900 border border-slate-200 dark:bg-white/5 dark:text-white dark:border-white/10 disabled:opacity-50"
             >
+              <GoogleIcon />
               {t("login.googleSignIn")}
             </button>
 

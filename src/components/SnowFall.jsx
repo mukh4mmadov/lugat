@@ -1,12 +1,13 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 
-const QUIET = /^\/(topik\/[^/]+$|topik\/(practice|result)|speaking|topic\/[^/]+\/(quiz|dictation|writing|listening)|units\/[^/]+\/[^/]+\/study)/;
+// Snow only on the home page and the New Year page, so it never falls over lessons, tests or reading.
+const SNOWY = /^\/(newyear\/?)?$/;
 
 export default function SnowFall() {
   const canvas = useRef(null);
   const { pathname } = useLocation();
-  const quiet = QUIET.test(pathname);
+  const quiet = !SNOWY.test(pathname);
 
   useEffect(() => {
     const node = canvas.current;
