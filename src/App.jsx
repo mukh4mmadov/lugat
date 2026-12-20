@@ -62,6 +62,7 @@ const ForgotPasswordPage = page(() => import("./pages/ForgotPasswordPage"));
 const ResetPasswordPage = page(() => import("./pages/ResetPasswordPage"));
 const AuthCallbackPage = page(() => import("./pages/AuthCallbackPage"));
 const CompleteProfilePage = page(() => import("./pages/CompleteProfilePage"));
+const AboutPage = page(() => import("./pages/AboutPage"));
 const PrivacyPolicyPage = page(() => import("./pages/PrivacyPolicyPage"));
 const TermsOfServicePage = page(() => import("./pages/TermsOfServicePage"));
 const NotFoundPage = page(() => import("./pages/NotFoundPage"));
@@ -235,6 +236,7 @@ export default function App() {
             <Route path="credits/audio" element={<AudioCreditsPage />} />
             <Route path="record-voice" element={<RecordVoicePage />} />
             <Route path="premium" element={<PremiumPage />} />
+            <Route path="about" element={<AboutPage />} />
             <Route path="settings" element={<SettingsPage />} />
             <Route path="feedback" element={<FeedbackPage />} />
             <Route path="leaderboard" element={<LeaderboardPage />} />

@@ -316,7 +316,7 @@ export default function Layout() {
               >
                 K
               </motion.div>
-              <div className="hidden sm:block lg:hidden">
+              <div className="hidden sm:block lg:hidden xl:block">
                 <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-500">
                   {t("header.brand")}
                 </p>
@@ -703,36 +703,49 @@ export default function Layout() {
           </AnimatePresence>
         </div>
 
-        <footer className="relative z-10 mt-16 border-t pb-24 md:pb-8 border-slate-200/70 bg-white/60 px-4 py-8 text-base text-slate-700 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-slate-200">
-          <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-2">
-            <div>
-              <p className="font-black text-slate-900 dark:text-white">
-                {t("footer.educationalOnly")}
-              </p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">{t("footer.vocabularyNote")}</p>
+        <footer className="relative z-10 mt-16 border-t pb-24 md:pb-8 border-slate-200/70 bg-white/60 px-4 pt-10 text-sm text-slate-600 backdrop-blur-xl dark:border-white/10 dark:bg-white/5 dark:text-slate-300">
+          <div className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div className="sm:col-span-2 lg:col-span-1">
+              <Link to="/" className="inline-flex items-center gap-2">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-500 text-base font-black text-white">K</span>
+                <span className="text-base font-black tracking-tight text-slate-900 dark:text-white">K-TALIM</span>
+              </Link>
+              <p className="mt-3 max-w-sm leading-6">{t("footer.tagline")}</p>
             </div>
+            <nav aria-label={t("footer.learnTitle")}>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-900 dark:text-white">{t("footer.learnTitle")}</p>
+              <ul className="mt-3 space-y-2">
+                <li><Link to="/courses" className="hover:text-slate-900 dark:hover:text-white">{t("nav.courses")}</Link></li>
+                <li><Link to="/grammar" className="hover:text-slate-900 dark:hover:text-white">{t("nav.grammar")}</Link></li>
+                <li><Link to="/topik" className="hover:text-slate-900 dark:hover:text-white">{t("nav.topik")}</Link></li>
+                <li><Link to="/guides" className="hover:text-slate-900 dark:hover:text-white">{t("guides.title")}</Link></li>
+                <li><Link to="/korea" className="hover:text-slate-900 dark:hover:text-white">{t("nav.korea")}</Link></li>
+              </ul>
+            </nav>
+            <nav aria-label={t("footer.aboutTitle")}>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-900 dark:text-white">{t("footer.aboutTitle")}</p>
+              <ul className="mt-3 space-y-2">
+                <li><Link to="/about" className="hover:text-slate-900 dark:hover:text-white">{t("footer.about")}</Link></li>
+                <li><Link to="/premium" className="hover:text-slate-900 dark:hover:text-white">Premium</Link></li>
+                <li><Link to="/privacy" className="hover:text-slate-900 dark:hover:text-white">{t("privacy.title")}</Link></li>
+                <li><Link to="/terms" className="hover:text-slate-900 dark:hover:text-white">{t("terms.title")}</Link></li>
+              </ul>
+            </nav>
             <div>
-              <p className="font-black text-slate-900 dark:text-white">
-                {t("footer.developer")}
-              </p>
-              <p>{t("footer.developerName")}</p>
-              <p className="text-sm text-slate-600 dark:text-slate-300">
-                {t("footer.contact")}
-              </p>
-              <a
-                href="https://t.me/mukh4mmadov"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-slate-600 underline-offset-2 hover:underline dark:text-slate-300"
-              >
-                {t("footer.contactTelegram")}
-              </a>
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-brand-600 dark:text-brand-300">
-                <Link to="/feedback" className="underline">{t("nav.feedback")}</Link>
-                <Link to="/privacy" className="underline">{t("privacy.title")}</Link>
-                <Link to="/terms" className="underline">{t("terms.title")}</Link>
-              </div>
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-900 dark:text-white">{t("footer.contactTitle")}</p>
+              <p className="mt-3 leading-6">{t("footer.contactHint")}</p>
+              <ul className="mt-2 space-y-2">
+                <li>
+                  <a href="https://t.me/mukh4mmadov" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-900 hover:underline dark:text-white">
+                    Telegram: @mukh4mmadov
+                  </a>
+                </li>
+                <li><Link to="/feedback" className="font-semibold text-slate-900 hover:underline dark:text-white">{t("nav.feedback")}</Link></li>
+              </ul>
             </div>
+          </div>
+          <div className="mx-auto mt-8 max-w-7xl border-t border-slate-200/70 py-4 text-xs text-slate-500 dark:border-white/10 dark:text-slate-400">
+            © {new Date().getFullYear()} K-TALIM · ktalim.uz
           </div>
         </footer>
       </main>
