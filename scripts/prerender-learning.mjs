@@ -18,7 +18,16 @@ import { PAPER_II_64_TRANSCRIPT } from "../src/data/topik/paperII64Transcript.js
 
 const SITE = "https://www.ktalim.uz";
 const shell = fs.readFileSync("dist/index.html", "utf8");
-fs.writeFileSync("dist/app.html", shell.replace(/\s*<link rel="canonical"[^>]*>/, "").replace(/\s*<meta property="og:url"[^>]*>/, ""));
+// app.html is served for every route without its own prerendered page (login, search, practice modes,
+// the 404 page). Before JavaScript runs they all look like the home page, so Search Console reported them
+// as duplicates. noindex keeps them out of Google; every page meant for search is prerendered above.
+fs.writeFileSync(
+  "dist/app.html",
+  shell
+    .replace(/\s*<link rel="canonical"[^>]*>/, "")
+    .replace(/\s*<meta property="og:url"[^>]*>/, "")
+    .replace("</head>", `  <meta name="robots" content="noindex" />\n  </head>`),
+);
 
 const escape = (text) => String(text ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const clip = (text, length) => (text.length > length ? `${text.slice(0, length - 1).replace(/\s+\S*$/, "")}…` : text);
