@@ -412,7 +412,7 @@ export const GUIDES = [
             ],
           },
           { p: "K-TALIM'da TOPIK I ning haqiqiy varaqlari asosida mock imtihonlar bor: vaqt bilan yoki bo'limma-bo'lim, natija va taxminiy daraja, xatolaringizni AI o'zbek tilida tushuntiradi. Har bir imtihonning muhim so'zlari ham alohida." },
-          { links: [{ to: "/topik", label: "TOPIK I mock imtihonni boshlash" }, { to: "/grammar", label: "Grammatika" }, { to: "/study", label: "So'z yodlash" }] },
+          { links: [{ to: "/topik", label: "TOPIK I mock imtihonni boshlash" }, { to: "/grammar", label: "Grammatika" }, { to: "/study", label: "So'z yodlash" }, { to: "/guides/eps-topik", label: "EPS-TOPIK" }, { to: "/guides/milliy-sertifikat", label: "Koreys tilidan milliy sertifikat" }] },
         ],
       },
       {
@@ -1133,6 +1133,174 @@ export const GUIDES = [
           },
           { p: "Koreyada sana o'zbekchadan teskari tartibda yoziladi: yil, oy, kun. Masalan, 2026년 5월 7일 — 2026-yil 7-may." },
           { links: [{ to: "/guides/korean-numbers", label: "Koreyscha raqamlar" }, { to: "/topik", label: "TOPIK mock imtihon" }] },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "eps-topik",
+    emoji: "🏭",
+    title: "EPS-TOPIK nima: Koreyaga ishga borish uchun koreys tili imtihoni",
+    description: "EPS-TOPIK o'zbek tilida: kim topshira oladi, imtihon tuzilishi (40 savol, 50 daqiqa), ro'yxatdan o'tish, 2026 natijalari, malaka testi va qanday tayyorlanish kerak.",
+    intro: "EPS-TOPIK — Koreyaga E-9 vizasi bilan ishlashga bormoqchi bo'lganlar uchun koreys tili imtihoni. Uni Koreya Inson resurslarini rivojlantirish xizmati (HRD Korea) o'tkazadi. Bu oddiy TOPIK emas: savollar zavod, xizmat ko'rsatish va kundalik ish hayotidagi koreys tiliga qaratilgan.",
+    sections: [
+      {
+        heading: "Imtihon tuzilishi",
+        blocks: [
+          {
+            table: {
+              head: ["Bo'lim", "Savollar", "Vaqt", "Ball"],
+              rows: [
+                ["O'qish", "20 ta, 4 variantli test", "25 daqiqa", "50"],
+                ["Tinglash", "20 ta, 4 variantli test", "25 daqiqa", "50"],
+                ["Jami", "40 ta", "50 daqiqa", "100"],
+              ],
+            },
+          },
+          { p: "Imtihon kompyuterda (CBT) o'tkaziladi, ikki bo'lim tanaffussiz ketma-ket topshiriladi. Savollar soni va vaqt o'zgarishi mumkin, shuning uchun har yilgi rasmiy e'lonni tekshiring." },
+        ],
+      },
+      {
+        heading: "Kim topshira oladi (2026-yil e'loni bo'yicha)",
+        blocks: [
+          {
+            list: [
+              "O'zbekiston fuqarosi, amaldagi xorijiy pasport bilan.",
+              "Yosh chegarasi: 2026-yilgi e'londa 1986-yil 10-martdan 2008-yil 9-martgacha tug'ilganlar.",
+              "O'zbekistonda sudlanmagan va jinoiy javobgarlikka tortilmagan bo'lish.",
+              "Ro'yxatdan o'tish uchun pasport sahifasining rangli skani, oq fonli rangli rasm va ishlaydigan telefon raqami kerak.",
+              "2026-yilda imtihon to'lovi 28 AQSh dollari ekvivalentida, so'mda to'langan.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "2026-yil qanday o'tdi",
+        blocks: [
+          {
+            table: {
+              head: ["Bosqich", "Sana yoki son"],
+              rows: [
+                ["Onlayn ro'yxatdan o'tish", "9–12-mart 2026"],
+                ["Ro'yxatdan o'tganlar", "8 158 kishi"],
+                ["Imtihon", "6–23-aprel 2026"],
+                ["Imtihonda qatnashganlar", "6 468 kishi"],
+                ["Natijalar", "26-may 2026"],
+                ["O'tganlar", "1 878 kishi: ishlab chiqarish 1 653, xizmat ko'rsatish 225"],
+                ["Malaka testi", "28–31-iyul 2026, Toshkent"],
+              ],
+            },
+          },
+          { p: "Ya'ni imtihonda qatnashganlarning taxminan har uchtasidan bittasi o'tgan. Har bir soha uchun eng past ball belgilanadi, undan yuqori ball olganlar esa ball bo'yicha saralanadi: ball qancha yuqori bo'lsa, imkoniyat shuncha katta." },
+        ],
+      },
+      {
+        heading: "Imtihondan keyin nima bo'ladi",
+        blocks: [
+          {
+            list: [
+              "Til imtihonidan o'tganlar malaka testiga chaqiriladi: jismoniy tayyorgarlik, suhbat va kasbiy ko'nikmalar. Test koreys tilida o'tadi.",
+              "Ikkala testdan o'tganlar Koreyadagi ish izlovchilar bazasiga kiritiladi va 2 yil davomida ish beruvchilar tanloviga qatnashadi.",
+              "Imtihondan o'tish ishga joylashishni kafolatlamaydi: ish beruvchi o'zi tanlaydi.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Qanday tayyorlanish kerak",
+        blocks: [
+          {
+            list: [
+              "Hangulni mukammal o'qishni o'rganing: o'qish bo'limida vaqt kam, har bir savolga 1 daqiqadan ko'proq qolmaydi.",
+              "Kundalik va ishxona so'zlarini yodlang: asboblar, xavfsizlik belgilari, ish vaqti, maosh, kasallik va kundalik buyumlar.",
+              "Tinglashni har kuni mashq qiling: rasm bilan savollarda gapni eshitib, to'g'ri rasmni tanlash kerak bo'ladi.",
+              "Asosiy grammatikani biling: -아요/어요, -고 싶다, -(으)세요, -지 마세요 kabi buyruq va iltimoslar ishda ko'p ishlatiladi.",
+              "Imtihondan oldin vaqt bilan mashq qiling: 40 savolni 50 daqiqada yechishga o'rganing.",
+            ],
+          },
+          { p: "K-TALIM'da EPS-TOPIK uchun alohida test hozircha yo'q, lekin asosiy so'zlar, grammatika va TOPIK I tinglash va o'qish mashqlari xuddi shu bilimni beradi." },
+          { links: [{ to: "/guides/hangul", label: "Koreys alifbosi" }, { to: "/study", label: "So'z yodlash" }, { to: "/grammar", label: "Grammatika" }, { to: "/topik", label: "TOPIK I mashqlari" }] },
+        ],
+      },
+      {
+        heading: "Rasmiy manbalar",
+        blocks: [
+          { p: "Ro'yxatdan o'tish sanasi, yosh chegarasi va to'lov har yili yangidan e'lon qilinadi. Ularni faqat rasmiy manbalardan oling: O'zbekiston Migratsiya agentligining gov.uz sahifasi va EPS rasmiy sayti eps.go.kr. Pul evaziga «kafolatli» joy va'da qiladiganlarga ishonmang." },
+        ],
+      },
+    ],
+  },
+  {
+    slug: "milliy-sertifikat",
+    emoji: "🎓",
+    title: "Koreys tilidan milliy sertifikat: 2027-yil sanalari, format va darajalar",
+    description: "Koreys tilidan milliy sertifikat imtihoni 2027: yanvar va aprel sessiyalari, ro'yxatdan o'tish muddatlari, Multi-level format (B1, B2, C1) va tayyorgarlik.",
+    intro: "Koreys tilidan milliy sertifikat imtihonini Bilim va malakalarni baholash agentligi o'tkazadi. 2026-yil 1-sentabrdan koreys tili Multi-level formatga o'tdi: endi bitta imtihon topshirasiz, olgan ballingizga qarab B1, B2 yoki C1 darajasi avtomatik belgilanadi.",
+    sections: [
+      {
+        heading: "2027-yilning birinchi yarmidagi sanalar",
+        blocks: [
+          {
+            table: {
+              head: ["Sessiya", "Ro'yxatdan o'tish", "To'lov muddati", "Imtihon"],
+              rows: [
+                ["Yanvar", "16–28-dekabr 2026", "29-dekabrgacha", "9–22-yanvar 2027"],
+                ["Aprel", "22-dekabr 2026 – 24-mart 2027", "25-martgacha", "10–30-aprel 2027"],
+              ],
+            },
+          },
+          { p: "Koreys tili fevral sessiyasida yo'q. Imtihon qog'ozda o'tkaziladi. Aniq imtihon kuni imtihon boshlanishidan kamida 3 kun oldin ro'yxatdan o'tgan portalda e'lon qilinadi, sanalar o'zgarishi mumkin." },
+        ],
+      },
+      {
+        heading: "Multi-level format",
+        blocks: [
+          { p: "Agentlik sahifasidagi Multi-level chet tili imtihonining yozma qismi 2 soat 45 daqiqa davom etadi:" },
+          {
+            table: {
+              head: ["Bo'lim", "Qismlar", "Savol yoki topshiriq", "Vaqt"],
+              rows: [
+                ["Tinglash", "6 ta", "35 ta savol", "45 daqiqa"],
+                ["O'qish", "5 ta", "35 ta savol", "60 daqiqa"],
+                ["Yozish", "2 ta", "3 ta topshiriq", "60 daqiqa"],
+              ],
+            },
+          },
+          { p: "Bu barcha Multi-level tillar uchun umumiy tuzilish. Koreys tili uchun aniq tuzilishni va og'zaki qismni rasmiy e'londan tekshiring." },
+        ],
+      },
+      {
+        heading: "Milliy sertifikat va TOPIK farqi",
+        blocks: [
+          {
+            list: [
+              "Milliy sertifikat O'zbekiston ichida kerak bo'ladi: oliy ta'limga kirish imtiyozlari, o'qituvchilar malakasi va boshqa ichki talablar uchun.",
+              "TOPIK Koreyaning rasmiy imtihoni: Koreya universitetlari, GKS stipendiyasi va Koreyada ishlash uchun aynan TOPIK so'raladi.",
+              "Ikkalasining asosi bir xil: so'z boyligi, grammatika, tinglash va o'qish. Biriga tayyorlansangiz, ikkinchisiga ham foydasi tegadi.",
+            ],
+          },
+          { links: [{ to: "/guides/topik", label: "TOPIK nima va qanday topshiriladi" }] },
+        ],
+      },
+      {
+        heading: "Qanday tayyorlanish kerak",
+        blocks: [
+          {
+            list: [
+              "Darajangizni aniqlang: B1 uchun kundalik mavzular, B2 va C1 uchun jamiyat, ta'lim va ish mavzulari kerak.",
+              "Tinglash va o'qishda vaqt bilan mashq qiling: 35 ta savolga 45–60 daqiqa.",
+              "Yozishni har hafta mashq qiling: rasmiy xat va insho yozishni o'rganing.",
+              "Grammatikani o'zbek tilidagi izohlar bilan takrorlang.",
+            ],
+          },
+          { p: "K-TALIM'da milliy sertifikat uchun alohida test yo'q, lekin grammatika, so'z yodlash, TOPIK tinglash va o'qish mashqlari xuddi shu ko'nikmalarni rivojlantiradi." },
+          { links: [{ to: "/grammar", label: "Grammatika" }, { to: "/study", label: "So'z yodlash" }, { to: "/topik", label: "TOPIK mashqlari" }] },
+        ],
+      },
+      {
+        heading: "Rasmiy manbalar",
+        blocks: [
+          { p: "Sanalar, narx va qoidalar bo'yicha yakuniy ma'lumot Bilim va malakalarni baholash agentligining rasmiy sahifalarida (gov.uz/uzbmb). Ro'yxatdan o'tish davlat xizmatlari portali orqali." },
         ],
       },
     ],
