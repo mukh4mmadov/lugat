@@ -75,6 +75,13 @@ export default function AboutPage() {
             <Icon name="send" className="h-4 w-4" />
             {t("about.telegramButton")}
           </a>
+          <a
+            href="mailto:omuhammadov467@gmail.com"
+            className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-2xl border border-slate-300 px-5 text-sm font-black dark:border-slate-700"
+          >
+            <Icon name="mail" className="h-4 w-4" />
+            omuhammadov467@gmail.com
+          </a>
           <Link to="/feedback" className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-2xl border border-slate-300 px-5 text-sm font-black dark:border-slate-700">
             <Icon name="mail" className="h-4 w-4" />
             {t("about.feedbackButton")}

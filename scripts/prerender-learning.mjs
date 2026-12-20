@@ -403,7 +403,7 @@ write(
     url: `${SITE}/about`,
     title: `${uz["about.metaTitle"]}`,
     description: clip(uz["about.lead"], 160),
-    body: `${nav}<h1>${escape(uz["about.title"])}</h1><p>${escape(uz["about.lead"])}</p><h2>${escape(uz["about.whatTitle"])}</h2><ul>${[1, 2, 3, 4, 5].map((n) => `<li>${escape(uz[`about.what${n}`])}</li>`).join("")}</ul><h2>${escape(uz["about.whoTitle"])}</h2><p>${escape(uz["about.whoText"])}</p><h2>${escape(uz["about.freeTitle"])}</h2><p>${escape(uz["about.freeText"])}</p><h2>${escape(uz["about.contactTitle"])}</h2><p>${escape(uz["about.contactText"])} <a href="https://t.me/mukh4mmadov">Telegram: @mukh4mmadov</a> · <a href="/feedback">${escape(uz["nav.feedback"])}</a></p>`,
+    body: `${nav}<h1>${escape(uz["about.title"])}</h1><p>${escape(uz["about.lead"])}</p><h2>${escape(uz["about.whatTitle"])}</h2><ul>${[1, 2, 3, 4, 5].map((n) => `<li>${escape(uz[`about.what${n}`])}</li>`).join("")}</ul><h2>${escape(uz["about.whoTitle"])}</h2><p>${escape(uz["about.whoText"])}</p><h2>${escape(uz["about.freeTitle"])}</h2><p>${escape(uz["about.freeText"])}</p><h2>${escape(uz["about.contactTitle"])}</h2><p>${escape(uz["about.contactText"])} <a href="https://t.me/mukh4mmadov">Telegram: @mukh4mmadov</a> · <a href="mailto:omuhammadov467@gmail.com">omuhammadov467@gmail.com</a> · <a href="/feedback">${escape(uz["nav.feedback"])}</a></p>`,
   }),
 );
 

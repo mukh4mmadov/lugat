@@ -740,6 +740,11 @@ export default function Layout() {
                     Telegram: @mukh4mmadov
                   </a>
                 </li>
+                <li>
+                  <a href="mailto:omuhammadov467@gmail.com" className="font-semibold text-slate-900 hover:underline dark:text-white">
+                    omuhammadov467@gmail.com
+                  </a>
+                </li>
                 <li><Link to="/feedback" className="font-semibold text-slate-900 hover:underline dark:text-white">{t("nav.feedback")}</Link></li>
               </ul>
             </div>
