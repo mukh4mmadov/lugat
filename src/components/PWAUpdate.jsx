@@ -55,7 +55,7 @@ export default function PWAUpdate() {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 50 }}
-          className="fixed bottom-20 left-4 right-4 z-50 md:bottom-4 md:left-auto md:right-4 md:w-80"
+          className="fixed bottom-[8.5rem] left-4 right-4 z-50 md:bottom-24 md:left-auto md:right-6 md:w-80"
         >
           <div className="flex items-center gap-3 rounded-2xl border border-slate-200/60 bg-white/95 p-4 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/95">
             <p className="flex-1 text-sm font-semibold text-slate-900 dark:text-white">{t("pwa.updateAvailable")}</p>

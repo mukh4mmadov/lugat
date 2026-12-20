@@ -8,6 +8,7 @@ import { supabase } from "../lib/supabase";
 import PasswordInput from "../components/PasswordInput";
 import { authErrorMessage } from "../lib/authErrors";
 import { rememberReturn, takeReturn } from "../lib/returnTo";
+import GoogleIcon from "../components/GoogleIcon";
 
 const confirmRedirect = () => `${window.location.origin}/auth/callback?type=signup`;
 
@@ -168,8 +169,9 @@ export default function RegisterPage() {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={loading}
-              className="action-btn w-full border border-slate-200 bg-white text-slate-900 disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:text-white"
+              className="action-btn flex items-center justify-center gap-2.5 w-full border border-slate-200 bg-white text-slate-900 disabled:opacity-50 dark:border-white/10 dark:bg-white/5 dark:text-white"
             >
+              <GoogleIcon />
               {t("register.googleSignUp")}
             </button>
 
