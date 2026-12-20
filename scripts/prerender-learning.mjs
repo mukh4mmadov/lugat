@@ -301,7 +301,7 @@ write(
     url: `${SITE}/guides`,
     alternates: { uz: `${SITE}/guides`, ru: `${SITE}/ru/guides`, "x-default": `${SITE}/guides` },
     title: "Koreys tili bo'yicha qo'llanmalar: alifbo, iboralar, K-drama so'zlari, TOPIK | K-TALIM",
-    description: "Koreys tilini o'zbek tilida o'rganuvchilar uchun qo'llanmalar: Hangul alifbosi, salomlashish, iboralar, K-drama so'zlari, oila, taomlar, kun va oylar, raqamlar, TOPIK.",
+    description: "Koreys tilini o'zbek tilida o'rganuvchilar uchun qo'llanmalar: Hangul alifbosi, iboralar, K-drama so'zlari, raqamlar, TOPIK, EPS-TOPIK va koreys tilidan milliy sertifikat.",
     body: `${nav}<h1>Koreys tili bo'yicha qo'llanmalar</h1><ul>${GUIDES.map((guide) => `<li><a href="/guides/${guide.slug}">${escape(guide.title)}</a> — ${escape(guide.description)}</li>`).join("")}</ul>`,
   }),
 );
@@ -431,7 +431,7 @@ write(
     url: `${SITE}/ru/guides`,
     alternates: { uz: `${SITE}/guides`, ru: `${SITE}/ru/guides`, "x-default": `${SITE}/guides` },
     title: "Корейский язык для начинающих: алфавит, фразы, слова из дорам, числа | K-TALIM",
-    description: "Бесплатные руководства по корейскому языку на русском: алфавит хангыль, приветствия, нужные фразы, слова из дорам и K-pop, корейские числа. С произношением.",
+    description: "Бесплатные руководства по корейскому языку на русском: алфавит хангыль, фразы, слова из дорам, корейские числа, экзамены TOPIK и EPS-TOPIK.",
     body: `${navRu}<h1>Руководства по корейскому языку</h1><ul>${GUIDES_RU.map((guide) => `<li><a href="/ru/guides/${guide.slug}">${escape(guide.title)}</a> — ${escape(guide.description)}</li>`).join("")}</ul>`,
   }),
 );
@@ -495,7 +495,7 @@ Main language: Uzbek (uz). Russian pages live under /ru/. Some features (AI tuto
 
 - [Learn Korean from zero](${SITE}/guides/learn-korean): step-by-step plan for beginners, in Uzbek
 - [Korean alphabet (hangul)](${SITE}/guides/hangul): every letter with sound, in Uzbek
-- [All guides](${SITE}/guides): ${GUIDES.length} guides in Uzbek (alphabet, greetings, phrases, numbers, politeness, family, food, dates, K-drama words, TOPIK and more)
+- [All guides](${SITE}/guides): ${GUIDES.length} guides in Uzbek (alphabet, greetings, phrases, numbers, politeness, family, food, dates, K-drama words, TOPIK, EPS-TOPIK, the national Korean language certificate and more)
 - [Your name in Korean](${SITE}/koreyscha-ism): writes Uzbek names in hangul with audio
 
 ## Learning
@@ -517,7 +517,7 @@ Main language: Uzbek (uz). Russian pages live under /ru/. Some features (AI tuto
 
 ## Russian
 
-- [Корейский язык: руководства](${SITE}/ru/guides): ${GUIDES_RU.length} руководств: алфавит, приветствия, фразы, цифры, слова из дорам и другие
+- [Корейский язык: руководства](${SITE}/ru/guides): ${GUIDES_RU.length} руководств: алфавит, приветствия, фразы, цифры, слова из дорам, TOPIK, EPS-TOPIK и другие
 - [Ваше имя по-корейски](${SITE}/ru/koreyskoe-imya)
 - [TOPIK на русском](${SITE}/ru/topik)
 - [Учёба в Корее](${SITE}/ru/korea)
